@@ -8,10 +8,17 @@ build site:
     expire_in: 1 week
     paths:
       - dist
-
-unit test:
+    
+pages:
   image: node:10.14.2
-  stage: test
+  stage: deploy
   script:
-    - npm install --progress=false
-    - npm run unit
+    - npm install
+    - npm run build
+    - mv public public-vue
+    - mv dist public
+  artifacts:
+    paths:
+      - public
+  only:
+    - master
