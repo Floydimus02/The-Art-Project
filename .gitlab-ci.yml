@@ -24,7 +24,7 @@ pages:
     - yarn
   script:
     - yarn build
-    - mv dist public
+    - mv build public
   artifacts:
     paths:
       - public
