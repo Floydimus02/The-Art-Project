@@ -14,9 +14,7 @@
     "axios": "^0.19.2",
     "moment": "^2.26.0",
     "react": "^16.13.1",
-    "react-device-detect": "^1.12.1",
     "react-dom": "^16.13.1",
-    "react-nice-dates": "^3.0.4",
     "react-scripts": "3.4.1",
     "swr": "^0.2.3",
     "typescript": "~3.7.2"
