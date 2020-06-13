@@ -1,21 +1,29 @@
+image: node:14
+
+cache:
+  paths:
+    - node_modules/
+    - .yarn
+
 build site:
-  image: node:10.14.2
   stage: build
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn
   script:
-    - npm install --progress=false
-    - npm run build
+    - yarn build
   artifacts:
     expire_in: 1 week
     paths:
       - dist
-    
+
 pages:
-  image: node:10.14.2
   stage: deploy
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn
   script:
-    - npm install
-    - npm run build
-    - mv public public-vue
+    - yarn build
     - mv dist public
   artifacts:
     paths:
