@@ -24,23 +24,6 @@ export const EventFilter = ({
   <Row justify="center" className={style.eventFilter}>
     <Col xs={{ span: 16 }} md={{ span: 6 }} lg={{ span: 5 }}>
       <Select
-        placeholder="Event Type"
-        mode="multiple"
-        className={style.filterWidth}
-        onChange={(value: string[]) => setFilters({ eventType: value })}
-        value={eventType}
-        size="large"
-      >
-        {eventTypes?.map((event) => (
-          <Select.Option key={event.id} value={event.value}>
-            {event.value}
-          </Select.Option>
-        ))}
-      </Select>
-    </Col>
-
-    <Col xs={{ span: 16 }} md={{ span: 6, offset: 1 }} lg={{ span: 5 }}>
-      <Select
         placeholder="City"
         className={style.filterWidth}
         onChange={(value: string) => setFilters({ city: value })}
@@ -51,6 +34,23 @@ export const EventFilter = ({
         {cities?.map((city) => (
           <Select.Option key={city.id} value={city.value}>
             {city.value}
+          </Select.Option>
+        ))}
+      </Select>
+    </Col>
+
+    <Col xs={{ span: 16 }} md={{ span: 6, offset: 1 }} lg={{ span: 5 }}>
+      <Select
+        placeholder="Event Type"
+        mode="multiple"
+        className={style.filterWidth}
+        onChange={(value: string[]) => setFilters({ eventType: value })}
+        value={eventType}
+        size="large"
+      >
+        {eventTypes?.map((event) => (
+          <Select.Option key={event.id} value={event.value}>
+            {event.value}
           </Select.Option>
         ))}
       </Select>

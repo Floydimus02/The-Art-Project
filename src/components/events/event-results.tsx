@@ -10,7 +10,6 @@ import {
   Grid,
   Tag,
 } from "antd";
-const style = require("./event-results.module.scss");
 interface IEventResultsProps {
   events: any[];
 }
@@ -26,9 +25,6 @@ export const EventResults = ({ events }: IEventResultsProps) => {
         md={{ span: 20, offset: 2 }}
         lg={{ span: 18, offset: 3 }}
       >
-        <Typography.Title className={style.title} level={4}>
-          Events
-        </Typography.Title>
         <Collapse
           expandIconPosition={"right"}
           accordion

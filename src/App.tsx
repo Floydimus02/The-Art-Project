@@ -9,18 +9,16 @@ import { TapErrorboundary } from "./components/error/error-boundary";
 const { Content } = Layout;
 export const App = () => {
   return (
-    <Layout>
-      <SWRConfig
-        value={{
-          fetcher: (url: string) => Request.get(url).then((r) => r.data),
-        }}
-      >
-        <TapErrorboundary>
-          <Content style={{ minHeight: "100vh", position: "relative" }}>
-            <Main />
-          </Content>
-        </TapErrorboundary>
-      </SWRConfig>
-    </Layout>
+    <SWRConfig
+      value={{
+        fetcher: (url: string) => Request.get(url).then((r) => r.data),
+      }}
+    >
+      <TapErrorboundary>
+        <Content style={{ minHeight: "100vh", position: "relative" }}>
+          <Main />
+        </Content>
+      </TapErrorboundary>
+    </SWRConfig>
   );
 };
