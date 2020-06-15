@@ -1,6 +1,8 @@
 import React from "react";
-import { Row, Select, Col, DatePicker } from "antd";
+import { Row, Select, Col } from "antd";
 import { IFilterState } from "../../pages/Main";
+import { DateInput } from "../elements/date-input";
+
 const style = require("./event-filter.module.scss");
 
 interface IKeyValue {
@@ -22,7 +24,12 @@ export const EventFilter = ({
   setFilters,
 }: IEventFilterProps) => (
   <Row justify="center" className={style.eventFilter}>
-    <Col xs={{ span: 16 }} md={{ span: 6 }} lg={{ span: 5 }}>
+    <Col
+      xs={{ span: 20 }}
+      md={{ span: 12, offset: 1 }}
+      lg={{ span: 7, offset: 0 }}
+      style={{ padding: "0 5px" }}
+    >
       <Select
         placeholder="City"
         className={style.filterWidth}
@@ -39,7 +46,12 @@ export const EventFilter = ({
       </Select>
     </Col>
 
-    <Col xs={{ span: 16 }} md={{ span: 6, offset: 1 }} lg={{ span: 5 }}>
+    <Col
+      xs={{ span: 20 }}
+      md={{ span: 12, offset: 1 }}
+      lg={{ span: 7, offset: 0 }}
+      style={{ padding: "0 5px" }}
+    >
       <Select
         placeholder="Event Type"
         mode="multiple"
@@ -55,16 +67,13 @@ export const EventFilter = ({
         ))}
       </Select>
     </Col>
-    <Col xs={{ span: 16 }} md={{ span: 6, offset: 1 }} lg={{ span: 5 }}>
-      <DatePicker
-        className={style.filterWidth}
-        format="DD-MM-yyyy"
-        onChange={(date, datestring) =>
-          setFilters({ date: datestring, dateObject: date })
-        }
-        size="large"
-        value={dateObject}
-      />
+    <Col
+      xs={{ span: 20 }}
+      md={{ span: 12, offset: 1 }}
+      lg={{ span: 7, offset: 0 }}
+      style={{ padding: "0 5px" }}
+    >
+      <DateInput />
     </Col>
   </Row>
 );

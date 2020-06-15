@@ -59,7 +59,7 @@ export const Main = () => {
   });
 
   return (
-    <>
+    <div style={{ maxWidth: "1080px", margin: "auto" }}>
       <EventFilter
         eventTypes={eventTypeData?.eventTypes}
         cities={cityData?.cities}
@@ -68,6 +68,6 @@ export const Main = () => {
       />
 
       <EventResults events={filteredEvents || []} />
-    </>
+    </div>
   );
 };

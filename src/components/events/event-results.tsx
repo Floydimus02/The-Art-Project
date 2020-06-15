@@ -23,7 +23,7 @@ export const EventResults = ({ events }: IEventResultsProps) => {
       <Col
         xs={{ span: 22, offset: 1 }}
         md={{ span: 20, offset: 2 }}
-        lg={{ span: 18, offset: 3 }}
+        lg={{ span: 20, offset: 2 }}
       >
         <Collapse
           expandIconPosition={"right"}
