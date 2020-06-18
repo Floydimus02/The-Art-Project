@@ -7,67 +7,44 @@ import {
   Descriptions,
   Empty,
   Col,
-  Grid,
   Tag,
 } from "antd";
+
+import "./event-results.scss";
+const style = require("./event-results.module.scss");
+
 interface IEventResultsProps {
   events: any[];
+  nofilters: boolean;
 }
 
-const { useBreakpoint } = Grid;
-
-export const EventResults = ({ events }: IEventResultsProps) => {
-  const screens = useBreakpoint();
+export const EventResults = ({ events, nofilters }: IEventResultsProps) => {
   return (
     <Row>
       <Col
-        xs={{ span: 22, offset: 1 }}
+        xs={{ span: 24 }}
         md={{ span: 20, offset: 2 }}
         lg={{ span: 20, offset: 2 }}
       >
         <Collapse
           expandIconPosition={"right"}
           accordion
-          style={{ background: "none", border: "none" }}
+          className={style.collapse}
         >
           {events?.map((event: any) => (
             <Collapse.Panel
               key={event.id}
-              {...(screens.lg && {
-                extra: (
-                  <Row>
-                    <Tag color="blue">{event.city}</Tag>
-                    <Tag color="purple">{event.eventtype}</Tag>
-                  </Row>
-                ),
-              })}
-              style={{
-                marginBottom: "2rem",
-                border: "1px solid #d9d9d9",
-                background: "#fafafa",
-              }}
+              className={style.panel}
               header={
-                !screens.lg ? (
-                  <Space direction="vertical">
-                    <Row>{event.title}</Row>
-                    <Row>
-                      <Tag color="blue">{event.city}</Tag>
-                      <Tag color="purple">{event.eventtype}</Tag>
-                    </Row>
-                  </Space>
-                ) : (
-                  event.title
-                )
+                <Space direction="vertical">
+                  <Row>{event.title}</Row>
+                  <Row>
+                    <Tag color="#00bfa6">{event.eventtype}</Tag>
+                  </Row>
+                </Space>
               }
             >
               <Space direction="vertical">
-                <Typography.Link
-                  strong
-                  href={event.pleaseprovidesource}
-                  target="_blank"
-                >
-                  {event.title}
-                </Typography.Link>
                 <Typography.Paragraph type="secondary">
                   {event.description}
                 </Typography.Paragraph>
@@ -76,21 +53,35 @@ export const EventResults = ({ events }: IEventResultsProps) => {
                   <Descriptions.Item label="Artists">
                     {event.artists}
                   </Descriptions.Item>
+                  <Descriptions.Item label="Date">
+                    {event.startdate && event.enddate
+                      ? `${event.startdate} - ${event.enddate}`
+                      : event.startdate}
+                  </Descriptions.Item>
+                  {event.starttime && (
+                    <Descriptions.Item label="Time">
+                      {event.starttime}
+                    </Descriptions.Item>
+                  )}
+                  <Descriptions.Item label="Entry">
+                    {event.entryfee}
+                  </Descriptions.Item>
+                  {event.entryfee === "Paid" && (
+                    <Descriptions.Item label="Ticket price">
+                      {event.howmuchdoesitcost}
+                    </Descriptions.Item>
+                  )}
                 </Descriptions>
-                <Typography.Text>
-                  {event.startdate && event.enddate
-                    ? `${event.startdate} - ${event.enddate}`
-                    : event.startdate}
-                </Typography.Text>
-                {event.starttime && (
-                  <Typography.Text>{event.starttime}</Typography.Text>
-                )}
-                <Typography.Link>{event.venue}</Typography.Link>
+                <Descriptions>
+                  <Descriptions.Item label="Venue">
+                    <Typography.Link>{event.venue}</Typography.Link>
+                  </Descriptions.Item>
+                </Descriptions>
               </Space>
             </Collapse.Panel>
           ))}
         </Collapse>
-        {events?.length === 0 && <Empty />}
+        {events?.length === 0 && !nofilters && <Empty />}
       </Col>
     </Row>
   );

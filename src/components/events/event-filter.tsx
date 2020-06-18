@@ -1,8 +1,9 @@
 import React from "react";
-import { Row, Select, Col } from "antd";
+import { Row, Col, Tag } from "antd";
 import { IFilterState } from "../../pages/Main";
-import { DateInput } from "../elements/date-input";
-
+import { DateInput } from "../elements/inputs/date-input";
+import { CustomTagProps } from "rc-select/lib/interface/generator";
+import { Select, Option } from "../elements/inputs/select";
 const style = require("./event-filter.module.scss");
 
 interface IKeyValue {
@@ -17,63 +18,77 @@ interface IEventFilterProps {
   setFilters: (filters: Partial<IFilterState>) => void;
 }
 
+const tagRender = (props: CustomTagProps) => {
+  const { label, closable, onClose } = props;
+
+  return (
+    <Tag
+      color={"#00bfa6"}
+      closable={closable}
+      onClose={onClose}
+      style={{ marginRight: 3 }}
+    >
+      {label}
+    </Tag>
+  );
+};
+
 export const EventFilter = ({
   eventTypes,
   cities,
-  filters: { eventType, city, dateObject },
+  filters: { eventType, city, dateRange },
   setFilters,
-}: IEventFilterProps) => (
-  <Row justify="center" className={style.eventFilter}>
-    <Col
-      xs={{ span: 20 }}
-      md={{ span: 12, offset: 1 }}
-      lg={{ span: 7, offset: 0 }}
-      style={{ padding: "0 5px" }}
-    >
-      <Select
-        placeholder="City"
-        className={style.filterWidth}
-        onChange={(value: string) => setFilters({ city: value })}
-        value={city}
-        size="large"
-        allowClear
+}: IEventFilterProps) => {
+  return (
+    <Row className={style.eventFilter}>
+      <Col
+        xs={{ span: 24 }}
+        md={{ span: 12, offset: 1 }}
+        lg={{ span: 7, offset: 0 }}
+        className={style.filterElement}
       >
-        {cities?.map((city) => (
-          <Select.Option key={city.id} value={city.value}>
-            {city.value}
-          </Select.Option>
-        ))}
-      </Select>
-    </Col>
-
-    <Col
-      xs={{ span: 20 }}
-      md={{ span: 12, offset: 1 }}
-      lg={{ span: 7, offset: 0 }}
-      style={{ padding: "0 5px" }}
-    >
-      <Select
-        placeholder="Event Type"
-        mode="multiple"
-        className={style.filterWidth}
-        onChange={(value: string[]) => setFilters({ eventType: value })}
-        value={eventType}
-        size="large"
+        <Select
+          placeholder="City"
+          onChange={(value) => setFilters({ city: value as string })}
+          value={city}
+          showSearch
+          allowClear
+        >
+          {cities?.map((city) => (
+            <Option key={city.id} value={city.value}>
+              {city.value}
+            </Option>
+          ))}
+        </Select>
+      </Col>
+      <Col
+        xs={{ span: 24 }}
+        md={{ span: 12, offset: 1 }}
+        lg={{ span: 7, offset: 0 }}
+        className={style.filterElement}
       >
-        {eventTypes?.map((event) => (
-          <Select.Option key={event.id} value={event.value}>
-            {event.value}
-          </Select.Option>
-        ))}
-      </Select>
-    </Col>
-    <Col
-      xs={{ span: 20 }}
-      md={{ span: 12, offset: 1 }}
-      lg={{ span: 7, offset: 0 }}
-      style={{ padding: "0 5px" }}
-    >
-      <DateInput />
-    </Col>
-  </Row>
-);
+        <Select
+          placeholder="Event Type"
+          mode="multiple"
+          tagRender={tagRender}
+          onChange={(value) => setFilters({ eventType: value as string[] })}
+          value={eventType}
+        >
+          {eventTypes?.map((event) => (
+            <Option key={event.id} value={event.value}>
+              {event.value}
+            </Option>
+          ))}
+        </Select>
+      </Col>
+      <Col
+        xs={{ span: 24 }}
+        md={{ span: 12, offset: 1 }}
+        lg={{ span: 7, offset: 0 }}
+        className={style.filterElement}
+      >
+        <DateInput onChange={(dateRange) => setFilters({ dateRange })} />
+      </Col>
+    </Row>
+  );
+};

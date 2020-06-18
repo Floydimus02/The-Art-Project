@@ -2,13 +2,12 @@ import React, { useReducer } from "react";
 import useSWR from "swr";
 import { EventFilter } from "../components/events/event-filter";
 import { EventResults } from "../components/events/event-results";
-import moment, { Moment } from "moment";
+import { parseDate, isDateBetween } from "../utils/date-functions";
 
 export interface IFilterState {
   city: string | undefined;
-  date: string;
   eventType: string[];
-  dateObject: Moment | null;
+  dateRange: [Date | null, Date | null];
 }
 
 export const Main = () => {
@@ -20,8 +19,7 @@ export const Main = () => {
     {
       city: undefined,
       eventType: [],
-      date: "",
-      dateObject: null,
+      dateRange: [null, null],
     }
   );
   const { data: eventData, error: eventError } = useSWR<{ events: any[] }>(
@@ -44,30 +42,50 @@ export const Main = () => {
     if (state.city && event.city !== state.city) {
       return false;
     }
-    if (state.date) {
+    if (state.dateRange[0] && state.dateRange[1]) {
       if (event.startdate && event.enddate) {
-        const startDate = moment(event.startdate, "DD-MM-YYYY");
-        const endDate = moment(event.enddate, "DD-MM-YYYY");
-        return state.dateObject?.isBetween(startDate, endDate);
+        const startDate = parseDate(event.startdate);
+        const endDate = parseDate(event.enddate);
+        return (
+          isDateBetween(startDate, state.dateRange[0], state.dateRange[1]) ||
+          isDateBetween(endDate, state.dateRange[0], state.dateRange[1])
+        );
       } else if (event.startdate) {
-        return event.startdate === state.date;
+        const startDate = parseDate(event.startdate);
+        return isDateBetween(startDate, state.dateRange[0], state.dateRange[1]);
       } else {
         return false;
       }
+    }
+    if (state.eventType.length === 0 && !state.city && !state.dateRange[0]) {
+      return false;
     }
     return true;
   });
 
   return (
-    <div style={{ maxWidth: "1080px", margin: "auto" }}>
+    <div
+      style={{
+        maxWidth: "1080px",
+        margin: "auto",
+        padding: "0 1rem",
+        transition: "0.4s all ease",
+      }}
+    >
       <EventFilter
         eventTypes={eventTypeData?.eventTypes}
         cities={cityData?.cities}
         filters={state}
         setFilters={setState}
       />
-
-      <EventResults events={filteredEvents || []} />
+      <div style={{ marginTop: "1rem" }}>
+        <EventResults
+          events={filteredEvents || []}
+          nofilters={
+            state.eventType.length === 0 && !state.city && !state.dateRange[0]
+          }
+        />
+      </div>
     </div>
   );
 };
