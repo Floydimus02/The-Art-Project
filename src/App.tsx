@@ -9,17 +9,15 @@ import { Background } from "./components/elements/background";
 
 export const App = () => {
   return (
-    <div style={{ overflowY: "auto" }}>
-      <SWRConfig
-        value={{
-          fetcher: (url: string) => Request.get(url).then((r) => r.data),
-        }}
-      >
-        <TapErrorboundary>
-          <Background />
-          <Main />
-        </TapErrorboundary>
-      </SWRConfig>
-    </div>
+    <SWRConfig
+      value={{
+        fetcher: (url: string) => Request.get(url).then((r) => r.data),
+      }}
+    >
+      <TapErrorboundary>
+        <Background />
+        <Main />
+      </TapErrorboundary>
+    </SWRConfig>
   );
 };

@@ -9,11 +9,16 @@ import {
   Col,
   Tag,
   Card,
+  Grid,
 } from "antd";
 
 import "./event-results.scss";
 import { CaretUpOutlined } from "@ant-design/icons";
+import { ReadMore } from "../elements/readMore";
+import { formatDate } from "../../utils/date-functions";
 const style = require("./event-results.module.scss");
+
+const { useBreakpoint } = Grid;
 
 interface IEventResultsProps {
   events: any[];
@@ -26,6 +31,8 @@ export const EventResults = ({
   nofilters,
   loading,
 }: IEventResultsProps) => {
+  const { lg } = useBreakpoint();
+
   if (loading) {
     return (
       <Row>
@@ -46,6 +53,7 @@ export const EventResults = ({
       </Row>
     );
   }
+
   return (
     <Row>
       <Col
@@ -76,17 +84,22 @@ export const EventResults = ({
             >
               <Space direction="vertical">
                 <Typography.Paragraph type="secondary">
-                  {event.description}
+                  <ReadMore
+                    text={event.description}
+                    maxLength={lg ? 200 : 100}
+                  />
                 </Typography.Paragraph>
-                <Typography.Link>Read more</Typography.Link>
-                <Descriptions>
+                <Descriptions column={lg ? 2 : 1}>
                   <Descriptions.Item label="Artists">
                     {event.artists}
                   </Descriptions.Item>
                   <Descriptions.Item label="Date">
-                    {event.startdate && event.enddate
-                      ? `${event.startdate} - ${event.enddate}`
-                      : event.startdate}
+                    {event.startDate && event.endDate
+                      ? `${formatDate(
+                          event.startDate,
+                          "EEE, dd MMMM yyyy"
+                        )} to ${formatDate(event.endDate, "EEE, dd MMMM yyyy")}`
+                      : formatDate(event.startDate, "EEE, dd MMMM yyyy")}
                   </Descriptions.Item>
                   {event.starttime && (
                     <Descriptions.Item label="Time">
@@ -98,13 +111,24 @@ export const EventResults = ({
                   </Descriptions.Item>
                   {event.entryfee === "Paid" && (
                     <Descriptions.Item label="Ticket price">
-                      {event.howmuchdoesitcost}
+                      {new Intl.NumberFormat("en-IN", {
+                        style: "currency",
+                        currency: "INR",
+                      }).format(event.howmuchdoesitcost)}
                     </Descriptions.Item>
                   )}
                 </Descriptions>
-                <Descriptions>
+                <Descriptions column={1}>
                   <Descriptions.Item label="Venue">
                     <Typography.Link>{event.venue}</Typography.Link>
+                  </Descriptions.Item>
+                  <Descriptions.Item>
+                    <Typography.Link
+                      target="_blank"
+                      href={event.ticketingregistrationlink}
+                    >
+                      {event.entryfee === "Paid" ? "Tickets" : "Website"}
+                    </Typography.Link>
                   </Descriptions.Item>
                 </Descriptions>
               </Space>

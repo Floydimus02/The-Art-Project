@@ -78,7 +78,7 @@ export const Events = memo(({ cities }: IEventProps) => {
       />
       <div style={{ marginTop: "1rem" }}>
         <EventResults
-          loading={!data}
+          loading={!!state.city && !data}
           events={filteredEvents || []}
           nofilters={
             state.eventType.length === 0 && !state.city && !state.dateRange[0]

@@ -1,7 +1,10 @@
 import { format, parse, isAfter, isBefore, isEqual } from "date-fns";
 
-export const formatDate = (date: Date, formatString: string = "E, MMM dd") => {
-  return format(date, formatString);
+export const formatDate = (
+  date: Date | string,
+  formatString: string = "E, dd MMM yyyy"
+) => {
+  return format(date instanceof Date ? date : new Date(date), formatString);
 };
 
 export const parseDate = (
