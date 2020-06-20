@@ -8,17 +8,44 @@ import {
   Empty,
   Col,
   Tag,
+  Card,
 } from "antd";
 
 import "./event-results.scss";
+import { CaretUpOutlined } from "@ant-design/icons";
 const style = require("./event-results.module.scss");
 
 interface IEventResultsProps {
   events: any[];
   nofilters: boolean;
+  loading: boolean;
 }
 
-export const EventResults = ({ events, nofilters }: IEventResultsProps) => {
+export const EventResults = ({
+  events,
+  nofilters,
+  loading,
+}: IEventResultsProps) => {
+  if (loading) {
+    return (
+      <Row>
+        <Col
+          xs={{ span: 24 }}
+          md={{ span: 20, offset: 2 }}
+          lg={{ span: 20, offset: 2 }}
+        >
+          <Card loading />
+        </Col>
+        <Col
+          xs={{ span: 24 }}
+          md={{ span: 20, offset: 2 }}
+          lg={{ span: 20, offset: 2 }}
+        >
+          <Card loading />
+        </Col>
+      </Row>
+    );
+  }
   return (
     <Row>
       <Col
@@ -29,6 +56,9 @@ export const EventResults = ({ events, nofilters }: IEventResultsProps) => {
         <Collapse
           expandIconPosition={"right"}
           accordion
+          expandIcon={({ isActive }) => (
+            <CaretUpOutlined rotate={isActive ? 180 : 0} />
+          )}
           className={style.collapse}
         >
           {events?.map((event: any) => (

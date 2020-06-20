@@ -1,17 +1,31 @@
 import React, { useState, useCallback } from "react";
 import "react-modern-calendar-datepicker/lib/DatePicker.css";
-import DatePicker, { DayRange } from "react-modern-calendar-datepicker";
+import DatePicker, {
+  DayRange,
+  DatePickerProps,
+  utils,
+} from "react-modern-calendar-datepicker";
 import { Button, Row, Col } from "antd";
 import { Input } from "./input";
 import { formatDate } from "../../../utils/date-functions";
 import { CloseCircleFilled } from "@ant-design/icons";
+import { InputProps } from "antd/lib/input";
+
 const style = require("./date-input.module.scss");
 
-export interface IDateInputProps {
+export interface IDateInputProps
+  extends Omit<DatePickerProps<DayRange>, "onChange" | "value"> {
+  inputProps?: Partial<InputProps>;
   onChange: (dateRange: [Date | null, Date | null]) => void;
+  disabled?: boolean;
 }
 
-export const DateInput = ({ onChange }: IDateInputProps) => {
+export const DateInput = ({
+  onChange,
+  disabled,
+  inputProps,
+  ...rest
+}: IDateInputProps) => {
   const [selectedDayRange, setSelectedDayRange] = useState<DayRange>({
     from: null,
     to: null,
@@ -40,14 +54,18 @@ export const DateInput = ({ onChange }: IDateInputProps) => {
           }
           placeholder="Select date"
           readOnly
+          {...inputProps}
         />
       );
     },
-    [selectedDayRange.from, selectedDayRange.to]
+    [selectedDayRange.from, selectedDayRange.to, inputProps]
   );
 
   const onDateChange = (value: DayRange) => {
+    console.log(value.from?.year);
     if (value.from && value.to) {
+      value.from.month -= 1;
+      value.to.month -= 1;
       onChange([
         new Date(value.from?.year, value.from?.month, value.from?.day),
         new Date(value.to?.year, value.to?.month, value.to?.day),
@@ -58,6 +76,10 @@ export const DateInput = ({ onChange }: IDateInputProps) => {
     setSelectedDayRange(value);
   };
 
+  if (disabled) {
+    return <Input placeholder="Select date" disabled />;
+  }
+
   return (
     <Row style={{ flexWrap: "nowrap" }}>
       <Col flex={1}>
@@ -67,6 +89,8 @@ export const DateInput = ({ onChange }: IDateInputProps) => {
           renderInput={formatRange}
           onChange={onDateChange}
           colorPrimary="#00bfa6"
+          minimumDate={utils("en").getToday()}
+          {...rest}
         />
       </Col>
       {selectedDayRange.from && selectedDayRange.to && (
