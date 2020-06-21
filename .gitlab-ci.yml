@@ -12,10 +12,6 @@ build site:
     - yarn
   script:
     - yarn build
-  artifacts:
-    expire_in: 1 week
-    paths:
-      - build
 
 pages:
   stage: deploy
@@ -27,6 +23,7 @@ pages:
     - rm -rf public
     - mv build public
   artifacts:
+    expire_in: 1 week
     paths:
       - public
   only:
