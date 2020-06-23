@@ -1,4 +1,3 @@
-import { Button } from "antd";
 import React, { useState } from "react";
 
 interface IReadMoreProps {
@@ -28,14 +27,9 @@ const getTextToDisplay = ({
 export const ReadMore = ({ text, maxLength }: IReadMoreProps) => {
   const [showAll, setShowAll] = useState(false);
   const trigger = (
-    <Button
-      size="small"
-      style={{ padding: 0 }}
-      onClick={() => setShowAll(!showAll)}
-      type="link"
-    >
+    <button style={{ padding: 0 }} onClick={() => setShowAll(!showAll)}>
       {showAll ? "Read less" : "Read more"}
-    </Button>
+    </button>
   );
   const displayText = getTextToDisplay({ text, maxLength, showAll });
   return (

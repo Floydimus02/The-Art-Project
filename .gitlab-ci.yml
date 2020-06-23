@@ -12,6 +12,9 @@ build site:
     - yarn
   script:
     - yarn build
+  only:
+    - master
+    - development
 
 pages:
   stage: deploy

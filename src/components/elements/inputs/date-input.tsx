@@ -5,11 +5,8 @@ import DatePicker, {
   DatePickerProps,
   utils,
 } from "react-modern-calendar-datepicker";
-import { Button, Row, Col } from "antd";
-import { Input } from "./input";
+import { Input, InputProps } from "./input";
 import { formatDate } from "../../../utils/date-functions";
-import { CloseCircleFilled } from "@ant-design/icons";
-import { InputProps } from "antd/lib/input";
 
 const style = require("./date-input.module.scss");
 
@@ -30,6 +27,24 @@ export const DateInput = ({
     from: null,
     to: null,
   });
+
+  const onDateChange = useCallback(
+    (value: DayRange) => {
+      console.log(value.from?.year);
+      if (value.from && value.to) {
+        value.from.month -= 1;
+        value.to.month -= 1;
+        onChange([
+          new Date(value.from?.year, value.from?.month, value.from?.day),
+          new Date(value.to?.year, value.to?.month, value.to?.day),
+        ]);
+      } else {
+        onChange([null, null]);
+      }
+      setSelectedDayRange(value);
+    },
+    [onChange]
+  );
 
   const formatRange = useCallback(
     ({ ref }) => {
@@ -54,57 +69,27 @@ export const DateInput = ({
           }
           placeholder="Select date"
           readOnly
+          onClear={() => onDateChange({ from: null, to: null })}
           {...inputProps}
         />
       );
     },
-    [selectedDayRange.from, selectedDayRange.to, inputProps]
+    [selectedDayRange.from, selectedDayRange.to, inputProps, onDateChange]
   );
-
-  const onDateChange = (value: DayRange) => {
-    console.log(value.from?.year);
-    if (value.from && value.to) {
-      value.from.month -= 1;
-      value.to.month -= 1;
-      onChange([
-        new Date(value.from?.year, value.from?.month, value.from?.day),
-        new Date(value.to?.year, value.to?.month, value.to?.day),
-      ]);
-    } else {
-      onChange([null, null]);
-    }
-    setSelectedDayRange(value);
-  };
 
   if (disabled) {
     return <Input placeholder="Select date" disabled />;
   }
 
   return (
-    <Row style={{ flexWrap: "nowrap" }}>
-      <Col flex={1}>
-        <DatePicker
-          wrapperClassName={style.width}
-          value={selectedDayRange}
-          renderInput={formatRange}
-          onChange={onDateChange}
-          colorPrimary="#00bfa6"
-          minimumDate={utils("en").getToday()}
-          {...rest}
-        />
-      </Col>
-      {selectedDayRange.from && selectedDayRange.to && (
-        <Col>
-          <Button
-            onClick={() => onDateChange({ from: null, to: null })}
-            style={{ padding: "5px", height: "100%" }}
-            className={style.clearIcon}
-            icon={
-              <CloseCircleFilled style={{ color: "rgba(0, 0, 0, 0.25)" }} />
-            }
-          />
-        </Col>
-      )}
-    </Row>
+    <DatePicker
+      wrapperClassName={style.width}
+      value={selectedDayRange}
+      renderInput={formatRange}
+      onChange={onDateChange}
+      colorPrimary="#00bfa6"
+      minimumDate={utils("en").getToday()}
+      {...rest}
+    />
   );
 };

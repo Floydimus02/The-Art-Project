@@ -1,25 +1,11 @@
 import React from "react";
-import ASelect, { SelectProps, SelectValue } from "antd/es/select";
+import RSelect, { Props } from "react-select";
 
-const defaultProps: Partial<Omit<
-  SelectProps<SelectValue>,
-  "value" | "defaultValue"
->> = {
-  bordered: false,
-  size: "large",
+export type SelectOption = {
+  label: string;
+  value: string;
 };
 
-export class Select<VT extends SelectValue> extends React.Component<
-  SelectProps<VT>
-> {
-  render() {
-    const { children, ...rest } = this.props;
-    return (
-      <ASelect {...defaultProps} {...rest}>
-        {children}
-      </ASelect>
-    );
-  }
-}
-
-export const Option = ASelect.Option;
+export const Select = (props: Props<SelectOption>) => {
+  return <RSelect<SelectOption> {...props} />;
+};

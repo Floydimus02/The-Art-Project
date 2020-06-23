@@ -1,24 +1,15 @@
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React from "react";
-import {
-  Collapse,
-  Row,
-  Typography,
-  Space,
-  Descriptions,
-  Empty,
-  Col,
-  Tag,
-  Card,
-  Grid,
-} from "antd";
+import { Tag } from "../elements/tag/tag";
+import { useMedia } from "react-use";
+/** @jsx jsx */
+import { jsx } from "@emotion/core";
 
 import "./event-results.scss";
-import { CaretUpOutlined } from "@ant-design/icons";
 import { ReadMore } from "../elements/readMore";
 import { formatDate } from "../../utils/date-functions";
-const style = require("./event-results.module.scss");
-
-const { useBreakpoint } = Grid;
+import { Accordion } from "../elements/accordion/accordion";
+import { AccordionPanel } from "../elements/accordion/accordion-panel";
 
 interface IEventResultsProps {
   events: any[];
@@ -31,112 +22,114 @@ export const EventResults = ({
   nofilters,
   loading,
 }: IEventResultsProps) => {
-  const { lg } = useBreakpoint();
+  const isLarge = useMedia("min-width:1024px");
 
   if (loading) {
-    return (
-      <Row>
-        <Col
-          xs={{ span: 24 }}
-          md={{ span: 20, offset: 2 }}
-          lg={{ span: 20, offset: 2 }}
-        >
-          <Card loading />
-        </Col>
-        <Col
-          xs={{ span: 24 }}
-          md={{ span: 20, offset: 2 }}
-          lg={{ span: 20, offset: 2 }}
-        >
-          <Card loading />
-        </Col>
-      </Row>
-    );
+    return <div>loading...</div>;
   }
 
   return (
-    <Row>
-      <Col
-        xs={{ span: 24 }}
-        md={{ span: 20, offset: 2 }}
-        lg={{ span: 20, offset: 2 }}
-      >
-        <Collapse
-          expandIconPosition={"right"}
-          accordion
-          expandIcon={({ isActive }) => (
-            <CaretUpOutlined rotate={isActive ? 180 : 0} />
-          )}
-          className={style.collapse}
-        >
-          {events?.map((event: any) => (
-            <Collapse.Panel
-              key={event.id}
-              className={style.panel}
+    <div className="row">
+      <div className="col-xs-12 col-md-10 col-md-offset-1">
+        <Accordion>
+          {events?.map((event: any, index) => (
+            <AccordionPanel
+              key={index}
+              id={index}
               header={
-                <Space direction="vertical">
-                  <Row>{event.title}</Row>
-                  <Row>
+                <div>
+                  <div>
+                    <h3 css={{ color: "inherit" }}>{event.title}</h3>
+                  </div>
+                  <div>
                     <Tag color="#00bfa6">{event.eventtype}</Tag>
-                  </Row>
-                </Space>
+                  </div>
+                </div>
               }
             >
-              <Space direction="vertical">
-                <Typography.Paragraph type="secondary">
-                  <ReadMore
-                    text={event.description}
-                    maxLength={lg ? 200 : 100}
-                  />
-                </Typography.Paragraph>
-                <Descriptions column={lg ? 2 : 1}>
-                  <Descriptions.Item label="Artists">
-                    {event.artists}
-                  </Descriptions.Item>
-                  <Descriptions.Item label="Date">
-                    {event.startDate && event.endDate
-                      ? `${formatDate(
-                          event.startDate,
-                          "EEE, dd MMMM yyyy"
-                        )} to ${formatDate(event.endDate, "EEE, dd MMMM yyyy")}`
-                      : formatDate(event.startDate, "EEE, dd MMMM yyyy")}
-                  </Descriptions.Item>
+              <div css={{ paddingTop: "1rem" }}>
+                <ReadMore
+                  text={event.description}
+                  maxLength={isLarge ? 200 : 100}
+                />
+
+                <div className="row">
+                  <div
+                    className="col-xs-12 col-md-6"
+                    css={{ paddingBottom: "1rem" }}
+                  >
+                    <span>Artists: </span>
+                    <span>{event.artists}</span>
+                  </div>
+                  <div
+                    className="col-xs-12 col-md-6"
+                    css={{ paddingBottom: "1rem" }}
+                  >
+                    <span>Date: </span>
+                    <span>
+                      {event.startDate && event.endDate
+                        ? `${formatDate(
+                            event.startDate,
+                            "EEE, dd MMMM yyyy"
+                          )} to ${formatDate(
+                            event.endDate,
+                            "EEE, dd MMMM yyyy"
+                          )}`
+                        : formatDate(event.startDate, "EEE, dd MMMM yyyy")}
+                    </span>
+                  </div>
+
                   {event.starttime && (
-                    <Descriptions.Item label="Time">
-                      {event.starttime}
-                    </Descriptions.Item>
+                    <div
+                      className="col-xs-12 col-md-6"
+                      css={{ paddingBottom: "1rem" }}
+                    >
+                      <span>Time: </span>
+                      <span>{event.starttime}</span>
+                    </div>
                   )}
-                  <Descriptions.Item label="Entry">
-                    {event.entryfee}
-                  </Descriptions.Item>
+                  <div
+                    className="col-xs-12 col-md-6"
+                    css={{ paddingBottom: "1rem" }}
+                  >
+                    <span>Entry: </span>
+                    <span>{event.entryfee}</span>
+                  </div>
                   {event.entryfee === "Paid" && (
-                    <Descriptions.Item label="Ticket price">
-                      {new Intl.NumberFormat("en-IN", {
-                        style: "currency",
-                        currency: "INR",
-                      }).format(event.howmuchdoesitcost)}
-                    </Descriptions.Item>
+                    <div
+                      className="col-xs-12 col-md-6"
+                      css={{ paddingBottom: "1rem" }}
+                    >
+                      <span>Ticket Price: </span>
+                      <span>
+                        {new Intl.NumberFormat("en-IN", {
+                          style: "currency",
+                          currency: "INR",
+                        }).format(event.howmuchdoesitcost)}
+                      </span>
+                    </div>
                   )}
-                </Descriptions>
-                <Descriptions column={1}>
-                  <Descriptions.Item label="Venue">
-                    <Typography.Link>{event.venue}</Typography.Link>
-                  </Descriptions.Item>
-                  <Descriptions.Item>
-                    <Typography.Link
+                </div>
+                <div className="row">
+                  <div className="col-xs-12" css={{ paddingBottom: "1rem" }}>
+                    <span>Venue: </span>
+                    <span>{event.venue}</span>
+                  </div>
+                  <div className="col-xs-12" css={{ paddingBottom: "1rem" }}>
+                    <a
                       target="_blank"
+                      rel="noopener noreferrer"
                       href={event.ticketingregistrationlink}
                     >
                       {event.entryfee === "Paid" ? "Tickets" : "Website"}
-                    </Typography.Link>
-                  </Descriptions.Item>
-                </Descriptions>
-              </Space>
-            </Collapse.Panel>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </AccordionPanel>
           ))}
-        </Collapse>
-        {events?.length === 0 && !nofilters && <Empty />}
-      </Col>
-    </Row>
+        </Accordion>
+      </div>
+    </div>
   );
 };

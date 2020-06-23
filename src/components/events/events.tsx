@@ -4,10 +4,11 @@ import { EventResults } from "./event-results";
 import React, { useReducer, memo } from "react";
 import { isDateBetween } from "../../utils/date-functions";
 import useSWR from "swr";
+import { SelectOption } from "../elements/inputs/select2";
 
 export interface IFilterState {
-  city: string | undefined;
-  eventType: string[];
+  city: SelectOption | undefined;
+  eventType: SelectOption[];
   dateRange: [Date | null, Date | null];
 }
 
@@ -29,18 +30,19 @@ export const Events = memo(({ cities }: IEventProps) => {
   );
 
   const { data, error } = useSWR(
-    state.city ? `${state.city}_events.json` : null
+    state.city ? `${state.city.value}_events.json` : null
   );
   if (error) {
     throw error;
   }
 
   const filteredEvents = data?.events.filter((event: any) => {
-    if (state.city && event.city.id !== state.city) {
+    if (state.city && event.city.id !== state.city.value) {
       return false;
     }
     if (state.eventType.length > 0) {
-      if (!state.eventType.includes(event.eventtype)) {
+      const eventTypes = state.eventType.map((type) => type.value);
+      if (!eventTypes.includes(event.eventType.id)) {
         return false;
       }
     }
@@ -70,7 +72,8 @@ export const Events = memo(({ cities }: IEventProps) => {
       <EventFilter
         eventTypes={
           state.city &&
-          cities.filter((city: any) => city.id === state.city)[0].eventTypes
+          cities.filter((city: any) => city.id === state.city?.value)[0]
+            .eventTypes
         }
         cities={cities}
         filters={state}

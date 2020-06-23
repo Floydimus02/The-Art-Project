@@ -1,5 +1,4 @@
 import React, { Component, ErrorInfo } from "react";
-import { Result, Button } from "antd";
 
 export class TapErrorboundary extends Component {
   state = {
@@ -18,18 +17,7 @@ export class TapErrorboundary extends Component {
 
   render() {
     if (this.state.error) {
-      return (
-        <Result
-          status="500"
-          title="Error occurred"
-          subTitle="Sorry, we are not able to fetch the data now. Please try after sometime."
-          extra={
-            <Button type="primary" onClick={() => window.location.reload()}>
-              Refresh
-            </Button>
-          }
-        />
-      );
+      return <h1>404</h1>;
     }
     return this.props.children;
   }

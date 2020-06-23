@@ -1,13 +1,20 @@
 .background {
   margin-top: 1rem;
-  background: url(../../images/undraw_celebration_0jvk.svg) no-repeat center;
-  background-size: contain;
-  height: 20rem;
+  background: url(../../images/undraw_celebration_0jvk.svg) no-repeat;
+  background-size: 40%;
+  background-position: 80% 10%;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: -10;
   @media screen and (max-width: 420px) {
-    height: 15rem;
+    background-size: 80%;
   }
 
-  @media screen and (min-width: 768px) {
-    height: 25rem;
+  @media screen and (max-width: 768px) {
+    background-size: 80%;
   }
 }
