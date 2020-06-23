@@ -4,7 +4,7 @@ import { EventResults } from "./event-results";
 import React, { useReducer, memo } from "react";
 import { isDateBetween } from "../../utils/date-functions";
 import useSWR from "swr";
-import { SelectOption } from "../elements/inputs/select2";
+import { SelectOption } from "../elements/inputs/select";
 
 export interface IFilterState {
   city: SelectOption | undefined;

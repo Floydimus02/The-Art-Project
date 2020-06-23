@@ -1,7 +1,7 @@
 import React from "react";
 import { IFilterState } from "./events";
 import { DateInput } from "../elements/inputs/date-input";
-import { Select, SelectOption } from "../elements/inputs/select2";
+import { Select, SelectOption } from "../elements/inputs/select";
 import { Sticky } from "react-sticky";
 const style = require("./event-filter.module.scss");
 
