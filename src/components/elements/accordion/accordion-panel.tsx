@@ -19,7 +19,9 @@ const panelStyle = css`
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09), 0 1px 2px rgba(0, 0, 0, 0.14);
   background-color: #fff;
   overflow-y: hidden;
-  padding: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 `;
 
 export const AccordionPanel = ({
@@ -31,10 +33,19 @@ export const AccordionPanel = ({
   const isActive = active === id;
 
   return (
-    <motion.div css={panelStyle}>
+    <motion.div
+      css={panelStyle}
+      initial={{ opacity: 0, translateY: 20 }}
+      animate={{ opacity: 1, translateY: 0 }}
+      exit={{ opacity: 0 }}
+    >
       <motion.header
         initial={false}
-        style={{ margin: 0, display: "flex" }}
+        style={{
+          margin: 0,
+          display: "flex",
+          userSelect: "none",
+        }}
         onClick={() => setActive(isActive ? -1 : id)}
       >
         <div css={{ flex: 1 }}>{header}</div>
@@ -56,7 +67,7 @@ export const AccordionPanel = ({
               open: { opacity: 1, height: "auto" },
               collapsed: { opacity: 0, height: 0 },
             }}
-            transition={{ duration: 0.8, ease: [0.04, 0.62, 0.23, 0.98] }}
+            transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
           >
             {children}
           </motion.section>

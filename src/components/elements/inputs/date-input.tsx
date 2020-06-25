@@ -30,7 +30,6 @@ export const DateInput = ({
 
   const onDateChange = useCallback(
     (value: DayRange) => {
-      console.log(value.from?.year);
       if (value.from && value.to) {
         value.from.month -= 1;
         value.to.month -= 1;
@@ -61,16 +60,15 @@ export const DateInput = ({
       }
       return (
         <Input
+          {...inputProps}
           ref={ref}
           value={
             formattedFromDate && formattedToDate
               ? `${formattedFromDate} - ${formattedToDate}`
-              : undefined
+              : ""
           }
-          placeholder="Select date"
           readOnly
           onClear={() => onDateChange({ from: null, to: null })}
-          {...inputProps}
         />
       );
     },
@@ -78,7 +76,7 @@ export const DateInput = ({
   );
 
   if (disabled) {
-    return <Input placeholder="Select date" disabled />;
+    return <Input {...inputProps} ref={inputProps?.ref as any} disabled />;
   }
 
   return (

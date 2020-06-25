@@ -64,12 +64,24 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       clearButtonStyle,
       onClear,
       value,
+      disabled,
       ...props
     },
     ref
   ) => {
     return (
-      <div css={[defaultContainerStyles, containerStyles]}>
+      <div
+        css={[
+          defaultContainerStyles,
+          disabled
+            ? {
+                backgroundColor: "hsl(0, 0%, 95%)",
+                borderColor: "hsl(0, 0%, 95%)",
+              }
+            : {},
+          containerStyles,
+        ]}
+      >
         <input
           {...props}
           ref={ref}

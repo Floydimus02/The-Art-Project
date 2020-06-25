@@ -1,6 +1,5 @@
 import React from "react";
 import "flexboxgrid";
-import "antd/dist/antd.css";
 import "./theme/main.scss";
 import { Main } from "./pages/Main";
 import { SWRConfig } from "swr";
@@ -8,6 +7,8 @@ import { Request } from "./api/axios";
 import { TapErrorboundary } from "./components/error/error-boundary";
 import { Background } from "./components/elements/background";
 import { Hero } from "./components/events/hero";
+import { StickyContainer } from "react-sticky";
+import { ScrollToTop } from "./components/elements/scroll/scroll-top";
 
 export const App = () => {
   return (
@@ -17,9 +18,12 @@ export const App = () => {
       }}
     >
       <TapErrorboundary>
-        <Background />
-        <Hero />
-        <Main />
+        <StickyContainer>
+          <Hero />
+          <Main />
+          <Background />
+          <ScrollToTop />
+        </StickyContainer>
       </TapErrorboundary>
     </SWRConfig>
   );

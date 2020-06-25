@@ -1,5 +1,6 @@
 import React, { useState, ReactElement } from "react";
 import { AccordionContext } from "./accordion-context";
+import { AnimatePresence } from "framer-motion";
 
 interface AccordionProps {
   children: ReactElement[];
@@ -15,7 +16,7 @@ export const Accordion = ({ children }: AccordionProps) => {
         setActive: setActivePanel,
       }}
     >
-      {children}
+      <AnimatePresence>{children}</AnimatePresence>
     </AccordionContext.Provider>
   );
 };
