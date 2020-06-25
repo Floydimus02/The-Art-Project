@@ -6,7 +6,6 @@ import ReactPlaceHolder from "react-placeholder";
 /** @jsx jsx */
 import { jsx } from "@emotion/core";
 
-import "./event-results.scss";
 import { ReadMore } from "../elements/readMore";
 import { formatDate } from "../../utils/date-functions";
 import { Accordion } from "../elements/accordion/accordion";
@@ -67,34 +66,32 @@ export const EventResults = ({
                           event.startDate,
                           "EEE, dd MMMM yyyy"
                         )} to ${formatDate(event.endDate, "EEE, dd MMMM yyyy")}`
-                      : formatDate(event.startDate, "EEE, dd MMMM yyyy")}
+                      : event.startDate
+                      ? formatDate(event.startDate, "EEE, dd MMMM yyyy")
+                      : "TBD"}
                   </Description>
 
                   {event.starttime && (
                     <Description label="Time">{event.starttime}</Description>
                   )}
 
-                  <Description label="Entry">{event.entryfee}</Description>
-
-                  {event.entryfee === "Paid" && (
-                    <Description label="Ticket Price">
-                      {new Intl.NumberFormat("en-IN", {
-                        style: "currency",
-                        currency: "INR",
-                      }).format(event.howmuchdoesitcost)}
-                    </Description>
-                  )}
-
-                  <Description label="Venue">
+                  <Description label="Entry">
                     <a
                       target="_blank"
                       rel="noopener noreferrer"
                       href={event.ticketingregistrationlink}
                       css={{ color: "#0074D9", textDecoration: "none" }}
                     >
-                      {event.entryfee === "Paid" ? "Tickets" : "Website"}
+                      {event.entryfee === "Paid"
+                        ? new Intl.NumberFormat("en-IN", {
+                            style: "currency",
+                            currency: "INR",
+                          }).format(event.howmuchdoesitcost)
+                        : event.entryfee}
                     </a>
                   </Description>
+
+                  <Description label="Venue">{event.venue}</Description>
                 </div>
               </AccordionPanel>
             ))}

@@ -8,7 +8,12 @@ import DatePicker, {
 import { Input, InputProps } from "./input";
 import { formatDate } from "../../../utils/date-functions";
 
-const style = require("./date-input.module.scss");
+import { ClassNames } from "@emotion/core";
+
+const wrapperStyle = {
+  width: "100%",
+  zIndex: 0,
+};
 
 export interface IDateInputProps
   extends Omit<DatePickerProps<DayRange>, "onChange" | "value"> {
@@ -80,14 +85,18 @@ export const DateInput = ({
   }
 
   return (
-    <DatePicker
-      wrapperClassName={style.width}
-      value={selectedDayRange}
-      renderInput={formatRange}
-      onChange={onDateChange}
-      colorPrimary="#00bfa6"
-      minimumDate={utils("en").getToday()}
-      {...rest}
-    />
+    <ClassNames>
+      {({ css }) => (
+        <DatePicker
+          wrapperClassName={css(wrapperStyle)}
+          value={selectedDayRange}
+          renderInput={formatRange}
+          onChange={onDateChange}
+          colorPrimary="#00bfa6"
+          minimumDate={utils("en").getToday()}
+          {...rest}
+        />
+      )}
+    </ClassNames>
   );
 };

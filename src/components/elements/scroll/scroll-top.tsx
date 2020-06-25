@@ -46,6 +46,7 @@ export const ScrollToTop = () => {
         bottom: 20,
         border: 0,
         cursor: "pointer",
+        WebkitTapHighlightColor: "transparent",
         "&:focus": {
           outline: 0,
         },

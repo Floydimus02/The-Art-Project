@@ -20,8 +20,6 @@ const panelStyle = css`
   background-color: #fff;
   overflow-y: hidden;
   padding: 1rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 `;
 
 export const AccordionPanel = ({
@@ -45,6 +43,8 @@ export const AccordionPanel = ({
           margin: 0,
           display: "flex",
           userSelect: "none",
+          cursor: "pointer",
+          WebkitTapHighlightColor: "transparent",
         }}
         onClick={() => setActive(isActive ? -1 : id)}
       >

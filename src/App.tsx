@@ -1,8 +1,9 @@
 import React from "react";
 import "flexboxgrid";
-import "./theme/main.scss";
+import { globalStyles } from "./theme/global";
 import { Main } from "./pages/Main";
 import { SWRConfig } from "swr";
+import { Global } from "@emotion/core";
 import { Request } from "./api/axios";
 import { TapErrorboundary } from "./components/error/error-boundary";
 import { Background } from "./components/elements/background";
@@ -17,6 +18,7 @@ export const App = () => {
         fetcher: (url: string) => Request.get(url).then((r) => r.data),
       }}
     >
+      <Global styles={globalStyles} />
       <TapErrorboundary>
         <StickyContainer>
           <Hero />
