@@ -36,10 +36,10 @@ export const EventResults = ({
           rows={6}
         >
           <Accordion>
-            {events?.map((event: any) => (
+            {events?.map((event: any, index) => (
               <AccordionPanel
-                key={event.id}
-                id={event.id}
+                key={index}
+                id={index}
                 header={
                   <div>
                     <div>
