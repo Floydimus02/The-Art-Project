@@ -85,7 +85,7 @@ export const EventResults = ({
                       {event.entryfee === "Paid"
                         ? new Intl.NumberFormat("en-IN", {
                             style: "currency",
-                            currency: "INR",
+                            currency: event.currency || "INR",
                           }).format(event.howmuchdoesitcost)
                         : event.entryfee}
                     </a>
