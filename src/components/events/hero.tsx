@@ -10,7 +10,6 @@ const heroContainerStyles = css`
   align-items: flex-end;
   padding: 1rem;
   padding-bottom: 0;
-  font-family: "Lobster Two", cursive;
   background-image: url(${img});
   background-size: 50%;
   background-position: 80% 40%;
@@ -30,7 +29,7 @@ const heroContainerStyles = css`
 `;
 
 const headerStyle = css`
-  font-weight: 200;
+  font-weight: 600;
   font-size: 1.5rem;
   @media screen and (max-width: 400px) {
     font-size: 1.2rem;

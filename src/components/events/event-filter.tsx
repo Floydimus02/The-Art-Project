@@ -47,6 +47,7 @@ export const EventFilter = ({
               label: city.value,
               value: city.id,
             }))}
+            value={city}
             isClearable={true}
             placeholder="Where are you now ?"
             onChange={(city) => {
@@ -67,6 +68,7 @@ export const EventFilter = ({
               value: type.id,
             }))}
             isMulti
+            value={eventType}
             isClearable={true}
             placeholder="What interests you ?"
             onChange={(type) => {
@@ -80,6 +82,7 @@ export const EventFilter = ({
         >
           <DateInput
             disabled={!city}
+            value={dateRange}
             inputProps={{ placeholder: "When are you free?" }}
             onChange={(dateRange) => setFilters({ dateRange })}
           />

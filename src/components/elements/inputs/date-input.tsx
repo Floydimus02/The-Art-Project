@@ -1,9 +1,10 @@
-import React, { useState, useCallback } from "react";
+import React, { useCallback } from "react";
 import "react-modern-calendar-datepicker/lib/DatePicker.css";
 import DatePicker, {
   DayRange,
   DatePickerProps,
   utils,
+  DayValue,
 } from "react-modern-calendar-datepicker";
 import { Input, InputProps } from "./input";
 import { formatDate } from "../../../utils/date-functions";
@@ -20,32 +21,56 @@ export interface IDateInputProps
   inputProps?: Partial<InputProps>;
   onChange: (dateRange: [Date | null, Date | null]) => void;
   disabled?: boolean;
+  value: [Date | null, Date | null];
 }
+
+const getDates = (dates: [Date | null, Date | null]): DayRange => {
+  const firstDate: DayValue = dates[0]
+    ? {
+        year: dates[0].getFullYear(),
+        month: dates[0].getMonth() + 1,
+        day: dates[0].getDate(),
+      }
+    : null;
+
+  const secondDate: DayValue = dates[1]
+    ? {
+        year: dates[1].getFullYear(),
+        month: dates[1].getMonth() + 1,
+        day: dates[1].getDate(),
+      }
+    : null;
+
+  return {
+    from: firstDate,
+    to: secondDate,
+  };
+};
 
 export const DateInput = ({
   onChange,
   disabled,
   inputProps,
+  value,
   ...rest
 }: IDateInputProps) => {
-  const [selectedDayRange, setSelectedDayRange] = useState<DayRange>({
-    from: null,
-    to: null,
-  });
-
   const onDateChange = useCallback(
     (value: DayRange) => {
-      if (value.from && value.to) {
+      const date: [Date | null, Date | null] = [null, null];
+      if (value.from) {
         value.from.month -= 1;
-        value.to.month -= 1;
-        onChange([
-          new Date(value.from?.year, value.from?.month, value.from?.day),
-          new Date(value.to?.year, value.to?.month, value.to?.day),
-        ]);
-      } else {
-        onChange([null, null]);
+        date[0] = new Date(
+          value.from?.year,
+          value.from?.month,
+          value.from?.day
+        );
       }
-      setSelectedDayRange(value);
+      if (value.to) {
+        value.to.month -= 1;
+        date[1] = new Date(value.to?.year, value.to?.month, value.to?.day);
+      }
+
+      onChange(date);
     },
     [onChange]
   );
@@ -53,15 +78,9 @@ export const DateInput = ({
   const formatRange = useCallback(
     ({ ref }) => {
       let formattedFromDate, formattedToDate;
-      if (selectedDayRange.from && selectedDayRange.to) {
-        const fromDate = selectedDayRange.from;
-        formattedFromDate = formatDate(
-          new Date(fromDate.year, fromDate.month, fromDate.day)
-        );
-        const toDate = selectedDayRange.to;
-        formattedToDate = formatDate(
-          new Date(toDate.year, toDate.month, toDate.day)
-        );
+      if (value && value[0] && value[1]) {
+        formattedFromDate = formatDate(value[0]);
+        formattedToDate = formatDate(value[1]);
       }
       return (
         <Input
@@ -77,11 +96,13 @@ export const DateInput = ({
         />
       );
     },
-    [selectedDayRange.from, selectedDayRange.to, inputProps, onDateChange]
+    [inputProps, onDateChange, value]
   );
 
   if (disabled) {
-    return <Input {...inputProps} ref={inputProps?.ref as any} disabled />;
+    return (
+      <Input {...inputProps} ref={inputProps?.ref as any} disabled readOnly />
+    );
   }
 
   return (
@@ -89,7 +110,7 @@ export const DateInput = ({
       {({ css }) => (
         <DatePicker
           wrapperClassName={css(wrapperStyle)}
-          value={selectedDayRange}
+          value={getDates(value)}
           renderInput={formatRange}
           onChange={onDateChange}
           colorPrimary="#00bfa6"

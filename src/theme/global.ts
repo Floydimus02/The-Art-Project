@@ -1,8 +1,43 @@
 import { css } from "@emotion/core";
+// variable font
+const baseFont = require("./fonts/Quicksand/Quicksand-VariableFont_wght.ttf");
+
+// static font for fallback
+
+const baseFontNormal = require("./fonts/Quicksand/static/Quicksand-Regular.ttf");
+const baseFontLight = require("./fonts/Quicksand/static/Quicksand-Light.ttf");
+const baseFontBold = require("./fonts/Quicksand/static/Quicksand-SemiBold.ttf");
 
 export const globalStyles = css`
-  @import url("https://fonts.googleapis.com/css2?family=Lobster&family=Lobster+Two&display=swap");
-  @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&display=swap");
+  @supports (font-variation-settings: "wght" 200) {
+    @font-face {
+      font-family: "Quicksand";
+      src: url(${baseFont});
+    }
+  }
+
+  @supports not (font-variation-settings: "wght" 200) {
+    @font-face {
+      font-family: "Quicksand";
+      src: url(${baseFontNormal});
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: "Quicksand";
+      src: url(${baseFontLight});
+      font-style: normal;
+      font-weight: 200;
+    }
+
+    @font-face {
+      font-family: "Quicksand", sans-serif;
+      src: url(${baseFontBold});
+      font-style: normal;
+      font-weight: 600;
+    }
+  }
 
   html,
   body {
@@ -11,7 +46,6 @@ export const globalStyles = css`
     color: #666;
     font-family: "Quicksand", sans-serif;
     input {
-      font-family: "Quicksand", sans-serif;
       font-size: 1rem;
     }
   }

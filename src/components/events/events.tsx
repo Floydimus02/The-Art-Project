@@ -36,6 +36,18 @@ export const Events = memo(({ cities }: IEventProps) => {
     throw error;
   }
 
+  const setFilters = (filters: Partial<IFilterState>) => {
+    if (filters.city) {
+      setState({
+        ...filters,
+        eventType: [],
+        dateRange: [null, null],
+      });
+    } else {
+      setState(filters);
+    }
+  };
+
   const filteredEvents = data?.events.filter((event: any) => {
     if (state.city && event.city.id !== state.city.value) {
       return false;
@@ -77,7 +89,7 @@ export const Events = memo(({ cities }: IEventProps) => {
         }
         cities={cities}
         filters={state}
-        setFilters={setState}
+        setFilters={setFilters}
       />
       <div style={{ marginTop: "1rem" }}>
         <EventResults
