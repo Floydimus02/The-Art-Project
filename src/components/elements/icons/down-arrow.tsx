@@ -1,6 +1,6 @@
 import React from "react";
 import { Icon } from "./icon";
-import { Svg, SvgProps } from "../svg";
+import { Svg, SvgProps } from "../svg/svg";
 
 export const DownArrow = (props: SvgProps) => {
   return (

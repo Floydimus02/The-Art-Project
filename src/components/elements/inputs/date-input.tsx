@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useContext } from "react";
 import "react-modern-calendar-datepicker/lib/DatePicker.css";
 import DatePicker, {
   DayRange,
@@ -10,6 +10,7 @@ import { Input, InputProps } from "./input";
 import { formatDate } from "../../../utils/date-functions";
 
 import { ClassNames } from "@emotion/core";
+import { ThemeContext } from "../../../theme/provider/theme-provider";
 
 const wrapperStyle = {
   width: "100%",
@@ -54,6 +55,7 @@ export const DateInput = ({
   value,
   ...rest
 }: IDateInputProps) => {
+  const { colors } = useContext(ThemeContext);
   const onDateChange = useCallback(
     (value: DayRange) => {
       const date: [Date | null, Date | null] = [null, null];
@@ -113,7 +115,7 @@ export const DateInput = ({
           value={getDates(value)}
           renderInput={formatRange}
           onChange={onDateChange}
-          colorPrimary="#00bfa6"
+          colorPrimary={colors.primary}
           minimumDate={utils("en").getToday()}
           {...rest}
         />

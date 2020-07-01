@@ -1,8 +1,9 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React, { ReactElement } from "react";
+import React, { ReactElement, useContext } from "react";
 
 /** @jsx jsx */
 import { css, jsx } from "@emotion/core";
+import { ThemeContext } from "../../../theme/provider/theme-provider";
 
 const tagStyle = css`
   box-sizing: border-box;
@@ -31,20 +32,22 @@ const tagStyle = css`
 interface TagProps {
   children: ReactElement;
   color?: string;
+  fontColor?: string;
+  borderColor?: string;
 }
 
-export const Tag = ({ children, color }: TagProps) => {
+export const Tag = ({ children, color, fontColor, borderColor }: TagProps) => {
+  const { colors } = useContext(ThemeContext);
   return (
     <span
       css={[
         tagStyle,
         {
-          backgroundColor: color || "#fff",
-          color: color ? "#fff" : "rgba(0, 0, 0, 0.65)",
-          border: color ? "none" : "1px solid #d9d9d9",
+          backgroundColor: color || colors.primary,
+          color: fontColor ? fontColor : colors.white,
+          border: borderColor ? `1px solid ${borderColor}` : "none",
         },
       ]}
-      color={color}
     >
       {children}
     </span>

@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React, { ReactElement, ReactNodeArray, ReactNode } from "react";
+import React, { ReactNodeArray, ReactNode } from "react";
 /** @jsx jsx */
 import { css, jsx } from "@emotion/core";
 
@@ -29,7 +29,7 @@ export const Description = ({
   return (
     <div className="row">
       <div
-        className={label ? "col-xs-12 col-md-6" : "col-xs-12"}
+        className={label ? "col-xs-12" : "col-xs-12"}
         css={[
           columnStyle,
           {

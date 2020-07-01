@@ -1,5 +1,5 @@
 import React from "react";
-import { Svg, SvgProps } from "../svg";
+import { Svg, SvgProps } from "../svg/svg";
 import { Icon } from "./icon";
 
 export const CrossIcon = (props: SvgProps) => (

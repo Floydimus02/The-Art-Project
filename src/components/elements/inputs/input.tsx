@@ -45,6 +45,7 @@ const defaultInputStyles = css`
   background: none;
   border: 0;
   outline: 0;
+  color: #333333;
 `;
 
 const buttonDefaultStyles = css`

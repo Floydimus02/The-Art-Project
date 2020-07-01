@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React from "react";
+import React, { useContext } from "react";
 import { Tag } from "../elements/tag/tag";
 import { useMedia } from "react-use";
 import ReactPlaceHolder from "react-placeholder";
@@ -11,6 +11,7 @@ import { formatDate } from "../../utils/date-functions";
 import { Accordion } from "../elements/accordion/accordion";
 import { AccordionPanel } from "../elements/accordion/accordion-panel";
 import { Description } from "../elements/text/description";
+import { ThemeContext } from "../../theme/provider/theme-provider";
 
 interface IEventResultsProps {
   events: any[];
@@ -24,6 +25,7 @@ export const EventResults = ({
   loading,
 }: IEventResultsProps) => {
   const isLarge = useMedia("min-width:768px");
+  const { colors } = useContext(ThemeContext);
 
   return (
     <div className="row">
@@ -45,20 +47,26 @@ export const EventResults = ({
                       <h3 css={{ margin: "0.5rem 0" }}>{event.title}</h3>
                     </div>
                     <div>
-                      <Tag color="#00bfa6">{event.eventtype}</Tag>
+                      <Tag>{event.eventtype}</Tag>
                     </div>
                   </div>
                 }
               >
                 <div css={{ paddingTop: "1rem" }}>
-                  <Description secondary>
+                  <Description>
                     <ReadMore
                       text={event.description}
                       maxLength={isLarge ? 200 : 100}
                     />
                   </Description>
 
-                  <Description label="Artists">{event.artists}</Description>
+                  {event.artists && (
+                    <Description
+                      label={event.artists.includes(",") ? "Artists" : "Artist"}
+                    >
+                      {event.artists}
+                    </Description>
+                  )}
 
                   <Description label="Date">
                     {event.startDate && event.endDate
@@ -80,10 +88,10 @@ export const EventResults = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       href={event.ticketingregistrationlink}
-                      css={{ color: "#0074D9", textDecoration: "none" }}
+                      css={{ color: colors.link, textDecoration: "none" }}
                     >
                       {event.entryfee === "Paid"
-                        ? new Intl.NumberFormat("en-IN", {
+                        ? new Intl.NumberFormat("en", {
                             style: "currency",
                             currency: event.currency || "INR",
                           }).format(event.howmuchdoesitcost)

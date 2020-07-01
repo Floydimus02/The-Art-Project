@@ -43,10 +43,12 @@ export const globalStyles = css`
   body {
     padding: 0;
     margin: 0;
-    color: #666;
+    color: #808080;
     font-family: "Quicksand", sans-serif;
     input {
       font-size: 1rem;
+      color: #808080;
+      font-family: "Quicksand", sans-serif;
     }
   }
 `;

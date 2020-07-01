@@ -1,4 +1,3 @@
-import { StickyContainer } from "react-sticky";
 import { EventFilter } from "./event-filter";
 import { EventResults } from "./event-results";
 import React, { useReducer, memo } from "react";
@@ -30,7 +29,10 @@ export const Events = memo(({ cities }: IEventProps) => {
   );
 
   const { data, error } = useSWR(
-    state.city ? `${state.city.value}_events.json` : null
+    state.city ? `${state.city.value}_events.json` : null,
+    {
+      dedupingInterval: 600,
+    }
   );
   if (error) {
     throw error;
@@ -80,7 +82,7 @@ export const Events = memo(({ cities }: IEventProps) => {
   });
 
   return (
-    <StickyContainer>
+    <>
       <EventFilter
         eventTypes={
           state.city &&
@@ -100,6 +102,6 @@ export const Events = memo(({ cities }: IEventProps) => {
           }
         />
       </div>
-    </StickyContainer>
+    </>
   );
 });

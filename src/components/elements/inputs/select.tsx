@@ -1,28 +1,38 @@
-import React from "react";
+import React, { useContext } from "react";
 import RSelect, { Props } from "react-select";
+import { ThemeContext } from "../../../theme/provider/theme-provider";
 
 export type SelectOption = {
   label: string;
   value: string;
 };
 
-const SelectDefaultStyles = {};
-
 export const Select = ({ css, ...props }: Props<SelectOption>) => {
+  const theme = useContext(ThemeContext);
   return (
     <RSelect<SelectOption>
       {...props}
       styles={{
-        control: (styles) => ({ ...styles, ...SelectDefaultStyles }),
+        multiValue: (styles) => ({
+          ...styles,
+          backgroundColor: theme.colors.primary,
+        }),
+        multiValueLabel: (styles) => ({ ...styles, color: theme.colors.white }),
+        multiValueRemove: (styles) => ({
+          ...styles,
+          backgroundColor: theme.colors.primary,
+          color: theme.colors.white,
+          ":hover": { backgroundColor: theme.colors.primaryDark },
+        }),
       }}
-      theme={(theme) => ({
-        ...theme,
+      theme={(selectTheme) => ({
+        ...selectTheme,
         colors: {
-          ...theme.colors,
-          primary: "#00bfa6",
-          primary25: "#b3fff5",
-          primary75: "#00e6c7",
-          primary50: "#1affe1",
+          ...selectTheme.colors,
+          primary: theme.colors.primary,
+          primary25: theme.colors.primaryLight,
+          primary75: theme.colors.primary,
+          primary50: theme.colors.primaryLight,
         },
       })}
     />
