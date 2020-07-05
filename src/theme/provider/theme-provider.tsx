@@ -57,7 +57,10 @@ export const ThemeContext = createContext<Theme>({
 export const ThemeProvider = ThemeContext.Provider;
 
 export const getTheme = (): Theme => {
-  const colorIndex = Math.round(Math.random() * (baseColors.length - 1));
+  /*
+  Math.round(Math.random() * (baseColors.length - 1)); for randomizing colors
+  */
+  const colorIndex = 0;
   return {
     colors: {
       ...baseColors[colorIndex],
