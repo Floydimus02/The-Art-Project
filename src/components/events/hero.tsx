@@ -53,9 +53,9 @@ export const Hero = () => {
 
   useEffect(() => {
     const loadHero = async () => {
-      const heroIndex = getRandom(13, 1);
+      const heroIndex = getRandom(144, 1);
       const { default: heroImage } = await import(
-        `../../images/hero/${colors.primary}/${heroIndex}.svg`
+        `../../images/hero/${heroIndex}.svg`
       );
       setHero(heroImage);
     };

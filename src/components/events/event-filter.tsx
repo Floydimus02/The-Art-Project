@@ -6,6 +6,7 @@ import { Select, SelectOption } from "../elements/inputs/select";
 
 /** @jsx jsx */
 import { jsx, css } from "@emotion/core";
+import { EventResourceBundle } from "./event-filter.rb";
 
 interface IKeyValue {
   id: string;
@@ -49,7 +50,7 @@ export const EventFilter = ({
             }))}
             value={city}
             isClearable={true}
-            placeholder="Where are you now ?"
+            placeholder={EventResourceBundle.placeholders.city}
             onChange={(city) => {
               if (!Array.isArray(city)) {
                 setFilters({ city: city as SelectOption });
@@ -70,7 +71,7 @@ export const EventFilter = ({
             isMulti
             value={eventType}
             isClearable={true}
-            placeholder="What interests you ?"
+            placeholder={EventResourceBundle.placeholders.eventType}
             onChange={(type) => {
               setFilters({ eventType: (type as SelectOption[]) || [] });
             }}
@@ -83,7 +84,7 @@ export const EventFilter = ({
           <DateInput
             disabled={!city}
             value={dateRange}
-            inputProps={{ placeholder: "When are you free?" }}
+            inputProps={{ placeholder: EventResourceBundle.placeholders.date }}
             onChange={(dateRange) => setFilters({ dateRange })}
           />
         </div>

@@ -4,7 +4,7 @@ import { Tag } from "../elements/tag/tag";
 import { useMedia } from "react-use";
 import ReactPlaceHolder from "react-placeholder";
 /** @jsx jsx */
-import { jsx } from "@emotion/core";
+import { jsx, css } from "@emotion/core";
 
 import { ReadMore } from "../elements/readMore";
 import { formatDate } from "../../utils/date-functions";
@@ -19,6 +19,24 @@ interface IEventResultsProps {
   loading: boolean;
 }
 
+const headerStyle = css`
+  margin: 0.5rem 0;
+`;
+
+const cardBodyStyle = css`
+  padding-top: 1rem;
+`;
+
+const linkStyle = css`
+  text-decoration: none;
+`;
+
+const containerStyle = css`
+  @media screen and (max-width: 480px) {
+    font-size: 90%;
+  }
+`;
+
 export const EventResults = ({
   events,
   nofilters,
@@ -29,7 +47,10 @@ export const EventResults = ({
 
   return (
     <div className="row">
-      <div className="col-xs-12 col-md-8 col-md-offset-2 col-lg-10 col-lg-offset-1">
+      <div
+        className="col-xs-12 col-md-8 col-md-offset-2 col-lg-10 col-lg-offset-1"
+        css={containerStyle}
+      >
         <ReactPlaceHolder
           ready={!loading}
           showLoadingAnimation
@@ -44,15 +65,26 @@ export const EventResults = ({
                 header={
                   <div>
                     <div>
-                      <h3 css={{ margin: "0.5rem 0" }}>{event.title}</h3>
+                      <h3 css={headerStyle}>{event.title}</h3>
                     </div>
                     <div>
-                      <Tag>{event.eventtype}</Tag>
+                      <Tag color={colors.primary}>{event.eventtype}</Tag>
+                      {event.entryfee !== "RSVP" && (
+                        <Tag
+                          color={
+                            event.entryfee === "Paid"
+                              ? colors.primaryLight
+                              : colors.free
+                          }
+                        >
+                          {event.entryfee}
+                        </Tag>
+                      )}
                     </div>
                   </div>
                 }
               >
-                <div css={{ paddingTop: "1rem" }}>
+                <div css={cardBodyStyle}>
                   <Description>
                     <ReadMore
                       text={event.description}
@@ -88,13 +120,12 @@ export const EventResults = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       href={event.ticketingregistrationlink}
-                      css={{ color: colors.link, textDecoration: "none" }}
+                      css={[linkStyle, { color: colors.link }]}
                     >
                       {event.entryfee === "Paid"
-                        ? new Intl.NumberFormat("en", {
-                            style: "currency",
-                            currency: event.currency || "INR",
-                          }).format(event.howmuchdoesitcost)
+                        ? `${new Intl.NumberFormat(undefined, {
+                            minimumFractionDigits: 2,
+                          }).format(event.howmuchdoesitcost)} ${event.currency}`
                         : event.entryfee}
                     </a>
                   </Description>

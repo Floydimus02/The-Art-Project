@@ -23,7 +23,7 @@ const tagStyle = css`
   line-height: 20px;
   white-space: nowrap;
   border: 1px solid #d9d9d9;
-  border-radius: 2px;
+  border-radius: 3px;
   cursor: default;
   opacity: 1;
   transition: all 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);

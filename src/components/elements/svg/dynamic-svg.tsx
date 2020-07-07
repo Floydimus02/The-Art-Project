@@ -1,5 +1,4 @@
-import React, { useRef, useState, useEffect, useContext } from "react";
-import { ThemeContext } from "../../../theme/provider/theme-provider";
+import React, { useRef, useState, useEffect } from "react";
 export interface DyanamicSVGProps {
   name: string;
 }
@@ -10,7 +9,6 @@ export const DynamicSVG = ({ name }: DyanamicSVGProps) => {
    */
   const ImportedSVGRef = useRef<any>(null);
   const [loading, setLoading] = useState(false);
-  const { colors } = useContext(ThemeContext);
   useEffect(() => {
     setLoading(true);
     const loadSVG = async () => {
@@ -29,7 +27,7 @@ export const DynamicSVG = ({ name }: DyanamicSVGProps) => {
 
   if (!loading && ImportedSVGRef.current) {
     const { current: ImportedSVG } = ImportedSVGRef;
-    return <ImportedSVG fill={colors.primary} />;
+    return <ImportedSVG />;
   }
 
   return null;

@@ -2,9 +2,9 @@ import { createContext } from "react";
 
 const baseColors = [
   {
-    primary: "#4ED1A9",
-    primaryLight: "#85ffdb",
-    primaryDark: "#008e77",
+    primary: "#FF6584",
+    primaryLight: "#ff7896",
+    primaryDark: "#be2551",
   },
   {
     primary: "#7F77FE",
@@ -24,8 +24,9 @@ const baseColors = [
 ];
 
 const commonColors = {
-  tertiary: "",
-  secondary: "",
+  free: "#4ED1A9",
+  paid: "#E8E16C",
+  eventType: "#2FB0EA",
   white: "#fff",
   link: "#0074D9",
 };
@@ -35,10 +36,11 @@ export interface Theme {
     primaryLight: string;
     primary: string;
     primaryDark: string;
-    secondary: string;
-    tertiary: string;
     white: string;
     link: string;
+    eventType: string;
+    free: string;
+    paid: string;
   };
 }
 
@@ -47,10 +49,11 @@ export const ThemeContext = createContext<Theme>({
     primary: "",
     primaryLight: "",
     primaryDark: "",
-    secondary: "",
-    tertiary: "",
     white: "",
     link: "",
+    eventType: "",
+    free: "",
+    paid: "",
   },
 });
 
