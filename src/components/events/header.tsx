@@ -20,8 +20,6 @@ export const Header = (props: headerProps) => {
     >
       <div>
         <a
-          target="_blank"
-          rel="noopener noreferrer"
           href="http://backstage.prismo.net"
           css={{
             textDecoration: "none",
