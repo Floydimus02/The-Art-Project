@@ -45,10 +45,16 @@ export const globalStyles = css`
     margin: 0;
     color: #808080;
     font-family: "Quicksand", sans-serif;
+    height: 100vh;
     input {
       font-size: 1rem;
       color: #808080;
       font-family: "Quicksand", sans-serif;
     }
+  }
+  #root {
+    height: 100vh;
+    position: relative;
+    overflow-x: hidden;
   }
 `;

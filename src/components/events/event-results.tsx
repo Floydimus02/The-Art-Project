@@ -37,6 +37,21 @@ const containerStyle = css`
   }
 `;
 
+const getAmount = (amounts: number | number[], currency: string) => {
+  if (!Array.isArray(amounts)) {
+    amounts = [amounts];
+  }
+
+  return amounts
+    .map(
+      (amount) =>
+        `${new Intl.NumberFormat(undefined, {
+          minimumFractionDigits: 2,
+        }).format(amount)} ${currency}`
+    )
+    .join(", ");
+};
+
 export const EventResults = ({
   events,
   nofilters,
@@ -69,17 +84,15 @@ export const EventResults = ({
                     </div>
                     <div>
                       <Tag color={colors.primary}>{event.eventtype}</Tag>
-                      {event.entryfee !== "RSVP" && (
-                        <Tag
-                          color={
-                            event.entryfee === "Paid"
-                              ? colors.primaryLight
-                              : colors.free
-                          }
-                        >
-                          {event.entryfee}
-                        </Tag>
-                      )}
+                      <Tag
+                        color={
+                          event.entryfee === "Paid"
+                            ? colors.primaryLight
+                            : colors.free
+                        }
+                      >
+                        {event.entryfee}
+                      </Tag>
                     </div>
                   </div>
                 }
@@ -92,15 +105,15 @@ export const EventResults = ({
                     />
                   </Description>
 
-                  {event.artists && (
-                    <Description
-                      label={event.artists.includes(",") ? "Artists" : "Artist"}
-                    >
-                      {event.artists}
-                    </Description>
-                  )}
+                  <Description
+                    label={event.artists?.length > 1 ? "Artists" : "Artist"}
+                  >
+                    {event.artists?.join(", ")}
+                  </Description>
 
-                  <Description label="Date">
+                  <Description
+                    label={event.startDate && event.endDate ? "Dates" : "Date"}
+                  >
                     {event.startDate && event.endDate
                       ? `${formatDate(
                           event.startDate,
@@ -108,12 +121,10 @@ export const EventResults = ({
                         )} to ${formatDate(event.endDate, "EEE, dd MMMM yyyy")}`
                       : event.startDate
                       ? formatDate(event.startDate, "EEE, dd MMMM yyyy")
-                      : "TBD"}
+                      : undefined}
                   </Description>
 
-                  {event.starttime && (
-                    <Description label="Time">{event.starttime}</Description>
-                  )}
+                  <Description label="Time">{event.starttime}</Description>
 
                   <Description label="Entry">
                     <a
@@ -123,9 +134,7 @@ export const EventResults = ({
                       css={[linkStyle, { color: colors.link }]}
                     >
                       {event.entryfee === "Paid"
-                        ? `${new Intl.NumberFormat(undefined, {
-                            minimumFractionDigits: 2,
-                          }).format(event.howmuchdoesitcost)} ${event.currency}`
+                        ? getAmount(event.ticketprice, event.currency)
                         : event.entryfee}
                     </a>
                   </Description>

@@ -1,11 +1,15 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useContext } from "react";
 import { DownArrow } from "../icons/down-arrow";
 import { motion } from "framer-motion";
 /** @jsx jsx */
 import { jsx } from "@emotion/core";
+import { ThemeContext } from "../../../theme/provider/theme-provider";
+
 export const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
+
+  const { colors } = useContext(ThemeContext);
 
   useEffect(() => {
     const scrollListener = (e: Event) => {
@@ -34,7 +38,7 @@ export const ScrollToTop = () => {
   return (
     <motion.button
       css={{
-        backgroundColor: "#00bfa6",
+        backgroundColor: colors.primary,
         position: "fixed",
         borderRadius: "50%",
         height: "50px",
@@ -51,10 +55,10 @@ export const ScrollToTop = () => {
           outline: 0,
         },
         "&:hover": {
-          backgroundColor: "#1affe1",
+          backgroundColor: colors.primaryLight,
         },
         "&:active": {
-          backgroundColor: "#00bfa6",
+          backgroundColor: colors.primaryDark,
         },
       }}
       initial={{

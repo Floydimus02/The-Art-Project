@@ -10,6 +10,7 @@ const heroContainerStyles = css`
   min-height: 10rem;
   align-items: flex-end;
   margin: 1rem auto;
+  position: relative;
   padding-bottom: 0;
   background-size: contain;
   background-position: 50% 100%;

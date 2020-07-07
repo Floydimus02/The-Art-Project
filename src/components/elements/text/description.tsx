@@ -17,7 +17,7 @@ const labelStyle = css`
   &:after {
     display: inline-block;
     content: ":";
-    padding: 0 0.4rem 0 0.2rem;
+    padding-right: 0.4rem;
   }
 `;
 
@@ -39,7 +39,7 @@ export const Description = ({
         ]}
       >
         {label && <span css={labelStyle}>{label}</span>}
-        <span>{children}</span>
+        <span>{children ? children : "Information not available"}</span>
       </div>
     </div>
   );

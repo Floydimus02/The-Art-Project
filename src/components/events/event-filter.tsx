@@ -63,6 +63,7 @@ export const EventFilter = ({
           css={filterElementStyle}
         >
           <Select
+            menuIsOpen={!city ? false : undefined}
             isDisabled={!city}
             options={eventTypes?.map((type) => ({
               label: type.value,

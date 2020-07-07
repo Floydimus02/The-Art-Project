@@ -1,6 +1,10 @@
 import React, { useContext } from "react";
 import RSelect, { Props } from "react-select";
+import makeAnimated from "react-select/animated";
+
 import { ThemeContext } from "../../../theme/provider/theme-provider";
+
+const animatedComponents: any = makeAnimated();
 
 export type SelectOption = {
   label: string;
@@ -13,6 +17,10 @@ export const Select = ({ css, ...props }: Props<SelectOption>) => {
     <RSelect<SelectOption>
       {...props}
       styles={{
+        option: (styles, { isFocused }) => ({
+          ...styles,
+          color: isFocused ? theme.colors.white : styles.color,
+        }),
         multiValue: (styles) => ({
           ...styles,
           backgroundColor: theme.colors.primary,
@@ -35,6 +43,7 @@ export const Select = ({ css, ...props }: Props<SelectOption>) => {
           primary50: theme.colors.primaryLight,
         },
       })}
+      components={animatedComponents}
     />
   );
 };

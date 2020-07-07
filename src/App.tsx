@@ -9,6 +9,7 @@ import { TapErrorboundary } from "./components/error/error-boundary";
 import { Hero } from "./components/events/hero";
 import { ScrollToTop } from "./components/elements/scroll/scroll-top";
 import { ThemeProvider, getTheme } from "./theme/provider/theme-provider";
+import { Header } from "./components/events/header";
 
 export const App = () => {
   return (
@@ -20,6 +21,7 @@ export const App = () => {
       >
         <Global styles={globalStyles} />
         <TapErrorboundary>
+          <Header />
           <Hero />
           <Main />
           <ScrollToTop />
