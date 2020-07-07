@@ -55,6 +55,5 @@ export const globalStyles = css`
   #root {
     height: 100vh;
     position: relative;
-    overflow-x: hidden;
   }
 `;

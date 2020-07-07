@@ -34,6 +34,7 @@ const headerStyle = css`
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
+  text-align: center;
   @media screen and (max-width: 400px) {
     font-size: 1.2rem;
   }
@@ -70,9 +71,8 @@ export const Hero = () => {
   });
   const tagLines = data?.taglines;
   return (
-    <div className="row center-xs">
+    <div>
       <div
-        className="col-xs-12"
         css={[
           heroContainerStyles,
           {
@@ -80,7 +80,7 @@ export const Hero = () => {
           },
         ]}
       ></div>
-      <div className="col-xs-12">
+      <div>
         <h1 css={headerStyle}>
           {hero && tagLines && tagLines.length > 0 && !error
             ? tagLines[getRandom(tagLines.length - 1, 0)]
