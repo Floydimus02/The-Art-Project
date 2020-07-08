@@ -21,6 +21,10 @@ const labelStyle = css`
   }
 `;
 
+const freeTextStyle = css`
+  white-space: pre-line;
+`;
+
 export const Description = ({
   label,
   children,
@@ -39,7 +43,9 @@ export const Description = ({
         ]}
       >
         {label && <span css={labelStyle}>{label}</span>}
-        <span>{children ? children : "Information not available"}</span>
+        <span css={freeTextStyle}>
+          {children ? children : "Information not available"}
+        </span>
       </div>
     </div>
   );

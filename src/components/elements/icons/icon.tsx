@@ -4,8 +4,7 @@ import { ReactElement } from "react";
 
 const iconStyles = css`
   color: hsl(0, 0%, 80%);
-  display: flex;
-  padding: 8px;
+  display: inline-block;
   transition: color 150ms;
   box-sizing: border-box;
   &:hover {

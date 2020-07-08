@@ -102,6 +102,7 @@ export const Events = memo(({ cities }: IEventProps) => {
           }
         />
       </div>
+      {/* <Sheet /> */}
     </>
   );
 });

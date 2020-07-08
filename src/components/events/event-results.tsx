@@ -12,6 +12,7 @@ import { Accordion } from "../elements/accordion/accordion";
 import { AccordionPanel } from "../elements/accordion/accordion-panel";
 import { Description } from "../elements/text/description";
 import { ThemeContext } from "../../theme/provider/theme-provider";
+import { MapIcon } from "../elements/icons/map";
 
 interface IEventResultsProps {
   events: any[];
@@ -88,7 +89,15 @@ export const EventResults = ({
                         color={
                           event.entryfee === "Paid"
                             ? colors.primaryLight
-                            : colors.free
+                            : colors.white
+                        }
+                        borderColor={
+                          event.entryfee === "Paid"
+                            ? undefined
+                            : colors.primaryLight
+                        }
+                        fontColor={
+                          event.entryfee !== "Paid" ? colors.primary : undefined
                         }
                       >
                         {event.entryfee}
@@ -124,14 +133,27 @@ export const EventResults = ({
                       : undefined}
                   </Description>
 
-                  <Description label="Time">{event.starttime}</Description>
+                  <Description label="Time">
+                    {event.starttime && event.endtime
+                      ? `${event.starttime} - ${event.endtime}`
+                      : event.starttime}
+                  </Description>
 
                   <Description label="Entry">
                     <a
                       target="_blank"
+                      title={`Go to ${event.ticketingregistrationlink}`}
                       rel="noopener noreferrer"
                       href={event.ticketingregistrationlink}
-                      css={[linkStyle, { color: colors.link }]}
+                      css={[
+                        linkStyle,
+                        {
+                          color: colors.link,
+                          "&:hover,&:active": {
+                            color: colors.primaryDark,
+                          },
+                        },
+                      ]}
                     >
                       {event.entryfee === "Paid"
                         ? getAmount(event.ticketprice, event.currency)
@@ -139,7 +161,29 @@ export const EventResults = ({
                     </a>
                   </Description>
 
-                  <Description label="Venue">{event.venue}</Description>
+                  <Description label="Venue">
+                    <MapIcon
+                      style={{ verticalAlign: "bottom" }}
+                      color={"#888"}
+                    />
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`Go to google maps`}
+                      css={[
+                        linkStyle,
+                        {
+                          color: colors.link,
+                          "&:hover,&:active": {
+                            color: colors.primaryDark,
+                          },
+                        },
+                      ]}
+                      href={`https://www.google.com/maps/search/?api=1&query=${event.venue}`}
+                    >
+                      {event.venue}
+                    </a>
+                  </Description>
                 </div>
               </AccordionPanel>
             ))}

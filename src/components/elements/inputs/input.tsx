@@ -95,7 +95,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             css={[buttonDefaultStyles, clearButtonStyle]}
             onClick={onClear}
           >
-            <CrossIcon />
+            <CrossIcon style={{ padding: "8px" }} />
           </button>
         )}
       </div>

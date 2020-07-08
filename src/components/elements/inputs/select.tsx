@@ -16,10 +16,14 @@ export const Select = ({ css, ...props }: Props<SelectOption>) => {
   return (
     <RSelect<SelectOption>
       {...props}
+      blurInputOnSelect={true}
       styles={{
         option: (styles, { isFocused }) => ({
           ...styles,
           color: isFocused ? theme.colors.white : styles.color,
+          "&:active": {
+            color: theme.colors.white,
+          },
         }),
         multiValue: (styles) => ({
           ...styles,
@@ -37,7 +41,7 @@ export const Select = ({ css, ...props }: Props<SelectOption>) => {
         ...selectTheme,
         colors: {
           ...selectTheme.colors,
-          primary: theme.colors.primary,
+          primary: theme.colors.primaryDark,
           primary25: theme.colors.primaryLight,
           primary75: theme.colors.primary,
           primary50: theme.colors.primaryLight,

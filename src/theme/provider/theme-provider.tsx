@@ -4,7 +4,7 @@ const baseColors = [
   {
     primary: "#FF6584",
     primaryLight: "#ff7896",
-    primaryDark: "#be2551",
+    primaryDark: "#d84064",
   },
   {
     primary: "#7F77FE",
@@ -24,9 +24,6 @@ const baseColors = [
 ];
 
 const commonColors = {
-  free: "#4ED1A9",
-  paid: "#E8E16C",
-  eventType: "#2FB0EA",
   white: "#fff",
   link: "#0074D9",
 };
@@ -38,9 +35,6 @@ export interface Theme {
     primaryDark: string;
     white: string;
     link: string;
-    eventType: string;
-    free: string;
-    paid: string;
   };
 }
 
@@ -51,9 +45,6 @@ export const ThemeContext = createContext<Theme>({
     primaryDark: "",
     white: "",
     link: "",
-    eventType: "",
-    free: "",
-    paid: "",
   },
 });
 
