@@ -13,6 +13,7 @@ import { AccordionPanel } from "../elements/accordion/accordion-panel";
 import { Description } from "../elements/text/description";
 import { ThemeContext } from "../../theme/provider/theme-provider";
 import { MapIcon } from "../elements/icons/map";
+import { Link } from "../elements/text/Link";
 
 interface IEventResultsProps {
   events: any[];
@@ -26,10 +27,6 @@ const headerStyle = css`
 
 const cardBodyStyle = css`
   padding-top: 1rem;
-`;
-
-const linkStyle = css`
-  text-decoration: none;
 `;
 
 const containerStyle = css`
@@ -140,25 +137,14 @@ export const EventResults = ({
                   </Description>
 
                   <Description label="Entry">
-                    <a
-                      target="_blank"
+                    <Link
                       title={`Go to ${event.ticketingregistrationlink}`}
-                      rel="noopener noreferrer"
                       href={event.ticketingregistrationlink}
-                      css={[
-                        linkStyle,
-                        {
-                          color: colors.link,
-                          "&:hover,&:active": {
-                            color: colors.primaryDark,
-                          },
-                        },
-                      ]}
                     >
                       {event.entryfee === "Paid"
                         ? getAmount(event.ticketprice, event.currency)
                         : event.entryfee}
-                    </a>
+                    </Link>
                   </Description>
 
                   <Description label="Venue">
@@ -166,23 +152,12 @@ export const EventResults = ({
                       style={{ verticalAlign: "bottom" }}
                       color={"#888"}
                     />
-                    <a
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
                       title={`Go to google maps`}
-                      css={[
-                        linkStyle,
-                        {
-                          color: colors.link,
-                          "&:hover,&:active": {
-                            color: colors.primaryDark,
-                          },
-                        },
-                      ]}
                       href={`https://www.google.com/maps/search/?api=1&query=${event.venue}`}
                     >
                       {event.venue}
-                    </a>
+                    </Link>
                   </Description>
                 </div>
               </AccordionPanel>
