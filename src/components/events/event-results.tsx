@@ -1,9 +1,9 @@
+/** @jsx jsx */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React, { useContext } from "react";
 import { Tag } from "../elements/tag/tag";
 import { useMedia } from "react-use";
 import ReactPlaceHolder from "react-placeholder";
-/** @jsx jsx */
 import { jsx, css } from "@emotion/core";
 
 import { ReadMore } from "../elements/readMore";
@@ -140,6 +140,7 @@ export const EventResults = ({
                     <Link
                       title={`Go to ${event.ticketingregistrationlink}`}
                       href={event.ticketingregistrationlink}
+                      subject={event.title}
                     >
                       {event.entryfee === "Paid"
                         ? getAmount(event.ticketprice, event.currency)
