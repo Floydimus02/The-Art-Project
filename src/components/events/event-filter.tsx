@@ -44,6 +44,7 @@ export const EventFilter = ({
           css={filterElementStyle}
         >
           <Select
+            isSearchable={false}
             options={cities?.map((city) => ({
               label: city.value,
               value: city.id,
@@ -63,6 +64,7 @@ export const EventFilter = ({
           css={filterElementStyle}
         >
           <Select
+            isSearchable={false}
             menuIsOpen={!city ? false : undefined}
             isDisabled={!city}
             options={eventTypes?.map((type) => ({
