@@ -4,7 +4,9 @@ import { useContext } from "react";
 import { ThemeContext } from "../../theme/provider/theme-provider";
 export interface footerProps {}
 export const Footer = (props: footerProps) => {
-  const { colors } = useContext(ThemeContext);
+  const {
+    theme: { colors },
+  } = useContext(ThemeContext);
   return (
     <div
       css={{

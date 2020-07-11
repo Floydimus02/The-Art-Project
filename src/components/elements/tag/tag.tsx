@@ -37,7 +37,9 @@ interface TagProps {
 }
 
 export const Tag = ({ children, color, fontColor, borderColor }: TagProps) => {
-  const { colors } = useContext(ThemeContext);
+  const {
+    theme: { colors },
+  } = useContext(ThemeContext);
   return (
     <span
       css={[

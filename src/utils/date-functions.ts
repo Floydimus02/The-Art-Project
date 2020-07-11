@@ -25,3 +25,7 @@ export const isDateBetween = (
     (isAfter(date, dateStart) && isBefore(date, dateEnd))
   );
 };
+
+export const isDateEqual = (date: Date, dateToCompare: Date) => {
+  return isEqual(date, dateToCompare);
+};

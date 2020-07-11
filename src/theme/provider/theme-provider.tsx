@@ -1,4 +1,5 @@
-import { createContext } from "react";
+import React from "react";
+import { createContext, useReducer } from "react";
 
 const baseColors = [
   {
@@ -36,19 +37,66 @@ export interface Theme {
     white: string;
     link: string;
   };
+  meta: {
+    refreshCount: number;
+  };
 }
 
-export const ThemeContext = createContext<Theme>({
-  colors: {
-    primary: "",
-    primaryLight: "",
-    primaryDark: "",
-    white: "",
-    link: "",
-  },
-});
+export interface ThemeState {
+  theme: Theme;
+  dispatch: (action: Action) => void;
+}
 
-export const ThemeProvider = ThemeContext.Provider;
+export enum ActionType {
+  changeTheme = "CHANGE_THEME",
+  refreshTheme = "REFRESH_THEME",
+}
+
+export interface Action {
+  type: ActionType;
+  payload?: any;
+}
+
+const InitialState = {
+  theme: {
+    colors: {
+      primary: "",
+      primaryLight: "",
+      primaryDark: "",
+      white: "",
+      link: "",
+    },
+    meta: {
+      refreshCount: 0,
+    },
+  },
+  dispatch: (action: Action) => ({}),
+};
+
+export const ThemeContext = createContext<ThemeState>(InitialState);
+
+export const ThemeProvider: React.FC = ({ children }) => {
+  const [state, dispatch] = useReducer((state: Theme, action: Action) => {
+    switch (action.type) {
+      case ActionType.refreshTheme:
+        return {
+          ...state,
+          meta: {
+            ...state.meta,
+            refreshCount: state.meta.refreshCount + 1,
+          },
+        };
+      default:
+        return state;
+    }
+  }, getTheme());
+
+  return (
+    <ThemeContext.Provider value={{ theme: state, dispatch }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
 
 export const getTheme = (): Theme => {
   /*
@@ -59,6 +107,9 @@ export const getTheme = (): Theme => {
     colors: {
       ...baseColors[colorIndex],
       ...commonColors,
+    },
+    meta: {
+      refreshCount: 0,
     },
   };
 };

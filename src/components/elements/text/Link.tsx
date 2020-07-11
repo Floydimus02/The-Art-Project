@@ -72,7 +72,9 @@ export const Link = ({
   subject = "",
   ...props
 }: LinkProps) => {
-  const { colors } = useContext(ThemeContext);
+  const {
+    theme: { colors },
+  } = useContext(ThemeContext);
   const [open, setOpen] = useState(false);
   const { isMobile } = useDeviceDetection();
   const link = getHref(href, subject);

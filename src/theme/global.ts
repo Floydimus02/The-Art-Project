@@ -49,11 +49,14 @@ export const globalStyles = css`
     input {
       font-size: 1rem;
       color: #808080;
-      font-family: "Quicksand", sans-serif;
     }
   }
   #root {
     height: 100vh;
     position: relative;
+  }
+
+  * {
+    font-family: "Quicksand", sans-serif;
   }
 `;

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { css, jsx } from "@emotion/core";
 import useSWR from "swr";
 import { ThemeContext } from "../../theme/provider/theme-provider";
+import { motion } from "framer-motion";
 
 const heroContainerStyles = css`
   display: flex;
@@ -40,7 +41,7 @@ const headerStyle = css`
   }
 `;
 
-const fallBackTagLine = "Attend an interesting gig";
+const fallBackTagLine = "";
 
 /**
  * Math.floor(Math.random() * (max - min + 1)) + min;
@@ -48,10 +49,17 @@ const fallBackTagLine = "Attend an interesting gig";
 const getRandom = (max: number, min: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 
+const variants = {
+  loaded: { opacity: 0 },
+  loading: { opacity: 1 },
+};
+
 export const Hero = () => {
   const [hero, setHero] = useState("");
 
-  const { colors } = useContext(ThemeContext);
+  const {
+    theme: { meta, colors },
+  } = useContext(ThemeContext);
 
   useEffect(() => {
     const loadHero = async () => {
@@ -63,7 +71,7 @@ export const Hero = () => {
     };
 
     loadHero();
-  }, [colors.primary]);
+  }, [meta.refreshCount]);
 
   const { data, error } = useSWR("taglines.json", {
     revalidateOnFocus: false,
@@ -79,7 +87,21 @@ export const Hero = () => {
             backgroundImage: `url(${hero})`,
           },
         ]}
-      ></div>
+      >
+        <motion.div
+          animate={hero ? "loaded" : "loading"}
+          variants={variants}
+          transition={{ ease: "easeOut", duration: 2 }}
+          css={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: colors.white,
+          }}
+        ></motion.div>
+      </div>
       <div>
         <h1 css={headerStyle}>
           {hero && tagLines && tagLines.length > 0 && !error

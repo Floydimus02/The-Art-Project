@@ -12,7 +12,9 @@ export type SelectOption = {
 };
 
 export const Select = ({ css, ...props }: Props<SelectOption>) => {
-  const theme = useContext(ThemeContext);
+  const {
+    theme: { colors },
+  } = useContext(ThemeContext);
   return (
     <RSelect<SelectOption>
       {...props}
@@ -20,31 +22,31 @@ export const Select = ({ css, ...props }: Props<SelectOption>) => {
       styles={{
         option: (styles, { isFocused }) => ({
           ...styles,
-          color: isFocused ? theme.colors.white : styles.color,
+          color: isFocused ? colors.white : styles.color,
           "&:active": {
-            color: theme.colors.white,
+            color: colors.white,
           },
         }),
         multiValue: (styles) => ({
           ...styles,
-          backgroundColor: theme.colors.primary,
+          backgroundColor: colors.primary,
         }),
-        multiValueLabel: (styles) => ({ ...styles, color: theme.colors.white }),
+        multiValueLabel: (styles) => ({ ...styles, color: colors.white }),
         multiValueRemove: (styles) => ({
           ...styles,
-          backgroundColor: theme.colors.primary,
-          color: theme.colors.white,
-          ":hover": { backgroundColor: theme.colors.primaryDark },
+          backgroundColor: colors.primary,
+          color: colors.white,
+          ":hover": { backgroundColor: colors.primaryDark },
         }),
       }}
       theme={(selectTheme) => ({
         ...selectTheme,
         colors: {
           ...selectTheme.colors,
-          primary: theme.colors.primaryDark,
-          primary25: theme.colors.primaryLight,
-          primary75: theme.colors.primary,
-          primary50: theme.colors.primaryLight,
+          primary: colors.primaryDark,
+          primary25: colors.primaryLight,
+          primary75: colors.primary,
+          primary50: colors.primaryLight,
         },
       })}
       components={animatedComponents}

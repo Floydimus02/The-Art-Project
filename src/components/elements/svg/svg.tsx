@@ -3,14 +3,14 @@ import React from "react";
 import { jsx } from "@emotion/core";
 
 export interface SvgProps extends React.SVGProps<SVGSVGElement> {
-  size?: number;
+  size?: string;
 }
 
-export const Svg = ({ size = 20, ...props }: SvgProps) => (
+export const Svg = ({ size = "1.2em", ...props }: SvgProps) => (
   <svg
     height={size}
     width={size}
-    viewBox="0 0 20 20"
+    viewBox="0 0 16 16"
     aria-hidden="true"
     focusable="false"
     css={{

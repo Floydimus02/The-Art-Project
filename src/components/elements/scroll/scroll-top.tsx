@@ -9,7 +9,9 @@ import { ThemeContext } from "../../../theme/provider/theme-provider";
 export const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
 
-  const { colors } = useContext(ThemeContext);
+  const {
+    theme: { colors },
+  } = useContext(ThemeContext);
 
   useEffect(() => {
     const scrollListener = (e: Event) => {
@@ -71,7 +73,7 @@ export const ScrollToTop = () => {
       }}
       onClick={scrollToTop}
     >
-      <DownArrow size={25} transform="rotate(180)" color="#fff" />
+      <DownArrow transform="rotate(180)" color="#fff" />
     </motion.button>
   );
 };

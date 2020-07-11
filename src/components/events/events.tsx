@@ -1,7 +1,7 @@
 import { EventFilter } from "./event-filter";
 import { EventResults } from "./event-results";
 import React, { useReducer, memo } from "react";
-import { isDateBetween } from "../../utils/date-functions";
+import { isDateBetween, isDateEqual } from "../../utils/date-functions";
 import useSWR from "swr";
 import { SelectOption } from "../elements/inputs/select";
 
@@ -71,6 +71,17 @@ export const Events = memo(({ cities }: IEventProps) => {
       } else if (event.startDate) {
         const startDate = new Date(event.startDate);
         return isDateBetween(startDate, state.dateRange[0], state.dateRange[1]);
+      } else {
+        return false;
+      }
+    } else if (state.dateRange[0]) {
+      if (event.startDate && event.endDate) {
+        const startDate = new Date(event.startDate);
+        const endDate = new Date(event.endDate);
+        return isDateBetween(state.dateRange[0], startDate, endDate);
+      } else if (event.startDate) {
+        const startDate = new Date(event.startDate);
+        return isDateEqual(startDate, state.dateRange[0]);
       } else {
         return false;
       }

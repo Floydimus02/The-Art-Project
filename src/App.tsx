@@ -8,12 +8,12 @@ import { Request } from "./api/axios";
 import { TapErrorboundary } from "./components/error/error-boundary";
 import { Hero } from "./components/events/hero";
 import { ScrollToTop } from "./components/elements/scroll/scroll-top";
-import { ThemeProvider, getTheme } from "./theme/provider/theme-provider";
+import { ThemeProvider } from "./theme/provider/theme-provider";
 import { Header } from "./components/events/header";
 
 export const App = () => {
   return (
-    <ThemeProvider value={getTheme()}>
+    <ThemeProvider>
       <SWRConfig
         value={{
           fetcher: (url: string) => Request.get(url).then((r) => r.data),

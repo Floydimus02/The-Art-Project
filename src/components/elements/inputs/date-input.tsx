@@ -55,7 +55,9 @@ export const DateInput = ({
   value,
   ...rest
 }: IDateInputProps) => {
-  const { colors } = useContext(ThemeContext);
+  const {
+    theme: { colors },
+  } = useContext(ThemeContext);
   const onDateChange = useCallback(
     (value: DayRange) => {
       const date: [Date | null, Date | null] = [null, null];

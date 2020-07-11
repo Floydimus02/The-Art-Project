@@ -12,8 +12,8 @@ import { Accordion } from "../elements/accordion/accordion";
 import { AccordionPanel } from "../elements/accordion/accordion-panel";
 import { Description } from "../elements/text/description";
 import { ThemeContext } from "../../theme/provider/theme-provider";
-import { MapIcon } from "../elements/icons/map";
 import { Link } from "../elements/text/Link";
+import { LinkIcon } from "../elements/icons/link";
 
 interface IEventResultsProps {
   events: any[];
@@ -56,7 +56,9 @@ export const EventResults = ({
   loading,
 }: IEventResultsProps) => {
   const isLarge = useMedia("min-width:768px");
-  const { colors } = useContext(ThemeContext);
+  const {
+    theme: { colors },
+  } = useContext(ThemeContext);
 
   return (
     <div className="row">
@@ -137,6 +139,10 @@ export const EventResults = ({
                   </Description>
 
                   <Description label="Entry">
+                    <LinkIcon
+                      style={{ verticalAlign: "bottom" }}
+                      color={colors.primary}
+                    />
                     <Link
                       title={`Go to ${event.ticketingregistrationlink}`}
                       href={event.ticketingregistrationlink}
@@ -149,9 +155,9 @@ export const EventResults = ({
                   </Description>
 
                   <Description label="Venue">
-                    <MapIcon
+                    <LinkIcon
                       style={{ verticalAlign: "bottom" }}
-                      color={"#888"}
+                      color={colors.primary}
                     />
                     <Link
                       title={`Go to google maps`}
