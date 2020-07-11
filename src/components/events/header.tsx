@@ -46,7 +46,7 @@ export const Header = (props: headerProps) => {
     <div css={HeaderStyle}>
       <div>
         <a href="/" css={[LogoStyle, { color: colors.primary }]}>
-          <img src={logo} alt="TAP logo" />
+          <img src={logo} width="36" height="36" alt="TAP logo" />
           <span>Let's TAP it</span>
         </a>
       </div>

@@ -1,4 +1,4 @@
-import React, { useState, ReactElement } from "react";
+import React, { useState, ReactElement, useEffect } from "react";
 import { AccordionContext } from "./accordion-context";
 import { AnimatePresence } from "framer-motion";
 
@@ -8,6 +8,9 @@ interface AccordionProps {
 
 export const Accordion = ({ children }: AccordionProps) => {
   const [activePanel, setActivePanel] = useState(-1);
+  useEffect(() => {
+    setActivePanel(-1);
+  }, [children]);
 
   return (
     <AccordionContext.Provider
