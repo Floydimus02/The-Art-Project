@@ -2,7 +2,7 @@
 import { jsx, css, keyframes } from "@emotion/core";
 import { useContext } from "react";
 import { ThemeContext } from "../../theme/provider/theme-provider";
-import logo from "../../images/icons/logo.png";
+import { PATH } from "../../constants/constants";
 
 const rotate = keyframes`
 20%, 100% {
@@ -46,7 +46,12 @@ export const Header = (props: headerProps) => {
     <div css={HeaderStyle}>
       <div>
         <a href="/" css={[LogoStyle, { color: colors.primary }]}>
-          <img src={logo} width="36" height="36" alt="TAP logo" />
+          <img
+            src={`${PATH.images}/icons/logo.png`}
+            width="36"
+            height="36"
+            alt="TAP logo"
+          />
           <span>Let's TAP it</span>
         </a>
       </div>

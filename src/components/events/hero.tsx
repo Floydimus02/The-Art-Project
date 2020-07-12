@@ -3,8 +3,7 @@ import React, { useState, useEffect, useContext } from "react";
 /** @jsx jsx */
 import { css, jsx } from "@emotion/core";
 import useSWR from "swr";
-import { ThemeContext } from "../../theme/provider/theme-provider";
-import { motion } from "framer-motion";
+import { PATH } from "../../constants/constants";
 
 const heroContainerStyles = css`
   display: flex;
@@ -49,34 +48,12 @@ const fallBackTagLine = "";
 const getRandom = (max: number, min: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 
-const variants = {
-  loaded: { opacity: 0 },
-  loading: { opacity: 1 },
-};
-
 export const Hero = () => {
-  const [hero, setHero] = useState("");
-
-  const {
-    theme: { meta, colors },
-  } = useContext(ThemeContext);
-
-  useEffect(() => {
-    const loadHero = async () => {
-      const heroIndex = getRandom(144, 1);
-      const { default: heroImage } = await import(
-        `../../images/hero/${heroIndex}.svg`
-      );
-      setHero(heroImage);
-    };
-
-    loadHero();
-  }, [meta.refreshCount]);
-
   const { data, error } = useSWR("taglines.json", {
     revalidateOnFocus: false,
     errorRetryCount: 10,
   });
+  const heroIndex = getRandom(144, 1);
   const tagLines = data?.taglines;
   return (
     <div>
@@ -84,27 +61,13 @@ export const Hero = () => {
         css={[
           heroContainerStyles,
           {
-            backgroundImage: `url(${hero})`,
+            backgroundImage: `url(${PATH.images}/hero/${heroIndex}.svg)`,
           },
         ]}
-      >
-        <motion.div
-          animate={hero ? "loaded" : "loading"}
-          variants={variants}
-          transition={{ ease: "easeOut", duration: 2 }}
-          css={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: colors.white,
-          }}
-        ></motion.div>
-      </div>
+      ></div>
       <div>
         <h1 css={headerStyle}>
-          {hero && tagLines && tagLines.length > 0 && !error
+          {tagLines && tagLines.length > 0 && !error
             ? tagLines[getRandom(tagLines.length - 1, 0)]
             : fallBackTagLine}
         </h1>

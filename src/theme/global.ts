@@ -1,39 +1,40 @@
 import { css } from "@emotion/core";
+import { PATH } from "../constants/constants";
 // variable font
-const baseFont = require("./fonts/Quicksand/Quicksand-VariableFont_wght.ttf");
+const baseFont = "Quicksand/Quicksand-VariableFont_wght.ttf";
 
 // static font for fallback
 
-const baseFontNormal = require("./fonts/Quicksand/static/Quicksand-Regular.ttf");
-const baseFontLight = require("./fonts/Quicksand/static/Quicksand-Light.ttf");
-const baseFontBold = require("./fonts/Quicksand/static/Quicksand-SemiBold.ttf");
+const baseFontNormal = "Quicksand/static/Quicksand-Regular.ttf";
+const baseFontLight = "Quicksand/static/Quicksand-Light.ttf";
+const baseFontBold = "Quicksand/static/Quicksand-SemiBold.ttf";
 
 export const globalStyles = css`
   @supports (font-variation-settings: "wght" 200) {
     @font-face {
       font-family: "Quicksand";
-      src: url(${baseFont});
+      src: url(${PATH.fonts}/${baseFont});
     }
   }
 
   @supports not (font-variation-settings: "wght" 200) {
     @font-face {
       font-family: "Quicksand";
-      src: url(${baseFontNormal});
+      src: url(${PATH.fonts}/${baseFontNormal});
       font-style: normal;
       font-weight: 400;
     }
 
     @font-face {
       font-family: "Quicksand";
-      src: url(${baseFontLight});
+      src: url(${PATH.fonts}/${baseFontLight});
       font-style: normal;
       font-weight: 200;
     }
 
     @font-face {
       font-family: "Quicksand", sans-serif;
-      src: url(${baseFontBold});
+      src: url(${PATH.fonts}/${baseFontBold});
       font-style: normal;
       font-weight: 600;
     }

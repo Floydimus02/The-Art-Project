@@ -1,6 +1,6 @@
 /** @jsx jsx */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React, { useContext } from "react";
+import { useContext, Fragment } from "react";
 import { Tag } from "../elements/tag/tag";
 import { useMedia } from "react-use";
 import ReactPlaceHolder from "react-placeholder";
@@ -48,6 +48,24 @@ const getAmount = (amounts: number | number[], currency: string) => {
         }).format(amount)} ${currency}`
     )
     .join(", ");
+};
+
+const getVenue = (event: any, color: string) => {
+  if (event.city?.id !== "online") {
+    return (
+      <Fragment>
+        <LinkIcon style={{ verticalAlign: "bottom" }} color={color} />
+        <Link
+          title={`Go to google maps`}
+          href={`https://www.google.com/maps/search/?api=1&query=${event.venue}`}
+        >
+          {event.venue}
+        </Link>
+      </Fragment>
+    );
+  }
+
+  return event.venue;
 };
 
 export const EventResults = ({
@@ -155,16 +173,7 @@ export const EventResults = ({
                   </Description>
 
                   <Description label="Venue">
-                    <LinkIcon
-                      style={{ verticalAlign: "bottom" }}
-                      color={colors.primary}
-                    />
-                    <Link
-                      title={`Go to google maps`}
-                      href={`https://www.google.com/maps/search/?api=1&query=${event.venue}`}
-                    >
-                      {event.venue}
-                    </Link>
+                    {getVenue(event, colors.primary)}
                   </Description>
                 </div>
               </AccordionPanel>

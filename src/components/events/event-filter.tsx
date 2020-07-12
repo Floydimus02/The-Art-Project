@@ -1,10 +1,7 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React from "react";
+/** @jsx jsx */
 import { IFilterState } from "./events";
 import { DateInput } from "../elements/inputs/date-input";
 import { Select, SelectOption } from "../elements/inputs/select";
-
-/** @jsx jsx */
 import { jsx, css } from "@emotion/core";
 import { EventResourceBundle } from "./event-filter.rb";
 
