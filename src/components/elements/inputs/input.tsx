@@ -1,6 +1,6 @@
 import React, { DetailedHTMLProps, InputHTMLAttributes } from "react";
-/** @jsx jsx */
-import { css, jsx, SerializedStyles } from "@emotion/core";
+import styled from "@emotion/styled";
+import { css } from "@emotion/core";
 import { CrossIcon } from "../icons/cross";
 
 export interface InputProps
@@ -8,13 +8,10 @@ export interface InputProps
     InputHTMLAttributes<HTMLInputElement>,
     HTMLInputElement
   > {
-  containerStyles?: SerializedStyles;
-  inputStyles?: SerializedStyles;
-  clearButtonStyle?: SerializedStyles;
   onClear?: () => void;
 }
 
-const defaultContainerStyles = css`
+const InputContainer = styled.div<InputProps>`
   background-color: hsl(0, 0%, 100%);
   border-color: hsl(0, 0%, 80%);
   border-radius: 4px;
@@ -30,9 +27,15 @@ const defaultContainerStyles = css`
   transition: all 100ms;
   box-sizing: border-box;
   width: 100%;
+  ${(props) =>
+    props.disabled &&
+    css`
+      background-color: hsl(0, 0%, 95%);
+      border-color: hsl(0, 0%, 95%);
+    `}
 `;
 
-const defaultInputStyles = css`
+const StyledInput = styled.input`
   align-items: center;
   display: flex;
   flex: 1;
@@ -48,7 +51,7 @@ const defaultInputStyles = css`
   color: #333333;
 `;
 
-const buttonDefaultStyles = css`
+const StyledClear = styled.button`
   display: flex;
   align-items: center;
   background: none;
@@ -58,47 +61,19 @@ const buttonDefaultStyles = css`
 `;
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  (
-    {
-      containerStyles,
-      inputStyles,
-      clearButtonStyle,
-      onClear,
-      value,
-      disabled,
-      ...props
-    },
-    ref
-  ) => {
+  ({ onClear, value, ...props }, ref) => {
     return (
-      <div
-        css={[
-          defaultContainerStyles,
-          disabled
-            ? {
-                backgroundColor: "hsl(0, 0%, 95%)",
-                borderColor: "hsl(0, 0%, 95%)",
-              }
-            : {},
-          containerStyles,
-        ]}
-      >
-        <input
-          {...props}
-          ref={ref}
-          value={value}
-          css={[defaultInputStyles, inputStyles]}
-        />
+      <InputContainer {...props}>
+        <StyledInput {...props} ref={ref} value={value} />
         {value && (
-          <button
+          <StyledClear
             onFocus={(event) => event?.stopPropagation()}
-            css={[buttonDefaultStyles, clearButtonStyle]}
             onClick={onClear}
           >
             <CrossIcon style={{ padding: "8px" }} />
-          </button>
+          </StyledClear>
         )}
-      </div>
+      </InputContainer>
     );
   }
 );

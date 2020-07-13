@@ -8,14 +8,13 @@ import DatePicker, {
 } from "react-modern-calendar-datepicker";
 import { Input, InputProps } from "./input";
 import { formatDate } from "../../../utils/date-functions";
-
-import { ClassNames } from "@emotion/core";
+import { ClassNames, css } from "@emotion/core";
 import { ThemeContext } from "../../../theme/provider/theme-provider";
 
-const wrapperStyle = {
-  width: "100%",
-  zIndex: 0,
-};
+const wrapperStyle = css`
+  width: 100%;
+  zindex: 0;
+`;
 
 export interface IDateInputProps
   extends Omit<DatePickerProps<DayRange>, "onChange" | "value"> {

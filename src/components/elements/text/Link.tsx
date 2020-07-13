@@ -1,22 +1,30 @@
-/** @jsx jsx */
+import React from "react";
 import { Fragment, useState } from "react";
-import { css, jsx } from "@emotion/core";
+import styled from "@emotion/styled";
 import { useContext, DetailedHTMLProps, AnchorHTMLAttributes } from "react";
-import { ThemeContext } from "../../../theme/provider/theme-provider";
+import { ThemeContext, Theme } from "../../../theme/provider/theme-provider";
 import { useDeviceDetection } from "../../../hooks/useDeviceDetection";
 import { motion, AnimatePresence } from "framer-motion";
 import isEmail from "validator/es/lib/isEmail";
 import isMobilePhone from "validator/es/lib/isMobilePhone";
 import { CrossIcon } from "../icons/cross";
 
-const linkStyle = css`
+const StyledLink = styled.a<Theme>`
   text-decoration: none;
   &:hover {
     cursor: pointer;
   }
+  ${(props) =>
+    `color:${props.colors.primary};
+    &:hover {
+      color: ${props.colors.primaryLight};
+    };
+    &:active {
+      color: ${props.colors.primaryDark};
+    }`}
 `;
 
-const popupContainerStyle = css`
+const StyledPopupContainer = styled.div`
   position: fixed;
   top: 0;
   left: 0;
@@ -25,7 +33,7 @@ const popupContainerStyle = css`
   background-color: rgba(0, 0, 0, 0.2);
 `;
 
-const popupStyle = css`
+const StyledPopup = styled(motion.div)`
   margin-bottom: 1rem;
   position: fixed;
   border-bottom: 0;
@@ -36,7 +44,7 @@ const popupStyle = css`
   padding: 1rem;
 `;
 
-const buttonDefaultStyles = css`
+const StyledButton = styled.button`
   display: flex;
   align-items: center;
   background: none;
@@ -46,6 +54,10 @@ const buttonDefaultStyles = css`
   &:hover {
     cursor: pointer;
   }
+`;
+
+const Flex = styled.div`
+display: flex; justify-content: flex-end; }
 `;
 
 const getHref = (text: string, subject: string) => {
@@ -72,16 +84,14 @@ export const Link = ({
   subject = "",
   ...props
 }: LinkProps) => {
-  const {
-    theme: { colors },
-  } = useContext(ThemeContext);
+  const { theme } = useContext(ThemeContext);
   const [open, setOpen] = useState(false);
   const { isMobile } = useDeviceDetection();
   const link = getHref(href, subject);
   const alternate = !isMobile && href && link.startsWith("sms:");
   return (
     <Fragment>
-      <a
+      <StyledLink
         target="_blank"
         rel="noopener noreferrer"
         onClick={(e) => {
@@ -91,27 +101,15 @@ export const Link = ({
           }
         }}
         href={link}
-        css={[
-          linkStyle,
-          {
-            color: colors.primary,
-            "&:hover": {
-              color: colors.primaryLight,
-            },
-            "&:active": {
-              color: colors.primaryDark,
-            },
-          },
-        ]}
         {...props}
+        {...theme}
       >
         {children}
-      </a>
+      </StyledLink>
       <AnimatePresence>
         {open && (
-          <div css={popupContainerStyle}>
-            <motion.div
-              css={popupStyle}
+          <StyledPopupContainer>
+            <StyledPopup
               initial={{
                 scale: 0,
                 top: "50%",
@@ -125,17 +123,14 @@ export const Link = ({
               }}
               exit={{ opacity: 0, scale: 0 }}
             >
-              <div css={{ display: "flex", justifyContent: "flex-end" }}>
-                <button
-                  css={buttonDefaultStyles}
-                  onClick={() => setOpen(false)}
-                >
+              <Flex>
+                <StyledButton onClick={() => setOpen(false)}>
                   <CrossIcon />
-                </button>
-              </div>
+                </StyledButton>
+              </Flex>
               <div>{`Drop a message to ${href}`}</div>
-            </motion.div>
-          </div>
+            </StyledPopup>
+          </StyledPopupContainer>
         )}
       </AnimatePresence>
     </Fragment>

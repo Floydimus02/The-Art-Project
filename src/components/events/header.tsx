@@ -1,7 +1,8 @@
-/** @jsx jsx */
-import { jsx, css, keyframes } from "@emotion/core";
+import React from "react";
+import { keyframes } from "@emotion/core";
+import styled from "@emotion/styled";
 import { useContext } from "react";
-import { ThemeContext } from "../../theme/provider/theme-provider";
+import { ThemeContext, Theme } from "../../theme/provider/theme-provider";
 import { PATH } from "../../constants/constants";
 
 const rotate = keyframes`
@@ -10,7 +11,7 @@ const rotate = keyframes`
 }
 `;
 
-const HeaderStyle = css`
+const StyledHeader = styled.header`
   height: 2rem;
   align-items: center;
   padding: 1rem;
@@ -20,13 +21,19 @@ const HeaderStyle = css`
   justify-content: space-between;
 `;
 
-const HeaderLinkStyle = css`
+const StyledHeaderLink = styled.a<
+  React.DetailedHTMLProps<
+    React.AnchorHTMLAttributes<HTMLAnchorElement>,
+    HTMLAnchorElement
+  > &
+    Theme
+>`
   text-decoration: none;
   font-weight: bold;
+  color: ${(props) => props.colors.primary};
 `;
 
-const LogoStyle = css`
-  ${HeaderLinkStyle};
+const StyledLogo = styled(StyledHeaderLink)`
   display: flex;
   align-items: center;
   & > span {
@@ -39,13 +46,11 @@ const LogoStyle = css`
 
 interface headerProps {}
 export const Header = (props: headerProps) => {
-  const {
-    theme: { colors },
-  } = useContext(ThemeContext);
+  const { theme } = useContext(ThemeContext);
   return (
-    <div css={HeaderStyle}>
+    <StyledHeader>
       <div>
-        <a href="/" css={[LogoStyle, { color: colors.primary }]}>
+        <StyledLogo href="/" {...theme}>
           <img
             src={`${PATH.images}/icons/logo.png`}
             width="36"
@@ -53,21 +58,13 @@ export const Header = (props: headerProps) => {
             alt="TAP logo"
           />
           <span>Let's TAP it</span>
-        </a>
+        </StyledLogo>
       </div>
       <div>
-        <a
-          href="http://backstage.prismo.net"
-          css={[
-            HeaderLinkStyle,
-            {
-              color: colors.primary,
-            },
-          ]}
-        >
+        <StyledHeaderLink href="http://backstage.prismo.net" {...theme}>
           <span>Backstage</span>
-        </a>
+        </StyledHeaderLink>
       </div>
-    </div>
+    </StyledHeader>
   );
 };

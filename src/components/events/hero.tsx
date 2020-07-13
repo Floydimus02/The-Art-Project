@@ -1,11 +1,9 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React, { useState, useEffect, useContext } from "react";
-/** @jsx jsx */
-import { css, jsx } from "@emotion/core";
+import React from "react";
+import styled from "@emotion/styled";
 import useSWR from "swr";
 import { PATH } from "../../constants/constants";
 
-const heroContainerStyles = css`
+const StyledContainer = styled.div<{ hero: string }>`
   display: flex;
   min-height: 10rem;
   align-items: flex-end;
@@ -26,9 +24,10 @@ const heroContainerStyles = css`
     min-height: 20rem;
     max-width: 1080px;
   }
+  ${(props) => ` background-image: url(${props.hero})`}
 `;
 
-const headerStyle = css`
+const StyledHeader = styled.h1`
   font-weight: 600;
   font-size: 1.5rem;
   text-overflow: ellipsis;
@@ -57,20 +56,13 @@ export const Hero = () => {
   const tagLines = data?.taglines;
   return (
     <div>
-      <div
-        css={[
-          heroContainerStyles,
-          {
-            backgroundImage: `url(${PATH.images}/hero/${heroIndex}.svg)`,
-          },
-        ]}
-      ></div>
+      <StyledContainer hero={`${PATH.images}/hero/${heroIndex}.svg`} />
       <div>
-        <h1 css={headerStyle}>
+        <StyledHeader>
           {tagLines && tagLines.length > 0 && !error
             ? tagLines[getRandom(tagLines.length - 1, 0)]
             : fallBackTagLine}
-        </h1>
+        </StyledHeader>
       </div>
     </div>
   );

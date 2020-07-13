@@ -1,10 +1,8 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React, { ReactNode, ReactNodeArray, useRef, useEffect } from "react";
+import React, { ReactNode, ReactNodeArray, useRef } from "react";
 import { motion } from "framer-motion";
 import { useAccordionContext } from "./useAccordionContext";
 import { DownArrow } from "../icons/down-arrow";
-/** @jsx jsx */
-import { css, jsx } from "@emotion/core";
+import styled from "@emotion/styled";
 
 interface AccordionPanelProps {
   id: number;
@@ -12,7 +10,7 @@ interface AccordionPanelProps {
   header: ReactNode;
 }
 
-const panelStyle = css`
+const StyledPanel = styled(motion.div)`
   margin-bottom: 1rem;
   border-bottom: 0;
   border-radius: 3px;
@@ -20,6 +18,24 @@ const panelStyle = css`
   background-color: #fff;
   overflow: hidden;
   padding: 1rem;
+`;
+
+const StyledPanelHeader = styled(motion.header)`
+  margin: 0;
+  display: flex;
+  user-select: none;
+  cursor: pointer;
+  webkit-tap-highlight-color: transparent;
+`;
+
+const StyledArrowContainer = styled(motion.div)`
+  display: flex;
+  align-items: center;
+  transform-origin: 50% 50%;
+`;
+
+const Flexible = styled.div`
+  flex: 1;
 `;
 
 export const AccordionPanel = ({
@@ -73,33 +89,22 @@ export const AccordionPanel = ({
   };
 
   return (
-    <motion.div
+    <StyledPanel
       ref={ref}
       id={id + ""}
-      css={panelStyle}
       initial={{ opacity: 0, translateY: 20 }}
       animate={{ opacity: 1, translateY: 0 }}
       exit={{ opacity: 0 }}
     >
-      <motion.header
+      <StyledPanelHeader
         initial={false}
-        style={{
-          margin: 0,
-          display: "flex",
-          userSelect: "none",
-          cursor: "pointer",
-          WebkitTapHighlightColor: "transparent",
-        }}
         onClick={() => setActive(isActive ? -1 : id)}
       >
-        <div css={{ flex: 1 }}>{header}</div>
-        <motion.div
-          animate={{ rotate: isActive ? 180 : 0, transformOrigin: "50% 50%" }}
-          css={{ display: "flex", alignItems: "center" }}
-        >
+        <Flexible>{header}</Flexible>
+        <StyledArrowContainer animate={{ rotate: isActive ? 180 : 0 }}>
           <DownArrow />
-        </motion.div>
-      </motion.header>
+        </StyledArrowContainer>
+      </StyledPanelHeader>
       <motion.section
         key="content"
         initial="collapsed"
@@ -113,6 +118,6 @@ export const AccordionPanel = ({
       >
         {children}
       </motion.section>
-    </motion.div>
+    </StyledPanel>
   );
 };

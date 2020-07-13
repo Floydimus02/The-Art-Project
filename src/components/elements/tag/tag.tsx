@@ -1,11 +1,10 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React, { ReactElement, useContext } from "react";
 
-/** @jsx jsx */
-import { css, jsx } from "@emotion/core";
-import { ThemeContext } from "../../../theme/provider/theme-provider";
+import styled from "@emotion/styled";
+import { ThemeContext, Theme } from "../../../theme/provider/theme-provider";
 
-const tagStyle = css`
+const StyledTag = styled.span<Theme & Omit<TagProps, "children">>`
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -27,6 +26,11 @@ const tagStyle = css`
   cursor: default;
   opacity: 1;
   transition: all 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
+  ${(props) => `background-color:${props.color || props.colors.primary};
+              color:${props.fontColor || props.colors.white};
+              border:${
+                props.borderColor ? `1px solid ${props.borderColor}` : "none"
+              };`}
 `;
 
 interface TagProps {
@@ -36,22 +40,11 @@ interface TagProps {
   borderColor?: string;
 }
 
-export const Tag = ({ children, color, fontColor, borderColor }: TagProps) => {
-  const {
-    theme: { colors },
-  } = useContext(ThemeContext);
+export const Tag = ({ children, ...props }: TagProps) => {
+  const { theme } = useContext(ThemeContext);
   return (
-    <span
-      css={[
-        tagStyle,
-        {
-          backgroundColor: color || colors.primary,
-          color: fontColor ? fontColor : colors.white,
-          border: borderColor ? `1px solid ${borderColor}` : "none",
-        },
-      ]}
-    >
+    <StyledTag {...theme} {...props}>
       {children}
-    </span>
+    </StyledTag>
   );
 };

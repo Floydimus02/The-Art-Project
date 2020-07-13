@@ -1,8 +1,8 @@
-/** @jsx jsx */
+import React from "react";
 import { IFilterState } from "./events";
 import { DateInput } from "../elements/inputs/date-input";
 import { Select, SelectOption } from "../elements/inputs/select";
-import { jsx, css } from "@emotion/core";
+import styled from "@emotion/styled";
 import { EventResourceBundle } from "./event-filter.rb";
 
 interface IKeyValue {
@@ -17,11 +17,11 @@ interface IEventFilterProps {
   setFilters: (filters: Partial<IFilterState>) => void;
 }
 
-const eventFilterStyle = css`
+const StyledFilterContainer = styled.div`
   margin: 0 auto;
 `;
 
-const filterElementStyle = css`
+const StyledFilterElement = styled.div`
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
   transition: all 0.5s ease;
@@ -34,12 +34,9 @@ export const EventFilter = ({
   setFilters,
 }: IEventFilterProps) => {
   return (
-    <div css={eventFilterStyle}>
+    <StyledFilterContainer>
       <div className="row">
-        <div
-          className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4"
-          css={filterElementStyle}
-        >
+        <StyledFilterElement className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4">
           <Select
             isSearchable={false}
             options={cities?.map((city) => ({
@@ -55,11 +52,8 @@ export const EventFilter = ({
               }
             }}
           />
-        </div>
-        <div
-          className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4"
-          css={filterElementStyle}
-        >
+        </StyledFilterElement>
+        <StyledFilterElement className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4">
           <Select
             isSearchable={false}
             menuIsOpen={!city ? false : undefined}
@@ -76,19 +70,16 @@ export const EventFilter = ({
               setFilters({ eventType: (type as SelectOption[]) || [] });
             }}
           />
-        </div>
-        <div
-          className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4"
-          css={filterElementStyle}
-        >
+        </StyledFilterElement>
+        <StyledFilterElement className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4">
           <DateInput
             disabled={!city}
             value={dateRange}
             inputProps={{ placeholder: EventResourceBundle.placeholders.date }}
             onChange={(dateRange) => setFilters({ dateRange })}
           />
-        </div>
+        </StyledFilterElement>
       </div>
-    </div>
+    </StyledFilterContainer>
   );
 };

@@ -1,7 +1,21 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React, { useState } from "react";
-/** @jsx jsx */
-import { jsx } from "@emotion/core";
+import styled from "@emotion/styled";
+
+const StyledButton = styled.button`
+  padding: 0;
+  background: none;
+  border: none;
+  outline: 0;
+  cursor: pointer;
+  color: #0074d9;
+  &:active {
+    border: none;
+  }
+  &:hover {
+    color: #001f3f;
+  }
+`;
+
 interface IReadMoreProps {
   text: string;
   maxLength: number;
@@ -29,25 +43,9 @@ const getTextToDisplay = ({
 export const ReadMore = ({ text, maxLength }: IReadMoreProps) => {
   const [showAll, setShowAll] = useState(false);
   const trigger = (
-    <button
-      css={{
-        padding: 0,
-        background: "none",
-        border: 0,
-        outline: 0,
-        cursor: "pointer",
-        color: "#0074D9",
-        "&:active": {
-          border: "none",
-        },
-        "&:hover": {
-          color: "#001f3f",
-        },
-      }}
-      onClick={() => setShowAll(!showAll)}
-    >
+    <StyledButton onClick={() => setShowAll(!showAll)}>
       {showAll ? "Read less" : "Read more"}
-    </button>
+    </StyledButton>
   );
   const displayText = getTextToDisplay({ text, maxLength, showAll });
   return (

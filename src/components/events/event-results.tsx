@@ -1,10 +1,9 @@
-/** @jsx jsx */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import React from "react";
 import { useContext, Fragment } from "react";
 import { Tag } from "../elements/tag/tag";
 import { useMedia } from "react-use";
 import ReactPlaceHolder from "react-placeholder";
-import { jsx, css } from "@emotion/core";
+import styled from "@emotion/styled";
 
 import { ReadMore } from "../elements/readMore";
 import { formatDate } from "../../utils/date-functions";
@@ -21,18 +20,22 @@ interface IEventResultsProps {
   loading: boolean;
 }
 
-const headerStyle = css`
+const StyledCardHeader = styled.h3`
   margin: 0.5rem 0;
 `;
 
-const cardBodyStyle = css`
+const StyledCardVody = styled.div`
   padding-top: 1rem;
 `;
 
-const containerStyle = css`
+const StyledContainer = styled.div`
   @media screen and (max-width: 480px) {
     font-size: 90%;
   }
+`;
+
+const AlignedLinkIcon = styled(LinkIcon)`
+  vertical-align: bottom;
 `;
 
 const getAmount = (amounts: number | number[], currency: string) => {
@@ -54,7 +57,7 @@ const getVenue = (event: any, color: string) => {
   if (event.city?.id !== "online") {
     return (
       <Fragment>
-        <LinkIcon style={{ verticalAlign: "bottom" }} color={color} />
+        <AlignedLinkIcon color={color} />
         <Link
           title={`Go to google maps`}
           href={`https://www.google.com/maps/search/?api=1&query=${event.venue}`}
@@ -80,10 +83,7 @@ export const EventResults = ({
 
   return (
     <div className="row">
-      <div
-        className="col-xs-12 col-md-8 col-md-offset-2 col-lg-10 col-lg-offset-1"
-        css={containerStyle}
-      >
+      <StyledContainer className="col-xs-12 col-md-8 col-md-offset-2 col-lg-10 col-lg-offset-1">
         <ReactPlaceHolder
           ready={!loading}
           showLoadingAnimation
@@ -98,7 +98,7 @@ export const EventResults = ({
                 header={
                   <div>
                     <div>
-                      <h3 css={headerStyle}>{event.title}</h3>
+                      <StyledCardHeader>{event.title}</StyledCardHeader>
                     </div>
                     <div>
                       <Tag color={colors.primary}>{event.eventtype}</Tag>
@@ -123,7 +123,7 @@ export const EventResults = ({
                   </div>
                 }
               >
-                <div css={cardBodyStyle}>
+                <StyledCardVody>
                   <Description>
                     <ReadMore
                       text={event.description}
@@ -157,10 +157,7 @@ export const EventResults = ({
                   </Description>
 
                   <Description label="Entry">
-                    <LinkIcon
-                      style={{ verticalAlign: "bottom" }}
-                      color={colors.primary}
-                    />
+                    <AlignedLinkIcon color={colors.primary} />
                     <Link
                       title={`Go to ${event.ticketingregistrationlink}`}
                       href={event.ticketingregistrationlink}
@@ -175,12 +172,12 @@ export const EventResults = ({
                   <Description label="Venue">
                     {getVenue(event, colors.primary)}
                   </Description>
-                </div>
+                </StyledCardVody>
               </AccordionPanel>
             ))}
           </Accordion>
         </ReactPlaceHolder>
-      </div>
+      </StyledContainer>
     </div>
   );
 };
