@@ -4,7 +4,9 @@ import styled from "@emotion/styled";
 import { useContext } from "react";
 import { ThemeContext, Theme } from "../../theme/provider/theme-provider";
 import { PATH } from "../../constants/constants";
-
+import { Link, useRouteMatch } from "react-router-dom";
+import { Link as ExternalLink } from "../elements/text/Link";
+import { PencilIcon } from "../elements/icons/pencil";
 const rotate = keyframes`
 20%, 100% {
   transform: rotate(360deg);
@@ -12,12 +14,13 @@ const rotate = keyframes`
 `;
 
 const StyledHeader = styled.header`
-  height: 2rem;
+  height: 4rem;
+  box-sizing: border-box;
   align-items: center;
-  padding: 1rem;
   display: flex;
-  max-width: 1080px;
+  max-width: 1280px;
   margin: 0 auto;
+  padding: 0 1rem;
   justify-content: space-between;
 `;
 
@@ -33,6 +36,12 @@ const StyledHeaderLink = styled.a<
   color: ${(props) => props.colors.primary};
 `;
 
+const StyledRouterLink = styled(Link)`
+  text-decoration: none;
+  font-weight: bold;
+  color: ${(props: any) => props.colors.primary};
+`;
+
 const StyledLogo = styled(StyledHeaderLink)`
   display: flex;
   align-items: center;
@@ -46,6 +55,9 @@ const StyledLogo = styled(StyledHeaderLink)`
 
 interface headerProps {}
 export const Header = (props: headerProps) => {
+  const match = useRouteMatch({
+    path: "/backstage",
+  });
   const { theme } = useContext(ThemeContext);
   return (
     <StyledHeader>
@@ -61,9 +73,22 @@ export const Header = (props: headerProps) => {
         </StyledLogo>
       </div>
       <div>
-        <StyledHeaderLink href="http://backstage.prismo.net" {...theme}>
-          <span>Backstage</span>
-        </StyledHeaderLink>
+        {!match && (
+          <StyledRouterLink to="/backstage" {...theme}>
+            <span>Backstage</span>
+          </StyledRouterLink>
+        )}
+        {match && (
+          <>
+            <PencilIcon
+              style={{ verticalAlign: "bottom", marginRight: "5px" }}
+              color={theme.colors.primary}
+            />
+            <ExternalLink href="https://docs.google.com/forms/d/e/1FAIpQLSf3SDeymLFxr8Zzfhlgcus2s-DDSHru6FdEPUpG5CDdBWimwQ/viewform">
+              Feedback
+            </ExternalLink>
+          </>
+        )}
       </div>
     </StyledHeader>
   );

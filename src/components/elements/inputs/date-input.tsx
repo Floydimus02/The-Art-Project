@@ -13,7 +13,7 @@ import { ThemeContext } from "../../../theme/provider/theme-provider";
 
 const wrapperStyle = css`
   width: 100%;
-  zindex: 0;
+  z-index: 0;
 `;
 
 export interface IDateInputProps
@@ -117,6 +117,7 @@ export const DateInput = ({
           renderInput={formatRange}
           onChange={onDateChange}
           colorPrimary={colors.primary}
+          colorPrimaryLight={colors.primaryLight}
           minimumDate={utils("en").getToday()}
           {...rest}
         />

@@ -18,7 +18,7 @@ export const Select = ({ css, ...props }: Props<SelectOption>) => {
   return (
     <RSelect<SelectOption>
       {...props}
-      blurInputOnSelect={true}
+      blurInputOnSelect={false}
       styles={{
         option: (styles, { isFocused }) => ({
           ...styles,

@@ -7,7 +7,7 @@ const StyledContainer = styled.div<{ hero: string }>`
   display: flex;
   min-height: 10rem;
   align-items: flex-end;
-  margin: 1rem auto;
+  margin: 0 auto;
   position: relative;
   padding-bottom: 0;
   background-size: contain;
@@ -22,7 +22,7 @@ const StyledContainer = styled.div<{ hero: string }>`
   }
   @media screen and (min-width: 768px) {
     min-height: 20rem;
-    max-width: 1080px;
+    max-width: 100%;
   }
   ${(props) => ` background-image: url(${props.hero})`}
 `;

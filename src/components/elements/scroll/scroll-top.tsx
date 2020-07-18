@@ -15,10 +15,10 @@ const StyledScrollTopContainer = styled<
   height: 50px;
   width: 50px;
   display: flex;
-  align-tems: center;
+  align-items: center;
   justify-content: center;
-  right: 20;
-  bottom: 20;
+  right: 20px;
+  bottom: 20px;
   border: 0;
   cursor: pointer;
   webkit-tap-highlight-color: transparent;
@@ -75,7 +75,11 @@ export const ScrollToTop = () => {
       }}
       onClick={scrollToTop}
     >
-      <DownArrow transform="rotate(180)" color={theme.colors.white} />
+      <DownArrow
+        size="1.4em"
+        transform="rotate(180)"
+        color={theme.colors.white}
+      />
     </StyledScrollTopContainer>
   );
 };

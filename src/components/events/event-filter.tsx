@@ -63,6 +63,7 @@ export const EventFilter = ({
               value: type.id,
             }))}
             isMulti
+            closeMenuOnSelect={false}
             value={eventType}
             isClearable={true}
             placeholder={EventResourceBundle.placeholders.eventType}
