@@ -1,5 +1,5 @@
 import React, { ReactNode, ReactNodeArray, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useAccordionContext } from "./useAccordionContext";
 import { DownArrow } from "../icons/down-arrow";
 import styled from "@emotion/styled";
@@ -20,12 +20,12 @@ const StyledPanel = styled(motion.div)`
   padding: 1rem;
 `;
 
-const StyledPanelHeader = styled(motion.header)`
+const StyledPanelHeader = styled.div`
   margin: 0;
   display: flex;
   user-select: none;
   cursor: pointer;
-  webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: transparent;
 `;
 
 const StyledArrowContainer = styled(motion.div)`
@@ -96,28 +96,30 @@ export const AccordionPanel = ({
       animate={{ opacity: 1, translateY: 0 }}
       exit={{ opacity: 0 }}
     >
-      <StyledPanelHeader
-        initial={false}
-        onClick={() => setActive(isActive ? -1 : id)}
-      >
+      <StyledPanelHeader onClick={() => setActive(isActive ? -1 : id)}>
         <Flexible>{header}</Flexible>
         <StyledArrowContainer animate={{ rotate: isActive ? 180 : 0 }}>
           <DownArrow />
         </StyledArrowContainer>
       </StyledPanelHeader>
-      <motion.section
-        key="content"
-        initial="collapsed"
-        animate={isActive ? "open" : "collapsed"}
-        onAnimationComplete={handleView}
-        variants={{
-          open: { opacity: 1, height: "auto" },
-          collapsed: { opacity: 0, height: 0 },
-        }}
-        transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
-      >
-        {children}
-      </motion.section>
+      <AnimatePresence>
+        {isActive && (
+          <motion.section
+            key="content"
+            initial="collapsed"
+            animate={isActive ? "open" : "collapsed"}
+            onAnimationComplete={handleView}
+            variants={{
+              open: { opacity: 1, height: "auto" },
+              collapsed: { opacity: 0, height: 0 },
+            }}
+            exit="collapsed"
+            transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
+          >
+            {children}
+          </motion.section>
+        )}
+      </AnimatePresence>
     </StyledPanel>
   );
 };
