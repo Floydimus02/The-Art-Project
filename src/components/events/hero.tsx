@@ -32,9 +32,7 @@ const StyledContainer = styled.div<{ hero: string }>`
 const StyledHeader = styled.h1`
   font-weight: 600;
   font-size: 1.5rem;
-  text-overflow: ellipsis;
   overflow: hidden;
-  white-space: nowrap;
   text-align: center;
   @media screen and (max-width: 420px) {
     font-size: 1.2rem;
