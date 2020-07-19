@@ -1,5 +1,6 @@
 import React from "react";
 import "flexboxgrid";
+import "react-loader-spinner/dist/loader/css/react-spinner-loader.css";
 import { globalStyles } from "./theme/global";
 import { SWRConfig } from "swr";
 import { Global } from "@emotion/core";

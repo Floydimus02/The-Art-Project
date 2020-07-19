@@ -1,8 +1,9 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import styled from "@emotion/styled";
 import { PATH } from "../../constants/constants";
 import { Link } from "../elements/text/Link";
 import { ThemeContext, Theme } from "../../theme/provider/theme-provider";
+import Loader from "react-loader-spinner";
 
 const SectioList = styled.div``;
 
@@ -68,6 +69,45 @@ const Seperator = styled.div<Theme>`
   margin-bottom: 1.5rem;
 `;
 
+const StyledLoader = styled(Loader)`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+`;
+
+const ImageWrapper = ({
+  src,
+  ...rest
+}: React.DetailedHTMLProps<
+  React.ImgHTMLAttributes<HTMLImageElement>,
+  HTMLImageElement
+>) => {
+  const [loaded, setLoaded] = useState(false);
+  const { theme } = useContext(ThemeContext);
+
+  useEffect(() => {
+    const image = new Image();
+    image.src = src || "";
+    image.onload = () => {
+      setLoaded(true);
+    };
+  }, [src]);
+
+  if (!loaded) {
+    return (
+      <StyledLoader
+        type="ThreeDots"
+        width={40}
+        height={40}
+        color={theme.colors.primary}
+      />
+    );
+  }
+
+  return <ResposiveImage src={src} {...rest} />;
+};
+
 export interface SectionListProps {}
 export const SectionList = (props: SectionListProps) => {
   const { theme } = useContext(ThemeContext);
@@ -75,7 +115,7 @@ export const SectionList = (props: SectionListProps) => {
     <SectioList>
       <Section>
         <Container>
-          <ResposiveImage
+          <ImageWrapper
             src={`${PATH.images}/backstage/undraw_counting_stars_rrnl.svg`}
             alt="a man counting starts"
           />
@@ -139,7 +179,7 @@ export const SectionList = (props: SectionListProps) => {
       <Seperator {...theme} />
       <Section>
         <Container>
-          <ResposiveImage
+          <ImageWrapper
             src={`${PATH.images}/backstage/undraw_content_team_3epn.svg`}
             alt="Minions building something"
           />
@@ -172,7 +212,7 @@ export const SectionList = (props: SectionListProps) => {
       <Seperator {...theme} />
       <Section>
         <Container>
-          <ResposiveImage
+          <ImageWrapper
             src={`${PATH.images}/backstage/undraw_game_day_ucx9.svg`}
             alt="Game day"
           />
@@ -188,7 +228,7 @@ export const SectionList = (props: SectionListProps) => {
       <Seperator {...theme} />
       <Section>
         <Container>
-          <ResposiveImage
+          <ImageWrapper
             src={`${PATH.images}/backstage/undraw_to_do_list_a49b.svg`}
             alt="Game day"
           />
@@ -251,7 +291,7 @@ export const SectionList = (props: SectionListProps) => {
       <Seperator {...theme} />
       <Section>
         <Container>
-          <ResposiveImage
+          <ImageWrapper
             src={`${PATH.images}/backstage/undraw_connected_world_wuay.svg`}
             alt="World map"
           />
@@ -310,7 +350,7 @@ export const SectionList = (props: SectionListProps) => {
       <Seperator {...theme} />
       <Section>
         <Container>
-          <ResposiveImage
+          <ImageWrapper
             src={`${PATH.images}/backstage/undraw_experience_design_eq3j.svg`}
             alt="Designing minions"
           />

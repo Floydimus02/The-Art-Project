@@ -2,9 +2,8 @@ import React from "react";
 import { useContext, Fragment } from "react";
 import { Tag } from "../elements/tag/tag";
 import { useMedia } from "react-use";
-import ReactPlaceHolder from "react-placeholder";
 import styled from "@emotion/styled";
-
+import Loader from "react-loader-spinner";
 import { ReadMore } from "../elements/readMore";
 import { formatDate } from "../../utils/date-functions";
 import { Accordion } from "../elements/accordion/accordion";
@@ -36,6 +35,11 @@ const StyledContainer = styled.div`
 
 const AlignedLinkIcon = styled(LinkIcon)`
   vertical-align: bottom;
+`;
+
+const StyledLoader = styled(Loader)`
+  display: flex;
+  justify-content: center;
 `;
 
 const getAmount = (amounts: number | number[], currency: string) => {
@@ -81,102 +85,105 @@ export const EventResults = ({
     theme: { colors },
   } = useContext(ThemeContext);
 
+  if (loading) {
+    return (
+      <StyledLoader
+        type="ThreeDots"
+        color={colors.primary}
+        height={40}
+        width={40}
+      />
+    );
+  }
   return (
     <div className="row">
       <StyledContainer className="col-xs-12 col-md-8 col-md-offset-2 col-lg-10 col-lg-offset-1">
-        <ReactPlaceHolder
-          ready={!loading}
-          showLoadingAnimation
-          type="text"
-          rows={6}
-        >
-          <Accordion>
-            {events?.map((event: any, index) => (
-              <AccordionPanel
-                key={index}
-                id={index}
-                header={
+        <Accordion>
+          {events?.map((event: any, index) => (
+            <AccordionPanel
+              key={index}
+              id={index}
+              header={
+                <div>
                   <div>
-                    <div>
-                      <StyledCardHeader>{event.title}</StyledCardHeader>
-                    </div>
-                    <div>
-                      <Tag color={colors.primary}>{event.eventtype}</Tag>
-                      <Tag
-                        color={
-                          event.entryfee === "Paid"
-                            ? colors.primaryLight
-                            : colors.white
-                        }
-                        borderColor={
-                          event.entryfee === "Paid"
-                            ? undefined
-                            : colors.primaryLight
-                        }
-                        fontColor={
-                          event.entryfee !== "Paid" ? colors.primary : undefined
-                        }
-                      >
-                        {event.entryfee}
-                      </Tag>
-                    </div>
+                    <StyledCardHeader>{event.title}</StyledCardHeader>
                   </div>
-                }
-              >
-                <StyledCardVody>
-                  <Description>
-                    <ReadMore
-                      text={event.description}
-                      maxLength={isLarge ? 200 : 100}
-                    />
-                  </Description>
-
-                  <Description
-                    label={event.artists?.length > 1 ? "Artists" : "Artist"}
-                  >
-                    {event.artists?.join(", ")}
-                  </Description>
-
-                  <Description
-                    label={event.startDate && event.endDate ? "Dates" : "Date"}
-                  >
-                    {event.startDate && event.endDate
-                      ? `${formatDate(
-                          event.startDate,
-                          "EEE, dd MMMM yyyy"
-                        )} to ${formatDate(event.endDate, "EEE, dd MMMM yyyy")}`
-                      : event.startDate
-                      ? formatDate(event.startDate, "EEE, dd MMMM yyyy")
-                      : undefined}
-                  </Description>
-
-                  <Description label="Time">
-                    {event.starttime && event.endtime
-                      ? `${event.starttime} - ${event.endtime}`
-                      : event.starttime}
-                  </Description>
-
-                  <Description label="Entry">
-                    <AlignedLinkIcon color={colors.primary} />
-                    <Link
-                      title={`Go to ${event.ticketingregistrationlink}`}
-                      href={event.ticketingregistrationlink}
-                      subject={event.title}
+                  <div>
+                    <Tag color={colors.primary}>{event.eventtype}</Tag>
+                    <Tag
+                      color={
+                        event.entryfee === "Paid"
+                          ? colors.primaryLight
+                          : colors.white
+                      }
+                      borderColor={
+                        event.entryfee === "Paid"
+                          ? undefined
+                          : colors.primaryLight
+                      }
+                      fontColor={
+                        event.entryfee !== "Paid" ? colors.primary : undefined
+                      }
                     >
-                      {event.entryfee === "Paid"
-                        ? getAmount(event.ticketprice, event.currency)
-                        : event.entryfee}
-                    </Link>
-                  </Description>
+                      {event.entryfee}
+                    </Tag>
+                  </div>
+                </div>
+              }
+            >
+              <StyledCardVody>
+                <Description>
+                  <ReadMore
+                    text={event.description}
+                    maxLength={isLarge ? 200 : 100}
+                  />
+                </Description>
 
-                  <Description label="Venue">
-                    {getVenue(event, colors.primary)}
-                  </Description>
-                </StyledCardVody>
-              </AccordionPanel>
-            ))}
-          </Accordion>
-        </ReactPlaceHolder>
+                <Description
+                  label={event.artists?.length > 1 ? "Artists" : "Artist"}
+                >
+                  {event.artists?.join(", ")}
+                </Description>
+
+                <Description
+                  label={event.startDate && event.endDate ? "Dates" : "Date"}
+                >
+                  {event.startDate && event.endDate
+                    ? `${formatDate(
+                        event.startDate,
+                        "EEE, dd MMMM yyyy"
+                      )} to ${formatDate(event.endDate, "EEE, dd MMMM yyyy")}`
+                    : event.startDate
+                    ? formatDate(event.startDate, "EEE, dd MMMM yyyy")
+                    : undefined}
+                </Description>
+
+                <Description label="Time">
+                  {event.starttime && event.endtime
+                    ? `${event.starttime} - ${event.endtime}`
+                    : event.starttime}
+                </Description>
+
+                <Description label="Entry">
+                  <AlignedLinkIcon color={colors.primary} />
+                  <Link
+                    title={`Go to ${event.ticketingregistrationlink}`}
+                    href={event.ticketingregistrationlink}
+                    subject={event.title}
+                  >
+                    {event.entryfee === "Paid"
+                      ? getAmount(event.ticketprice, event.currency)
+                      : event.entryfee}
+                  </Link>
+                </Description>
+
+                <Description label="Venue">
+                  {getVenue(event, colors.primary)}
+                </Description>
+              </StyledCardVody>
+            </AccordionPanel>
+          ))}
+        </Accordion>
       </StyledContainer>
     </div>
   );
