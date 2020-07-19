@@ -32,7 +32,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "build:sw": "node workbox/sw-build.js"
   },
   "eslintConfig": {
     "extends": "react-app"
@@ -52,6 +53,9 @@
   "devDependencies": {
     "@types/react-loader-spinner": "^3.1.0",
     "@types/react-select": "^3.0.13",
-    "@types/validator": "^13.1.0"
+    "@types/validator": "^13.1.0",
+    "@types/workbox-sw": "^4.3.1",
+    "@welldone-software/why-did-you-render": "^4.2.6",
+    "workbox-build": "^5.1.3"
   }
 }
