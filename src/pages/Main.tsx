@@ -14,7 +14,7 @@ const StyledEventsContainer = styled.div`
 export const Main = () => {
   const { data: cityData, error: cityError } = useSWR("cities.json");
   if (cityError) {
-    throw cityError;
+    console.error("Error fetching cities");
   }
 
   return (

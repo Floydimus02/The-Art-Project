@@ -35,7 +35,7 @@ export const Events = memo(({ cities }: IEventProps) => {
     }
   );
   if (error) {
-    throw error;
+    console.error("error fetching events");
   }
 
   const setFilters = (filters: Partial<IFilterState>) => {

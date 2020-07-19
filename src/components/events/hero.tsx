@@ -36,8 +36,11 @@ const StyledHeader = styled.h1`
   overflow: hidden;
   white-space: nowrap;
   text-align: center;
-  @media screen and (max-width: 400px) {
+  @media screen and (max-width: 420px) {
     font-size: 1.2rem;
+  }
+  @media screen and (max-width: 360px) {
+    font-size: 1rem;
   }
 `;
 
