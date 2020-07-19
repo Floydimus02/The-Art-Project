@@ -7,6 +7,7 @@ import { PATH } from "../../constants/constants";
 import { Link, useRouteMatch } from "react-router-dom";
 import { Link as ExternalLink } from "../elements/text/Link";
 import { PencilIcon } from "../elements/icons/pencil";
+import { useTracking } from "../../hooks/useTracking";
 const rotate = keyframes`
 20%, 100% {
   transform: rotate(360deg);
@@ -55,6 +56,7 @@ const StyledLogo = styled(StyledHeaderLink)`
 
 interface headerProps {}
 export const Header = (props: headerProps) => {
+  useTracking();
   const match = useRouteMatch({
     path: "/backstage",
   });
@@ -81,7 +83,11 @@ export const Header = (props: headerProps) => {
         {match && (
           <>
             <PencilIcon
-              style={{ verticalAlign: "bottom", marginRight: "5px" }}
+              style={{
+                verticalAlign: "bottom",
+                marginRight: "5px",
+                fontWeight: "bold",
+              }}
               color={theme.colors.primary}
             />
             <ExternalLink href="https://docs.google.com/forms/d/e/1FAIpQLSf3SDeymLFxr8Zzfhlgcus2s-DDSHru6FdEPUpG5CDdBWimwQ/viewform">

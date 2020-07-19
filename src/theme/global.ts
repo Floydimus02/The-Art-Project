@@ -48,7 +48,7 @@ export const globalStyles = css`
     font-family: "Quicksand", sans-serif;
     height: 100vh;
     input {
-      font-size: 1rem;
+      font-size: 1em;
       color: #808080;
     }
   }

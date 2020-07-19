@@ -50,6 +50,12 @@ const Container = styled.div`
       margin: 1em 0;
     }
   }
+
+  @media screen and (max-width: 480px) {
+    > p {
+      margin: 1em 0;
+    }
+  }
 `;
 
 const StyledSectionHeader = styled.h2`
@@ -58,7 +64,7 @@ const StyledSectionHeader = styled.h2`
 `;
 
 const StyledLink = styled(Link)`
-  font-size: 90%;
+  font-size: 70%;
 `;
 
 const Seperator = styled.div<Theme>`
