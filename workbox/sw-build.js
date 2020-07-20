@@ -6,7 +6,7 @@ const buildSW = () => {
       swSrc: "workbox/sw-template.js",
       swDest: "build/service-worker.js",
       globDirectory: "build",
-      globPatterns: ["**/*.{html,ttf,js,css}"],
+      globPatterns: ["**/*.{html,ttf,js,css,svg}"],
     })
     .then(({ count, size, warnings }) => {
       // Optionally, log any warnings and details.

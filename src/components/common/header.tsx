@@ -2,9 +2,9 @@ import React from "react";
 import { keyframes } from "@emotion/core";
 import styled from "@emotion/styled";
 import { useContext } from "react";
-import { ThemeContext, Theme } from "../../theme/provider/theme-provider";
+import { ThemeContext } from "../../theme/provider/theme-provider";
 import { PATH } from "../../constants/constants";
-import { Link, useRouteMatch } from "react-router-dom";
+import { Link, useRouteMatch, useLocation } from "react-router-dom";
 import { Link as ExternalLink } from "../elements/text/Link";
 import { PencilIcon } from "../elements/icons/pencil";
 import { useTracking } from "../../hooks/useTracking";
@@ -25,25 +25,13 @@ const StyledHeader = styled.header`
   justify-content: space-between;
 `;
 
-const StyledHeaderLink = styled.a<
-  React.DetailedHTMLProps<
-    React.AnchorHTMLAttributes<HTMLAnchorElement>,
-    HTMLAnchorElement
-  > &
-    Theme
->`
-  text-decoration: none;
-  font-weight: bold;
-  color: ${(props) => props.colors.primary};
-`;
-
 const StyledRouterLink = styled(Link)`
   text-decoration: none;
   font-weight: bold;
   color: ${(props: any) => props.colors.primary};
 `;
 
-const StyledLogo = styled(StyledHeaderLink)`
+const StyledLogo = styled(StyledRouterLink)`
   display: flex;
   align-items: center;
   & > span {
@@ -60,11 +48,12 @@ export const Header = (props: headerProps) => {
   const match = useRouteMatch({
     path: "/backstage",
   });
+  const location = useLocation();
   const { theme } = useContext(ThemeContext);
   return (
     <StyledHeader>
       <div>
-        <StyledLogo href="/" {...theme}>
+        <StyledLogo to="/" {...theme} replace={location.pathname === "/"}>
           <img
             src={`${PATH.images}/icons/logo.png`}
             width="36"

@@ -1,9 +1,8 @@
-import React, { useEffect, useState, useContext } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "@emotion/styled";
 import useSWR from "swr";
 import { PATH } from "../../constants/constants";
-import { ThemeContext } from "../../theme/provider/theme-provider";
-import Loader from "react-loader-spinner";
+import { useHistory } from "react-router-dom";
 
 const StyledContainer = styled.div<{ hero: string }>`
   display: flex;
@@ -42,13 +41,6 @@ const StyledHeader = styled.h1`
   }
 `;
 
-const StyledLoader = styled(Loader)`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-`;
-
 const fallBackTagLine = "";
 
 /**
@@ -58,37 +50,34 @@ const getRandom = (max: number, min: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 
 export const Hero = () => {
-  const [loaded, setLoaded] = useState(false);
-  const { theme } = useContext(ThemeContext);
+  const [imagepath, setImagePath] = useState("");
   const { data, error } = useSWR("taglines.json", {
     revalidateOnFocus: false,
     errorRetryCount: 10,
   });
-  const heroIndex = getRandom(144, 1);
-  const imagePath = `${PATH.images}/hero/${heroIndex}.svg`;
+  const { listen } = useHistory();
   useEffect(() => {
-    const image = new Image();
-    image.src = imagePath || "";
-    image.onload = () => {
-      setLoaded(true);
+    const loadImage = () => {
+      const heroIndex = getRandom(144, 1);
+      const imagePath = `${PATH.images}/hero/${heroIndex}.svg`;
+      const image = new Image();
+      image.src = imagePath;
+      image.onload = () => {
+        setImagePath(imagePath);
+      };
     };
-  }, [imagePath]);
+
+    loadImage();
+    const unlisten = listen(loadImage);
+    return unlisten;
+  }, [listen]);
   const tagLines = data?.taglines;
   return (
     <div>
-      <StyledContainer hero={loaded ? imagePath : ""}>
-        {!loaded && (
-          <StyledLoader
-            type="ThreeDots"
-            width={40}
-            height={40}
-            color={theme.colors.primary}
-          />
-        )}
-      </StyledContainer>
+      <StyledContainer hero={imagepath}></StyledContainer>
       <div>
         <StyledHeader>
-          {loaded && tagLines && tagLines.length > 0 && !error
+          {imagepath && tagLines && tagLines.length > 0 && !error
             ? tagLines[getRandom(tagLines.length - 1, 0)]
             : fallBackTagLine}
         </StyledHeader>

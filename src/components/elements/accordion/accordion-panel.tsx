@@ -1,4 +1,4 @@
-import React, { ReactNode, ReactNodeArray, useRef } from "react";
+import React, { ReactNode, ReactNodeArray, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAccordionContext } from "./useAccordionContext";
 import { DownArrow } from "../icons/down-arrow";
@@ -47,46 +47,55 @@ export const AccordionPanel = ({
   const isActive = active === id;
   const ref = useRef<HTMLDivElement>(null);
 
-  const handleView = () => {
+  useEffect(() => {
     if (!isActive) {
       return;
     }
-    const measure = ref.current!.getBoundingClientRect();
+    const timeOut = setTimeout(() => {
+      const measure = ref.current!.getBoundingClientRect();
 
-    const { top, height } = measure;
-    const middle = window.innerHeight / 2;
-    if (top > middle) {
-      let scrollTop =
-        window.scrollY +
-        parseInt(
-          getComputedStyle(document.documentElement).fontSize.replace("px", "")
-        );
-      if (height > window.innerHeight) {
-        scrollTop += 10;
-      } else {
-        scrollTop += top - middle + height / 2;
+      const { top, height } = measure;
+      const middle = window.innerHeight / 2;
+      if (top > middle) {
+        let scrollTop =
+          window.scrollY +
+          parseInt(
+            getComputedStyle(document.documentElement).fontSize.replace(
+              "px",
+              ""
+            )
+          );
+        if (height > window.innerHeight) {
+          scrollTop += 10;
+        } else {
+          scrollTop += top - middle + height / 2;
+        }
+        window.scrollTo({
+          behavior: "smooth",
+          top: scrollTop,
+        });
+      } else if (top < middle) {
+        let scrollTop =
+          window.scrollY -
+          parseInt(
+            getComputedStyle(document.documentElement).fontSize.replace(
+              "px",
+              ""
+            )
+          );
+        if (height > window.innerHeight) {
+          scrollTop -= 10;
+        } else {
+          scrollTop -= middle - top - height / 2;
+        }
+        window.scrollTo({
+          behavior: "smooth",
+          top: scrollTop,
+        });
       }
-      window.scrollTo({
-        behavior: "smooth",
-        top: scrollTop,
-      });
-    } else if (top < middle) {
-      let scrollTop =
-        window.scrollY -
-        parseInt(
-          getComputedStyle(document.documentElement).fontSize.replace("px", "")
-        );
-      if (height > window.innerHeight) {
-        scrollTop -= 10;
-      } else {
-        scrollTop -= middle - top - height / 2;
-      }
-      window.scrollTo({
-        behavior: "smooth",
-        top: scrollTop,
-      });
-    }
-  };
+    }, 400);
+    return () => clearTimeout(timeOut);
+  }, [isActive]);
 
   return (
     <StyledPanel
@@ -102,13 +111,12 @@ export const AccordionPanel = ({
           <DownArrow />
         </StyledArrowContainer>
       </StyledPanelHeader>
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {isActive && (
           <motion.section
             key="content"
             initial="collapsed"
             animate={isActive ? "open" : "collapsed"}
-            onAnimationComplete={handleView}
             variants={{
               open: { opacity: 1, height: "auto" },
               collapsed: { opacity: 0, height: 0 },
