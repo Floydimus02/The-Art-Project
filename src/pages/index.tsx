@@ -4,6 +4,7 @@ import { Main } from "./Main";
 import { Header } from "../components/common/header";
 import { ScrollToTop } from "../components/elements/scroll/scroll-top";
 import { Backstage } from "./Backstage";
+import { NotFound } from "./NotFound";
 
 export const Root = () => {
   return (
@@ -14,8 +15,11 @@ export const Root = () => {
         <Route path="/backstage">
           <Backstage />
         </Route>
-        <Route path="/">
+        <Route exact path="/">
           <Main />
+        </Route>
+        <Route>
+          <NotFound />
         </Route>
       </Switch>
     </BrowserRouter>
