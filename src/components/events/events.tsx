@@ -29,7 +29,7 @@ export const Events = memo(({ cities }: IEventProps) => {
   );
 
   const { data, error } = useSWR(
-    state.city ? `${state.city.value}_events.json` : null,
+    state.city ? `events/${state.city.value}_events.json` : null,
     {
       dedupingInterval: 600,
     }

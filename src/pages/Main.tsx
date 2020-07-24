@@ -11,7 +11,7 @@ const StyledEventsContainer = styled.div`
   transition: 0.4s all ease;
 `;
 
-export const Main = () => {
+export default () => {
   const { data: cityData, error: cityError } = useSWR("cities.json");
   if (cityError) {
     console.error("Error fetching cities");

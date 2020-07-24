@@ -10,7 +10,7 @@ const StyledEventsContainer = styled.div`
   transition: 0.4s all ease;
 `;
 
-export const Backstage = () => {
+export default () => {
   return (
     <StyledEventsContainer>
       <Hero />

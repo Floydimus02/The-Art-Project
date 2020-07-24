@@ -1,23 +1,26 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Switch, Route, BrowserRouter } from "react-router-dom";
-import { Main } from "./Main";
 import { Header } from "../components/common/header";
 import { ScrollToTop } from "../components/elements/scroll/scroll-top";
-import { Backstage } from "./Backstage";
+
+const Backstage = React.lazy(() => import("./Backstage"));
+const Main = React.lazy(() => import("./Main"));
 
 export const Root = () => {
   return (
     <BrowserRouter>
       <Header />
       <ScrollToTop />
-      <Switch>
-        <Route path="/backstage">
-          <Backstage />
-        </Route>
-        <Route path="/">
-          <Main />
-        </Route>
-      </Switch>
+      <Suspense fallback={<div />}>
+        <Switch>
+          <Route path="/backstage">
+            <Backstage />
+          </Route>
+          <Route path="/">
+            <Main />
+          </Route>
+        </Switch>
+      </Suspense>
     </BrowserRouter>
   );
 };

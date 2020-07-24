@@ -109,7 +109,7 @@ export const EventResults = ({
                     <StyledCardHeader>{event.title}</StyledCardHeader>
                   </div>
                   <div>
-                    <Tag color={colors.primary}>{event.eventtype}</Tag>
+                    <Tag color={colors.primary}>{event.eventType?.value}</Tag>
                     <Tag
                       color={
                         event.entryfee === "Paid"

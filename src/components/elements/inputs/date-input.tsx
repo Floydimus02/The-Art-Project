@@ -13,7 +13,7 @@ import { ThemeContext } from "../../../theme/provider/theme-provider";
 
 const wrapperStyle = css`
   width: 100%;
-  z-index: 0;
+  z-index: 0 !important;
 `;
 
 export interface IDateInputProps
