@@ -1,4 +1,4 @@
 export const PATH = {
-  images: "images",
-  fonts: "fonts",
+  images: "/images",
+  fonts: "/fonts",
 };

@@ -5,6 +5,8 @@ import { ScrollToTop } from "../components/elements/scroll/scroll-top";
 
 const Backstage = React.lazy(() => import("./Backstage"));
 const Main = React.lazy(() => import("./Main"));
+const Artists = React.lazy(() => import("./Artists"));
+const ArtistProfile = React.lazy(() => import("./ArtistProfile"));
 
 export const Root = () => {
   return (
@@ -15,6 +17,12 @@ export const Root = () => {
         <Switch>
           <Route path="/backstage">
             <Backstage />
+          </Route>
+          <Route path="/artists/:id">
+            <ArtistProfile />
+          </Route>
+          <Route path="/artists">
+            <Artists />
           </Route>
           <Route path="/">
             <Main />
