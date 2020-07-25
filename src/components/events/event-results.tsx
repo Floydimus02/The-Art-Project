@@ -21,6 +21,14 @@ interface IEventResultsProps {
 
 const StyledCardHeader = styled.h3`
   margin: 0.5rem 0;
+  @media screen and (max-width: 480px) {
+    font-size: 110%;
+  }
+`;
+
+const StyledSub = styled.div`
+  font-size: 90%;
+  font-weight: 600;
 `;
 
 const StyledCardVody = styled.div`
@@ -105,6 +113,11 @@ export const EventResults = ({
               id={index}
               header={
                 <div>
+                  <StyledSub>
+                    {`${formatDate(event.startDate, "EEE, dd MMMM yyyy")}${
+                      event.starttime ? `, ${event.starttime}` : ""
+                    }`}
+                  </StyledSub>
                   <div>
                     <StyledCardHeader>{event.title}</StyledCardHeader>
                   </div>
