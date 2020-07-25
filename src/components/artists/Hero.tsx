@@ -3,6 +3,7 @@ import styled from "@emotion/styled";
 
 const StyledHeading = styled.h2`
   text-align: center;
+  margin-bottom: 2rem;
 `;
 
 export interface HeroProps {}
