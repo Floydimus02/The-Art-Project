@@ -16,7 +16,7 @@ export const Root = () => {
       <ScrollToTop />
       <Suspense fallback={<div />}>
         <Switch>
-          <Route path="/backstage">
+          <Route exact path="/backstage">
             <Backstage />
           </Route>
           <Route path="/artists/:id">
