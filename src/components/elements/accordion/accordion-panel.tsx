@@ -8,9 +8,10 @@ interface AccordionPanelProps {
   id: number;
   children: ReactNode | ReactNodeArray;
   header: ReactNode;
+  section?: ReactNode;
 }
 
-const StyledPanel = styled(motion.div)`
+const StyledPanel = styled(motion.div)<{ border?: boolean }>`
   margin-bottom: 1rem;
   border-bottom: 0;
   border-radius: 3px;
@@ -18,6 +19,7 @@ const StyledPanel = styled(motion.div)`
   background-color: #fff;
   overflow: hidden;
   padding: 1rem;
+  ${(props) => props.border && `border-top:2px solid #ff6584`}
 `;
 
 const StyledPanelHeader = styled.div`
@@ -42,6 +44,7 @@ export const AccordionPanel = ({
   id,
   children,
   header,
+  section,
 }: AccordionPanelProps) => {
   const { active, setActive } = useAccordionContext();
   const isActive = active === id;
@@ -98,36 +101,40 @@ export const AccordionPanel = ({
   }, [isActive]);
 
   return (
-    <StyledPanel
-      ref={ref}
-      id={id + ""}
-      initial={{ opacity: 0, translateY: 20 }}
-      animate={{ opacity: 1, translateY: 0 }}
-      exit={{ opacity: 0 }}
-    >
-      <StyledPanelHeader onClick={() => setActive(isActive ? -1 : id)}>
-        <Flexible>{header}</Flexible>
-        <StyledArrowContainer animate={{ rotate: isActive ? 180 : 0 }}>
-          <DownArrow />
-        </StyledArrowContainer>
-      </StyledPanelHeader>
-      <AnimatePresence initial={false}>
-        {isActive && (
-          <motion.section
-            key="content"
-            initial="collapsed"
-            animate={isActive ? "open" : "collapsed"}
-            variants={{
-              open: { opacity: 1, height: "auto" },
-              collapsed: { opacity: 0, height: 0 },
-            }}
-            exit="collapsed"
-            transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
-          >
-            {children}
-          </motion.section>
-        )}
-      </AnimatePresence>
-    </StyledPanel>
+    <>
+      {section && section}
+      <StyledPanel
+        ref={ref}
+        id={id + ""}
+        initial={{ opacity: 0, translateY: 20 }}
+        animate={{ opacity: 1, translateY: 0 }}
+        exit={{ opacity: 0 }}
+        border={!!section}
+      >
+        <StyledPanelHeader onClick={() => setActive(isActive ? -1 : id)}>
+          <Flexible>{header}</Flexible>
+          <StyledArrowContainer animate={{ rotate: isActive ? 180 : 0 }}>
+            <DownArrow />
+          </StyledArrowContainer>
+        </StyledPanelHeader>
+        <AnimatePresence initial={false}>
+          {isActive && (
+            <motion.section
+              key="content"
+              initial="collapsed"
+              animate={isActive ? "open" : "collapsed"}
+              variants={{
+                open: { opacity: 1, height: "auto" },
+                collapsed: { opacity: 0, height: 0 },
+              }}
+              exit="collapsed"
+              transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
+            >
+              {children}
+            </motion.section>
+          )}
+        </AnimatePresence>
+      </StyledPanel>
+    </>
   );
 };

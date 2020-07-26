@@ -9,7 +9,7 @@ import { formatDate } from "../../utils/date-functions";
 import { Accordion } from "../elements/accordion/accordion";
 import { AccordionPanel } from "../elements/accordion/accordion-panel";
 import { Description } from "../elements/text/description";
-import { ThemeContext } from "../../theme/provider/theme-provider";
+import { ThemeContext, Theme } from "../../theme/provider/theme-provider";
 import { Link } from "../elements/text/Link";
 import { LinkIcon } from "../elements/icons/link";
 
@@ -21,6 +21,20 @@ interface IEventResultsProps {
 
 const StyledCardHeader = styled.h3`
   margin: 0.5rem 0;
+  @media screen and (max-width: 480px) {
+    font-size: 110%;
+  }
+`;
+
+const StyledSub = styled.span<Theme>`
+  font-weight: 600;
+  color: ${(props) => props.colors.white};
+  background-color: ${(props) => props.colors.primary};
+  padding: 0.2rem 0.5rem;
+  display: inline-block;
+  border-top-right-radius: 3px;
+  border-top-left-radius: 3px;
+  margin-left: 1rem;
 `;
 
 const StyledCardVody = styled.div`
@@ -40,6 +54,11 @@ const AlignedLinkIcon = styled(LinkIcon)`
 const StyledLoader = styled(Loader)`
   display: flex;
   justify-content: center;
+`;
+
+const StyledSection = styled.div`
+  margin-top: 2rem;
+  position: relative;
 `;
 
 const getAmount = (amounts: number | number[], currency: string) => {
@@ -81,9 +100,9 @@ export const EventResults = ({
   loading,
 }: IEventResultsProps) => {
   const isLarge = useMedia("min-width:768px");
-  const {
-    theme: { colors },
-  } = useContext(ThemeContext);
+  const { theme } = useContext(ThemeContext);
+
+  const { colors } = theme;
 
   if (loading) {
     return (
@@ -103,26 +122,31 @@ export const EventResults = ({
             <AccordionPanel
               key={index}
               id={index}
+              section={
+                index === 0 || event.month !== events[index - 1].month ? (
+                  <StyledSection>
+                    <StyledSub {...theme}>{event.month}</StyledSub>
+                  </StyledSection>
+                ) : null
+              }
               header={
                 <div>
                   <div>
                     <StyledCardHeader>{event.title}</StyledCardHeader>
                   </div>
                   <div>
-                    <Tag color={colors.primary}>{event.eventType?.value}</Tag>
+                    <Tag color={colors.secondary}>{event.eventType?.value}</Tag>
                     <Tag
                       color={
                         event.entryfee === "Paid"
-                          ? colors.primaryLight
+                          ? colors.secondary
                           : colors.white
                       }
                       borderColor={
-                        event.entryfee === "Paid"
-                          ? undefined
-                          : colors.primaryLight
+                        event.entryfee === "Paid" ? undefined : colors.secondary
                       }
                       fontColor={
-                        event.entryfee !== "Paid" ? colors.primary : undefined
+                        event.entryfee !== "Paid" ? colors.secondary : undefined
                       }
                     >
                       {event.entryfee}

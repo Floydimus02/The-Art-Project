@@ -21,9 +21,10 @@ const StyledScrollTopContainer = styled<
   bottom: 20px;
   border: 0;
   cursor: pointer;
-  webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: transparent;
   &:focus {
     outline: 0;
+    backgroundcolor: ${(props) => props.colors.primaryDark};
   }
   &:hover {
     backgroundcolor: ${(props) => props.colors.primaryLight};
@@ -31,6 +32,10 @@ const StyledScrollTopContainer = styled<
   &:active {
     backgroundcolor: ${(props) => props.colors.primaryDark};
   }
+`;
+
+const UpArrow = styled(DownArrow)`
+  transform: rotate(180deg);
 `;
 
 export const ScrollToTop = () => {
@@ -75,11 +80,7 @@ export const ScrollToTop = () => {
       }}
       onClick={scrollToTop}
     >
-      <DownArrow
-        size="1.4em"
-        transform="rotate(180)"
-        color={theme.colors.white}
-      />
+      <UpArrow size="1.4em" color={theme.colors.white} />
     </StyledScrollTopContainer>
   );
 };

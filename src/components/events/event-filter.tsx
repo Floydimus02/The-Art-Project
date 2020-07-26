@@ -1,6 +1,5 @@
 import React from "react";
 import { IFilterState } from "./events";
-import { DateInput } from "../elements/inputs/date-input";
 import { Select, SelectOption } from "../elements/inputs/select";
 import styled from "@emotion/styled";
 import { EventResourceBundle } from "./event-filter.rb";
@@ -36,7 +35,7 @@ export const EventFilter = ({
   return (
     <StyledFilterContainer>
       <div className="row">
-        <StyledFilterElement className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4">
+        <StyledFilterElement className="col-xs-12 col-sm-8 col-sm-offset-2 col-md-offset-2 col-md-4">
           <Select
             isSearchable={false}
             options={cities?.map((city) => ({
@@ -53,7 +52,7 @@ export const EventFilter = ({
             }}
           />
         </StyledFilterElement>
-        <StyledFilterElement className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4">
+        <StyledFilterElement className="col-xs-12 col-sm-8 col-sm-offset-2 col-md-4 col-md-offset-0">
           <Select
             isSearchable={false}
             menuIsOpen={!city ? false : undefined}
@@ -70,14 +69,6 @@ export const EventFilter = ({
             onChange={(type) => {
               setFilters({ eventType: (type as SelectOption[]) || [] });
             }}
-          />
-        </StyledFilterElement>
-        <StyledFilterElement className="col-xs-12 col-sm-8 col-sm-offset-2 col-lg-offset-0 col-lg-4">
-          <DateInput
-            disabled={!city}
-            value={dateRange}
-            inputProps={{ placeholder: EventResourceBundle.placeholders.date }}
-            onChange={(dateRange) => setFilters({ dateRange })}
           />
         </StyledFilterElement>
       </div>

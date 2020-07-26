@@ -1,7 +1,6 @@
 import React, { useContext } from "react";
 import styled from "@emotion/styled";
 import { ThemeContext, Theme } from "../theme/provider/theme-provider";
-import { Link } from "react-router-dom";
 import { PATH } from "../constants/constants";
 
 const StyledNotFoundContainer = styled.div`
@@ -12,7 +11,7 @@ const StyledNotFoundContainer = styled.div`
   text-align: center;
 `;
 
-const StyledButton = styled(Link)<Theme>`
+const StyledButton = styled.a<Theme>`
   background: none;
   text-decoration: none;
   ${(props) => `
@@ -87,7 +86,7 @@ export const NotFound = (props: NotFoundProps) => {
         </h1>
         <h1>Now you are, too. How is that going for you?</h1>
       </StyledSection>
-      <StyledButton to="/" replace {...theme}>
+      <StyledButton href="/" {...theme}>
         Go back and TAP
       </StyledButton>
     </StyledNotFoundContainer>

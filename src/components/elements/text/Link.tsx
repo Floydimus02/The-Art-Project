@@ -10,6 +10,7 @@ import isMobilePhone from "validator/es/lib/isMobilePhone";
 import { CrossIcon } from "../icons/cross";
 
 const StyledLink = styled.a<Theme>`
+  -webkit-tap-highlight-color: transparent;
   text-decoration: none;
   &:hover {
     cursor: pointer;

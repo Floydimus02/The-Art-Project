@@ -24,6 +24,7 @@
     "react-scripts": "3.4.1",
     "react-select": "^3.1.0",
     "react-use": "^15.3.0",
+    "smoothscroll-polyfill": "^0.4.4",
     "swr": "^0.2.3",
     "typescript": "~3.7.2",
     "validator": "^13.1.1"
@@ -53,6 +54,7 @@
   "devDependencies": {
     "@types/react-loader-spinner": "^3.1.0",
     "@types/react-select": "^3.0.13",
+    "@types/smoothscroll-polyfill": "^0.3.1",
     "@types/validator": "^13.1.0",
     "@types/workbox-sw": "^4.3.1",
     "@welldone-software/why-did-you-render": "^4.2.6",
