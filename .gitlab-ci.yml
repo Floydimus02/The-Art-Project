@@ -26,7 +26,8 @@ pages:
     - yarn build:sw
     - rm -rf public
     - mv build public
-    - find public -type f -regex '.*\.\(htm\|html\|txt\|text\|js\|css\)$' -exec gzip -f -k {} \;
+    - cp public/index.html public/404.html
+    - find public -type f -regex '.*\.\(htm\|html\|txt\|text\|js\|css\|svg\|woff\)$' -exec gzip -f -k {} \;
   artifacts:
     expire_in: 1 week
     paths:
