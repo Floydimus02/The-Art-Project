@@ -34,6 +34,10 @@ const StyledScrollTopContainer = styled<
   }
 `;
 
+const UpArrow = styled(DownArrow)`
+  transform: rotate(180deg);
+`;
+
 export const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
 
@@ -76,11 +80,7 @@ export const ScrollToTop = () => {
       }}
       onClick={scrollToTop}
     >
-      <DownArrow
-        size="1.4em"
-        transform="rotate(180)"
-        color={theme.colors.white}
-      />
+      <UpArrow size="1.4em" color={theme.colors.white} />
     </StyledScrollTopContainer>
   );
 };
