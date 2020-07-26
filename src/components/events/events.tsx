@@ -1,7 +1,13 @@
 import { EventFilter } from "./event-filter";
 import { EventResults } from "./event-results";
 import React, { useReducer, memo } from "react";
-import { isDateBetween, isDateEqual } from "../../utils/date-functions";
+import {
+  isDateBetween,
+  isDateEqual,
+  formatDate,
+  getStartOfDay,
+} from "../../utils/date-functions";
+import { isBefore } from "date-fns";
 import useSWR from "swr";
 import { SelectOption } from "../elements/inputs/select";
 
@@ -14,6 +20,23 @@ export interface IFilterState {
 export interface IEventProps {
   cities: any;
 }
+
+const getFormattedMonth = (event: any) => {
+  if (event.startDate && event.endDate) {
+    const today = getStartOfDay();
+    const startDate = getStartOfDay(event.startDate);
+    const endDate = getStartOfDay(event.endDate);
+    const isBeforeToday = isBefore(startDate, today);
+    if (isBeforeToday && isDateBetween(today, startDate, endDate, true)) {
+      return formatDate(today, "MMMM yyyy");
+    } else if (!isBeforeToday) {
+      return formatDate(startDate, "MMMM yyyy");
+    }
+    return "Ended";
+  } else if (event.startDate) {
+    return formatDate(event.startDate, "MMMM yyyy");
+  }
+};
 
 export const Events = memo(({ cities }: IEventProps) => {
   const [state, setState] = useReducer(
@@ -92,6 +115,10 @@ export const Events = memo(({ cities }: IEventProps) => {
     return true;
   });
 
+  const modifiedEvents = filteredEvents?.map((event: any) => ({
+    ...event,
+    month: getFormattedMonth(event),
+  }));
   return (
     <>
       <EventFilter
@@ -107,7 +134,7 @@ export const Events = memo(({ cities }: IEventProps) => {
       <div style={{ marginTop: "1rem" }}>
         <EventResults
           loading={!!state.city && !data}
-          events={filteredEvents || []}
+          events={modifiedEvents || []}
           nofilters={
             state.eventType.length === 0 && !state.city && !state.dateRange[0]
           }

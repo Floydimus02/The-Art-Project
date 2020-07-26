@@ -29,3 +29,15 @@ export const isDateBetween = (
 export const isDateEqual = (date: Date, dateToCompare: Date) => {
   return isEqual(date, dateToCompare);
 };
+
+export const getToday = () => {
+  const date = new Date();
+  date.setHours(0, 0, 0, 0);
+  return date;
+};
+
+export const getStartOfDay = (date: Date | string = new Date()) => {
+  const newDate = date instanceof Date ? date : new Date(date);
+  newDate.setHours(0, 0, 0, 0);
+  return newDate;
+};

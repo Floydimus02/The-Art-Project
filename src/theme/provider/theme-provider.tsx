@@ -27,6 +27,7 @@ const baseColors = [
 const commonColors = {
   white: "#fff",
   link: "#0074D9",
+  secondary: "#64617d",
 };
 
 export interface Theme {
@@ -36,6 +37,7 @@ export interface Theme {
     primaryDark: string;
     white: string;
     link: string;
+    secondary: string;
   };
   meta: {
     refreshCount: number;
@@ -65,6 +67,7 @@ const InitialState = {
       primaryDark: "",
       white: "",
       link: "",
+      secondary: "",
     },
     meta: {
       refreshCount: 0,

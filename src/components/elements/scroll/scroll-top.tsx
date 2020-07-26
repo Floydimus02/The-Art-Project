@@ -21,9 +21,10 @@ const StyledScrollTopContainer = styled<
   bottom: 20px;
   border: 0;
   cursor: pointer;
-  webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: transparent;
   &:focus {
     outline: 0;
+    backgroundcolor: ${(props) => props.colors.primaryDark};
   }
   &:hover {
     backgroundcolor: ${(props) => props.colors.primaryLight};
