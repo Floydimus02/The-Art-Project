@@ -1,5 +1,5 @@
 import React from "react";
-import { Switch, Route, BrowserRouter } from "react-router-dom";
+import { Switch, Route, BrowserRouter, Redirect } from "react-router-dom";
 import { Main } from "./Main";
 import { Header } from "../components/common/header";
 import { ScrollToTop } from "../components/elements/scroll/scroll-top";
@@ -18,9 +18,10 @@ export const Root = () => {
         <Route exact path="/">
           <Main />
         </Route>
-        <Route>
+        <Route exact path="/404">
           <NotFound />
         </Route>
+        <Redirect to="/404" />
       </Switch>
     </BrowserRouter>
   );
