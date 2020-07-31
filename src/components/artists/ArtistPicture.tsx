@@ -1,0 +1,98 @@
+import React from "react";
+import styled from "@emotion/styled";
+import { PersonIcon } from "../elements/icons/person";
+import { CheckIcon } from "../elements/icons/check";
+import useSWR from "swr";
+import { InstaImageFetcher } from "../../api/fetchers";
+
+const deDupeInterval = 24 * 60 * 1000;
+
+const ProfileWrapper = styled.div<{
+  profilePic?: string;
+  plain: boolean;
+}>`
+  border: 2px solid #64617d;
+  border-radius: 50%;
+  padding: 1em;
+  margin-bottom: 1em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: all 0.5s ease;
+  background-color: #64617d;
+  height: 64px;
+  width: 64px;
+  ${(props) =>
+    props.profilePic &&
+    `background-image:url(${props.profilePic});background-size:cover;`}
+
+  ${(props) =>
+    props.plain &&
+    `height: 128px;
+  width: 128px;`}
+`;
+
+const StyledCheckIcon = styled(CheckIcon)`
+  position: absolute;
+  right: -5px;
+  bottom: 10px;
+  color: #ff6584;
+  background: white;
+`;
+
+const StyledCell = styled.div<{ plain: boolean }>`
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: space-around;
+  transition: all 0.5s ease;
+  border-radius: 3px;
+  padding: 1rem;
+  ${(props) =>
+    !props.plain &&
+    `&:hover > div:first-of-type {
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.09), 0 5px 5px rgba(0, 0, 0, 0.14);
+    transform:scale(1.05);
+  }}`}
+`;
+
+export interface ArtistPictureProps {
+  artist: any;
+  noDetails?: boolean;
+}
+export const ArtistPicture = ({
+  artist,
+  noDetails = false,
+}: ArtistPictureProps) => {
+  const { data } = useSWR(artist.userName, InstaImageFetcher, {
+    dedupingInterval: deDupeInterval,
+  });
+  let profilePicUrl;
+  if (data) {
+    const {
+      graphql: {
+        user: { profile_pic_url },
+      },
+    } = data;
+    profilePicUrl = profile_pic_url;
+  }
+
+  return (
+    <StyledCell plain={noDetails}>
+      <ProfileWrapper profilePic={profilePicUrl} plain={noDetails}>
+        {!profilePicUrl && (
+          <PersonIcon size={noDetails ? "6em" : "4em"} color="#ff6584" />
+        )}
+        {artist.verified && (
+          <StyledCheckIcon
+            size={noDetails ? "2em" : undefined}
+            style={{ borderRadius: "50%" }}
+          />
+        )}
+      </ProfileWrapper>
+
+      {!noDetails && <label>{artist.name}</label>}
+    </StyledCell>
+  );
+};

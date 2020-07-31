@@ -12,7 +12,7 @@ const StyledArtistsContainer = styled.div`
 `;
 
 export default () => {
-  const { data, error } = useSWR("artists.json");
+  const { data } = useSWR("artists.json");
 
   return (
     <StyledArtistsContainer>

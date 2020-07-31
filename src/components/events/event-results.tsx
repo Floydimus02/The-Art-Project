@@ -15,7 +15,6 @@ import { LinkIcon } from "../elements/icons/link";
 
 interface IEventResultsProps {
   events: any[];
-  nofilters: boolean;
   loading: boolean;
 }
 
@@ -94,11 +93,7 @@ const getVenue = (event: any, color: string) => {
   return event.venue;
 };
 
-export const EventResults = ({
-  events,
-  nofilters,
-  loading,
-}: IEventResultsProps) => {
+export const EventResults = ({ events, loading }: IEventResultsProps) => {
   const isLarge = useMedia("min-width:768px");
   const { theme } = useContext(ThemeContext);
 
