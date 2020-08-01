@@ -21,11 +21,7 @@ export const useTracking = (
   trackingId: string | undefined = process.env.REACT_APP_GA_MEASUREMENT_ID
 ) => {
   const location = useLocation();
-  console.log(location);
   useEffect(() => {
-    if (window.ga) {
-      console.log("coming here");
-    }
     if (!window.gtag) return;
     if (!trackingId) {
       console.log(
