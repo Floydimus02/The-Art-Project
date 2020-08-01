@@ -4,10 +4,9 @@ import styled from "@emotion/styled";
 import { useContext } from "react";
 import { ThemeContext } from "../../theme/provider/theme-provider";
 import { PATH } from "../../constants/constants";
-import { Link, useRouteMatch, useLocation } from "react-router-dom";
-import { Link as ExternalLink } from "../elements/text/Link";
-import { PencilIcon } from "../elements/icons/pencil";
+import { Link, useLocation } from "react-router-dom";
 import { useTracking } from "../../hooks/useTracking";
+import { Menu } from "./Menu";
 const rotate = keyframes`
 20%, 100% {
   transform: rotate(360deg);
@@ -29,6 +28,7 @@ const StyledRouterLink = styled(Link)`
   text-decoration: none;
   font-weight: bold;
   color: ${(props: any) => props.colors.primary};
+  -webkit-tap-highlight-color: transparent;
 `;
 
 const StyledLogo = styled(StyledRouterLink)`
@@ -45,9 +45,6 @@ const StyledLogo = styled(StyledRouterLink)`
 interface headerProps {}
 export const Header = (props: headerProps) => {
   useTracking();
-  const match = useRouteMatch({
-    path: "/backstage",
-  });
   const location = useLocation();
   const { theme } = useContext(ThemeContext);
   return (
@@ -64,26 +61,7 @@ export const Header = (props: headerProps) => {
         </StyledLogo>
       </div>
       <div>
-        {!match && (
-          <StyledRouterLink to="/backstage" {...theme}>
-            <span>Backstage</span>
-          </StyledRouterLink>
-        )}
-        {match && (
-          <>
-            <PencilIcon
-              style={{
-                verticalAlign: "bottom",
-                marginRight: "5px",
-                fontWeight: "bold",
-              }}
-              color={theme.colors.primary}
-            />
-            <ExternalLink href="https://docs.google.com/forms/d/e/1FAIpQLSf3SDeymLFxr8Zzfhlgcus2s-DDSHru6FdEPUpG5CDdBWimwQ/viewform">
-              Feedback
-            </ExternalLink>
-          </>
-        )}
+        <Menu />
       </div>
     </StyledHeader>
   );

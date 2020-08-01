@@ -1,47 +1,74 @@
 import React from "react";
 import styled from "@emotion/styled";
 import { AiOutlineMail, AiOutlineInstagram } from "react-icons/ai";
+import { BsWindow } from "react-icons/bs";
 import {
   FaFacebookSquare,
   FaTwitterSquare,
   FaSpotify,
   FaSoundcloud,
   FaYoutube,
+  FaArtstation,
+  FaPinterest,
+  FaFlickr,
+  FaBandcamp,
+  FaDeviantart,
+  FaTwitch,
 } from "react-icons/fa";
-const Flex = styled.div`
-  display: flex;
-  & > svg {
-    &:not(:first-of-type) {
-      margin: 0 1rem;
-    }
-    &:first-of-type {
-      margin-right: 1rem;
-    }
-  }
+import { Link } from "../elements/text/Link";
+import { IconType } from "react-icons/lib";
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4em, 1fr));
+  grid-row-gap: 1em;
 
   @media screen and (max-width: 767px) {
-    font-size: 95%;
-    & > svg {
-      &:not(:first-of-type) {
-        margin: 0 0.8rem;
-      }
-      &:first-of-type {
-        margin-right: 0.8rem;
-      }
+    font-size: 80%;
+    display: flex;
+    justify-content: center;
+    & > a {
+      margin: 0 0.5em;
     }
   }
 `;
-export interface SocialProps {}
-export const Social = (props: SocialProps) => {
+
+const IconMap: { [key: string]: IconType } = {
+  instagram: AiOutlineInstagram,
+  artstation: FaArtstation,
+  deviantart: FaDeviantart,
+  pinterest: FaPinterest,
+  soundcloud: FaSoundcloud,
+  spotify: FaSpotify,
+  twitch: FaTwitch,
+  youtube: FaYoutube,
+  website: BsWindow,
+  flickr: FaFlickr,
+  emailaddress: AiOutlineMail,
+  bandcamp: FaBandcamp,
+  twitter: FaTwitterSquare,
+  facebook: FaFacebookSquare,
+};
+
+const getSocialLink = ({ type, link }: socialLink) => {
+  const IconTorender = IconMap[type];
+  if (!IconTorender) {
+    return null;
+  }
   return (
-    <Flex>
-      <AiOutlineMail size={"2em"} />
-      <AiOutlineInstagram size={"2em"} />
-      <FaFacebookSquare size={"2em"} />
-      <FaTwitterSquare size={"2em"} />
-      <FaSpotify size={"2em"} />
-      <FaSoundcloud size={"2em"} />
-      <FaYoutube size={"2em"} />
-    </Flex>
+    <Link href={link}>
+      <IconTorender size={"2em"} />
+    </Link>
   );
+};
+
+export type socialLink = {
+  link: string;
+  type: string;
+};
+
+export interface SocialProps {
+  links: socialLink[];
+}
+export const Social = ({ links }: SocialProps) => {
+  return <Grid>{links.map((link) => getSocialLink(link))}</Grid>;
 };

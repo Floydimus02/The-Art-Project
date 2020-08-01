@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import styled from "@emotion/styled";
 import useSWR from "swr";
 import { PATH } from "../../constants/constants";
-import { useHistory } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 const StyledContainer = styled.div<{ hero: string }>`
   display: flex;
@@ -55,7 +55,7 @@ export const Hero = () => {
     revalidateOnFocus: false,
     errorRetryCount: 10,
   });
-  const { listen } = useHistory();
+  const location = useLocation();
   useEffect(() => {
     const loadImage = () => {
       const heroIndex = getRandom(144, 1);
@@ -68,9 +68,7 @@ export const Hero = () => {
     };
 
     loadImage();
-    const unlisten = listen(loadImage);
-    return unlisten;
-  }, [listen]);
+  }, [location]);
   const tagLines = data?.taglines;
   return (
     <div>

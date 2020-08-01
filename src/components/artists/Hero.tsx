@@ -10,7 +10,7 @@ export interface HeroProps {}
 export const Hero = (props: HeroProps) => {
   return (
     <div data-testid="hero">
-      <StyledHeading>Art. Peace. Good Vibes.</StyledHeading>
+      <StyledHeading>One link to rule them all</StyledHeading>
     </div>
   );
 };

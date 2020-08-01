@@ -3,6 +3,7 @@ import useSWR from "swr";
 import { Events } from "../components/events/events";
 import { Hero } from "../components/events/hero";
 import styled from "@emotion/styled";
+import { Page } from "../components/common/Page";
 
 const StyledEventsContainer = styled.div`
   max-width: 1080px;
@@ -18,9 +19,11 @@ export default () => {
   }
 
   return (
-    <StyledEventsContainer>
-      <Hero />
-      <Events cities={cityData?.cities} />
-    </StyledEventsContainer>
+    <Page title="Let's TAP it">
+      <StyledEventsContainer>
+        <Hero />
+        <Events cities={cityData?.cities} />
+      </StyledEventsContainer>
+    </Page>
   );
 };

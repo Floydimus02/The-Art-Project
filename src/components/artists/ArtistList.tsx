@@ -25,7 +25,10 @@ export const ArtistList = ({ artists }: ArtistListProps) => {
   return (
     <StyledGrid>
       {artists.map((artist) => (
-        <StyledRouterLink to={`/artists/${artist.userName}`}>
+        <StyledRouterLink
+          to={`/artists/${artist.userName}`}
+          key={artist.userName}
+        >
           <ArtistPicture artist={artist} key={artist.userName} />
         </StyledRouterLink>
       ))}

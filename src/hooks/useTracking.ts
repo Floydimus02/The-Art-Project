@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useHistory } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 /**
  * Credits:
@@ -13,27 +13,27 @@ declare global {
       trackingId: string,
       config: { page_path: string }
     ) => void;
+    ga: any;
   }
 }
 
 export const useTracking = (
   trackingId: string | undefined = process.env.REACT_APP_GA_MEASUREMENT_ID
 ) => {
-  const { listen } = useHistory();
-
+  const location = useLocation();
+  console.log(location);
   useEffect(() => {
-    const unlisten = listen((location) => {
-      if (!window.gtag) return;
-      if (!trackingId) {
-        console.log(
-          "Tracking not enabled, as `trackingId` was not given and there is no `GA_MEASUREMENT_ID`."
-        );
-        return;
-      }
+    if (window.ga) {
+      console.log("coming here");
+    }
+    if (!window.gtag) return;
+    if (!trackingId) {
+      console.log(
+        "Tracking not enabled, as `trackingId` was not given and there is no `GA_MEASUREMENT_ID`."
+      );
+      return;
+    }
 
-      window.gtag("config", trackingId, { page_path: location.pathname });
-    });
-
-    return unlisten;
-  }, [trackingId, listen]);
+    window.gtag("config", trackingId, { page_path: location.pathname });
+  }, [trackingId, location]);
 };

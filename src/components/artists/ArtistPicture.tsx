@@ -33,12 +33,13 @@ const ProfileWrapper = styled.div<{
   width: 128px;`}
 `;
 
-const StyledCheckIcon = styled(CheckIcon)`
+const StyledCheckIcon = styled(CheckIcon)<{ plain: boolean }>`
   position: absolute;
   right: -5px;
   bottom: 10px;
   color: #ff6584;
   background: white;
+  ${(props) => props.plain && `right:5px;`}
 `;
 
 const StyledCell = styled.div<{ plain: boolean }>`
@@ -65,9 +66,13 @@ export const ArtistPicture = ({
   artist,
   noDetails = false,
 }: ArtistPictureProps) => {
-  const { data } = useSWR(artist.userName, InstaImageFetcher, {
-    dedupingInterval: deDupeInterval,
-  });
+  const { data } = useSWR(
+    artist.userName || artist.username,
+    InstaImageFetcher,
+    {
+      dedupingInterval: deDupeInterval,
+    }
+  );
   let profilePicUrl;
   if (data) {
     const {
@@ -88,6 +93,7 @@ export const ArtistPicture = ({
           <StyledCheckIcon
             size={noDetails ? "2em" : undefined}
             style={{ borderRadius: "50%" }}
+            plain={noDetails}
           />
         )}
       </ProfileWrapper>

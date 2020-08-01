@@ -3,6 +3,7 @@ import styled from "@emotion/styled";
 import { Hero } from "../components/artists/Hero";
 import { ArtistList } from "../components/artists/ArtistList";
 import useSWR from "swr";
+import { Page } from "../components/common/Page";
 
 const StyledArtistsContainer = styled.div`
   max-width: 1280px;
@@ -15,9 +16,11 @@ export default () => {
   const { data } = useSWR("artists.json");
 
   return (
-    <StyledArtistsContainer>
-      <Hero />
-      <ArtistList artists={data?.artists ?? []} />
-    </StyledArtistsContainer>
+    <Page title="Lets's TAP it - Artists">
+      <StyledArtistsContainer>
+        <Hero />
+        <ArtistList artists={data?.artists ?? []} />
+      </StyledArtistsContainer>
+    </Page>
   );
 };

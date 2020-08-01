@@ -3,7 +3,7 @@ import styled from "@emotion/styled";
 import { ArtistPicture } from "./ArtistPicture";
 import { EventResults } from "../events/event-results";
 import { Details } from "./Details";
-import { Social } from "./Social";
+import { Social, socialLink } from "./Social";
 
 const Flex = styled.div`
   display: flex;
@@ -24,6 +24,44 @@ const ProfilePicContainer = styled.div`
 
 const DetailsContainer = styled.div``;
 
+const socialKeys = [
+  "website",
+  "instagram",
+  "pinterest",
+  "youtube",
+  "soundcloud",
+  "artstation",
+  "bandcamp",
+  "spotify",
+  "twitch",
+  "flickr",
+  "deviantart",
+  "emailaddress",
+];
+
+const createLinks = (artist: any): socialLink[] => {
+  const socialLinks = socialKeys.map((key) => {
+    if (artist[key]) {
+      if (key === "email") {
+        if (artist.emailsetting !== "Public") {
+          return null;
+        }
+        return {
+          type: key,
+          link: `mailto:${artist[key]}`,
+        };
+      }
+      return {
+        type: key,
+        link: artist[key],
+      };
+    }
+    return null;
+  });
+
+  return socialLinks.filter((link) => !!link) as socialLink[];
+};
+
 export interface ArtistDetailsProps {
   artist: any;
 }
@@ -35,7 +73,7 @@ export const ArtistDetails = ({ artist }: ArtistDetailsProps) => {
       </ProfilePicContainer>
       <DetailsContainer>
         <Details details={artist} />
-        <Social />
+        <Social links={createLinks(artist)} />
         <EventResults events={artist.events} loading={!artist} />
       </DetailsContainer>
     </Flex>
