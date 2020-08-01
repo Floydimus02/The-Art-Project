@@ -5,7 +5,6 @@ import { IoIosArrowDown } from "react-icons/io";
 import { AnimatePresence, motion } from "framer-motion";
 import styled from "@emotion/styled";
 import { ThemeContext } from "../../theme/provider/theme-provider";
-import { PencilIcon } from "../elements/icons/pencil";
 
 const StyledList = styled(motion.ul)`
   position: absolute;
@@ -24,13 +23,17 @@ const StyledListItem = styled.li`
   min-width: 10rem;
 `;
 
-const StyledTrigger = styled(motion.button)`
+const StyledTrigger = styled.button`
   background: none;
   border: 0;
   outline: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transform-origin: 50% 40% 0;
+  display: flex;
+  align-items: center;
+  color: #888;
+  justify-content: space-between;
 `;
 
 const StyledRouterLink = styled(NavLink)`
@@ -71,13 +74,19 @@ export const Menu = (props: MenuProps) => {
 
   return (
     <div data-testid="menu" ref={conatinerRef} style={{ position: "relative" }}>
-      <StyledTrigger
-        onClick={toggle}
-        animate={{
-          rotateX: active ? "180deg" : "0deg",
-        }}
-      >
-        <IoIosArrowDown size="2em" color={theme.colors.primary} />
+      <StyledTrigger onClick={toggle}>
+        <motion.span
+          style={{ display: "inline-block" }}
+          animate={{
+            rotateX: active ? "180deg" : "0deg",
+          }}
+        >
+          <IoIosArrowDown
+            size="2em"
+            color={theme.colors.primary}
+            style={{ verticalAlign: "bottom" }}
+          />
+        </motion.span>
       </StyledTrigger>
       <AnimatePresence>
         {active && (
@@ -97,19 +106,9 @@ export const Menu = (props: MenuProps) => {
           >
             <StyledListItem>
               <StyledRouterLink
-                to="/"
-                {...theme}
-                activeStyle={{ color: "#888" }}
-                exact
-              >
-                Home
-              </StyledRouterLink>
-            </StyledListItem>
-            <StyledListItem>
-              <StyledRouterLink
                 to="/artists"
                 {...theme}
-                activeStyle={{ color: "#888" }}
+                activeStyle={{ color: theme.colors.secondary }}
                 exact
               >
                 Artists
@@ -119,7 +118,7 @@ export const Menu = (props: MenuProps) => {
               <StyledRouterLink
                 to="/backstage"
                 {...theme}
-                activeStyle={{ color: "#888" }}
+                activeStyle={{ color: theme.colors.secondary }}
                 exact
               >
                 Backstage
@@ -127,14 +126,6 @@ export const Menu = (props: MenuProps) => {
             </StyledListItem>
             <StyledListItem>
               <StyledExternalLink href="https://docs.google.com/forms/d/e/1FAIpQLSf3SDeymLFxr8Zzfhlgcus2s-DDSHru6FdEPUpG5CDdBWimwQ/viewform">
-                <PencilIcon
-                  style={{
-                    verticalAlign: "bottom",
-                    marginRight: "5px",
-                    fontWeight: "bold",
-                  }}
-                  color={theme.colors.primary}
-                />
                 Feedback
               </StyledExternalLink>
             </StyledListItem>
