@@ -26,6 +26,7 @@ const Grid = styled.div`
     font-size: 80%;
     display: flex;
     justify-content: center;
+
     & > a {
       margin: 0 0.5em;
     }
@@ -55,7 +56,7 @@ const getSocialLink = ({ type, link }: socialLink) => {
     return null;
   }
   return (
-    <Link href={link}>
+    <Link href={link} key={type}>
       <IconTorender size={"2em"} />
     </Link>
   );

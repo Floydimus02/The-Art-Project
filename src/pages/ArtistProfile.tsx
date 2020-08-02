@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import useSWR from "swr";
-import { useParams } from "react-router-dom";
+import { useParams, useHistory } from "react-router-dom";
 import styled from "@emotion/styled";
 import { ArtistDetails } from "../components/artists/ArtistDetails";
 import { Page } from "../components/common/Page";
@@ -14,9 +14,19 @@ const StyledArtistContainer = styled.div`
 
 export default () => {
   const { userName } = useParams();
-  const { data } = useSWR(`artists/${userName}.json`);
+  const history = useHistory();
+  const { data, error } = useSWR(`artists/${userName}.json`);
+
+  useEffect(() => {
+    if (error) {
+      if (error.response.status === 404) {
+        history.replace("/404");
+      }
+    }
+  }, [error, history]);
+
   return (
-    <Page title={`Lets's TAP it - ${userName}`}>
+    <Page title={`${userName}`}>
       <StyledArtistContainer>
         {data && <ArtistDetails artist={data} />}
       </StyledArtistContainer>

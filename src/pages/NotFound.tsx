@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import styled from "@emotion/styled";
 import { ThemeContext, Theme } from "../theme/provider/theme-provider";
 import { PATH } from "../constants/constants";
+import { Page } from "../components/common/Page";
 
 const StyledNotFoundContainer = styled.div`
   max-width: 1080px;
@@ -34,7 +35,7 @@ const StyledButton = styled.a<Theme>`
     background-color:${props.colors.primaryDark};
   }
   `}
-  padding:0.5rem;
+  padding: 0.5rem;
   border-radius: 3px;
   min-width: 300px;
   font-weight: bold;
@@ -43,15 +44,18 @@ const StyledButton = styled.a<Theme>`
 const StyledSection = styled.section`
   margin-top: 2rem;
   margin-bottom: 3rem;
+
   & > h1 {
     font-weight: 200;
     max-width: 800px;
     margin: 0.5rem auto;
+
     @media screen and (max-width: 479px) {
       font-size: 1.1rem;
     }
     margin-bottom: 2rem;
   }
+
   @media screen and (max-width: 359px) {
     margin-bottom: 2.5rem;
   }
@@ -75,20 +79,22 @@ export interface NotFoundProps {}
 export const NotFound = (props: NotFoundProps) => {
   const { theme } = useContext(ThemeContext);
   return (
-    <StyledNotFoundContainer>
-      <ImageContainer>
-        <ResposiveImage src={`${PATH.images}/404/404.svg`} />
-      </ImageContainer>
-      <StyledSection>
-        <h1>
-          Archeologist and paleontologists spend their whole lives looking for
-          things that no longer exist.
-        </h1>
-        <h1>Now you are, too. How is that going for you?</h1>
-      </StyledSection>
-      <StyledButton href="/" {...theme}>
-        Go back and TAP
-      </StyledButton>
-    </StyledNotFoundContainer>
+    <Page title="404 - Not found">
+      <StyledNotFoundContainer>
+        <ImageContainer>
+          <ResposiveImage src={`${PATH.images}/404/404.svg`} />
+        </ImageContainer>
+        <StyledSection>
+          <h1>
+            Archeologist and paleontologists spend their whole lives looking for
+            things that no longer exist.
+          </h1>
+          <h1>Now you are, too. How is that going for you?</h1>
+        </StyledSection>
+        <StyledButton href="/" {...theme}>
+          Go back and TAP
+        </StyledButton>
+      </StyledNotFoundContainer>
+    </Page>
   );
 };

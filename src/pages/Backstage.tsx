@@ -13,7 +13,7 @@ const StyledEventsContainer = styled.div`
 
 export default () => {
   return (
-    <Page title="Lets's TAP it - Backstage">
+    <Page title="Backstage">
       <StyledEventsContainer>
         <Hero />
         <SectionList />

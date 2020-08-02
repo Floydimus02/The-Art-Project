@@ -7,9 +7,11 @@ import { Social, socialLink } from "./Social";
 
 const Flex = styled.div`
   display: flex;
+
   @media screen and (max-width: 1279px) {
     margin: 0 20px;
   }
+
   @media screen and (max-width: 767px) {
     flex-flow: column;
   }
@@ -17,6 +19,7 @@ const Flex = styled.div`
 
 const ProfilePicContainer = styled.div`
   margin-right: 2rem;
+
   @media screen and (max-width: 767px) {
     margin-right: 0;
   }

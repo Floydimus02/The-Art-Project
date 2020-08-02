@@ -47,6 +47,7 @@ const StyledRouterLink = styled(NavLink)`
 const StyledExternalLink = styled(ExternalLink)`
   padding: 0.5rem;
   display: block;
+  font-weight: bold;
 `;
 
 export interface MenuProps {}

@@ -16,7 +16,7 @@ export default () => {
   const { data } = useSWR("artists.json");
 
   return (
-    <Page title="Lets's TAP it - Artists">
+    <Page title="Artists">
       <StyledArtistsContainer>
         <Hero />
         <ArtistList artists={data?.artists ?? []} />

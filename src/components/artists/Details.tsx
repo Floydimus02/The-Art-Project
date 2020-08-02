@@ -5,13 +5,16 @@ import styled from "@emotion/styled";
 
 const Heading = styled.h2`
   margin-bottom: 0.2rem;
+
   @media screen and (max-width: 767px) {
     text-align: center;
   }
 `;
 
-const SubHeading = styled.p`
+const SubHeading = styled.div`
   margin-top: 0.2rem;
+  margin-bottom: 1rem;
+
   @media screen and (max-width: 767px) {
     text-align: center;
   }

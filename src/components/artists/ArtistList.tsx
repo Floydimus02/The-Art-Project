@@ -7,6 +7,7 @@ const StyledGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-gap: 1em;
+
   @media screen and (min-width: 769px) {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
@@ -25,10 +26,7 @@ export const ArtistList = ({ artists }: ArtistListProps) => {
   return (
     <StyledGrid>
       {artists.map((artist) => (
-        <StyledRouterLink
-          to={`/artists/${artist.userName}`}
-          key={artist.userName}
-        >
+        <StyledRouterLink to={`/${artist.userName}`} key={artist.userName}>
           <ArtistPicture artist={artist} key={artist.userName} />
         </StyledRouterLink>
       ))}

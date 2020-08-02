@@ -19,17 +19,17 @@ export const Root = () => {
           <Route exact path="/backstage">
             <Backstage />
           </Route>
-          <Route path="/artists/:userName">
-            <ArtistProfile />
-          </Route>
-          <Route path="/artists">
+          <Route exact path="/artists">
             <Artists />
-          </Route>
-          <Route exact path="/">
-            <Main />
           </Route>
           <Route exact path="/404">
             <NotFound />
+          </Route>
+          <Route path="/:userName">
+            <ArtistProfile />
+          </Route>
+          <Route exact path="/">
+            <Main />
           </Route>
           <Redirect to="/404" />
         </Switch>
