@@ -361,7 +361,7 @@ export const SectionList = (props: SectionListProps) => {
           </p>
         </Container>
       </Section> */}
-      <Seperator {...theme} />
+
       <Section>
         <Container>
           <ImageWrapper

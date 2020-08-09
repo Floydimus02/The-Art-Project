@@ -48,12 +48,6 @@ const StyledExternalLink = styled(ExternalLink)`
   display: block;
 `;
 
-const Seperator = styled.div({
-  margin: "0 0.5rem",
-  height: "0.1rem",
-  backgroundColor: "rgba(0, 0, 0, 0.14)",
-});
-
 export interface MenuProps {}
 export const Menu = (props: MenuProps) => {
   const [active, toggleActive] = useState(false);
@@ -124,7 +118,7 @@ export const Menu = (props: MenuProps) => {
                 Feedback
               </StyledExternalLink>
             </StyledListItem>
-            <Seperator />
+
             <StyledListItem>
               <StyledExternalLink href="https://www.instagram.com/tap_theartproject/">
                 Instagram
