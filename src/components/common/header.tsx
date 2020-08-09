@@ -34,9 +34,11 @@ const StyledRouterLink = styled(Link)`
 const StyledLogo = styled(StyledRouterLink)`
   display: flex;
   align-items: center;
+
   & > span {
     margin-left: 0.5rem;
   }
+
   & > img {
     animation: ${rotate} 10s ease infinite;
   }

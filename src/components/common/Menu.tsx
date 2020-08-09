@@ -40,15 +40,19 @@ const StyledRouterLink = styled(NavLink)`
   padding: 0.5rem;
   display: block;
   text-decoration: none;
-  font-weight: bold;
   color: ${(props: any) => props.colors.primary};
 `;
 
 const StyledExternalLink = styled(ExternalLink)`
   padding: 0.5rem;
   display: block;
-  font-weight: bold;
 `;
+
+const Seperator = styled.div({
+  margin: "0 0.5rem",
+  height: "0.1rem",
+  backgroundColor: "rgba(0, 0, 0, 0.14)",
+});
 
 export interface MenuProps {}
 export const Menu = (props: MenuProps) => {
@@ -107,16 +111,6 @@ export const Menu = (props: MenuProps) => {
           >
             <StyledListItem>
               <StyledRouterLink
-                to="/artists"
-                {...theme}
-                activeStyle={{ color: theme.colors.secondary }}
-                exact
-              >
-                Artists
-              </StyledRouterLink>
-            </StyledListItem>
-            <StyledListItem>
-              <StyledRouterLink
                 to="/backstage"
                 {...theme}
                 activeStyle={{ color: theme.colors.secondary }}
@@ -128,6 +122,12 @@ export const Menu = (props: MenuProps) => {
             <StyledListItem>
               <StyledExternalLink href="https://docs.google.com/forms/d/e/1FAIpQLSf3SDeymLFxr8Zzfhlgcus2s-DDSHru6FdEPUpG5CDdBWimwQ/viewform">
                 Feedback
+              </StyledExternalLink>
+            </StyledListItem>
+            <Seperator />
+            <StyledListItem>
+              <StyledExternalLink href="https://www.instagram.com/tap_theartproject/">
+                Instagram
               </StyledExternalLink>
             </StyledListItem>
           </StyledList>

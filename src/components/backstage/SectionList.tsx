@@ -11,10 +11,12 @@ const Section = styled.section`
   display: flex;
   justify-content: center;
   margin-bottom: 1rem;
+
   & > div {
     flex: 1;
     max-width: 50%;
   }
+
   &:nth-of-type(2n) {
     flex-direction: row-reverse;
   }
@@ -22,12 +24,15 @@ const Section = styled.section`
   @media screen and (max-width: 768px) {
     flex-direction: column;
     align-items: center;
+
     & > div {
       max-width: 70%;
+
       &:last-of-type {
         max-width: 100%;
       }
     }
+
     &:nth-of-type(2n) {
       flex-direction: column;
     }
@@ -40,13 +45,16 @@ const ResposiveImage = styled.img`
 `;
 const Container = styled.div`
   padding: 1rem;
-  > p {
+
+  & > p {
     margin: 1.8em 0;
   }
-  > ul {
+
+  & > ul {
     margin-top: 1.5em;
     padding-left: 20px;
-    > li {
+
+    & > li {
       margin: 1em 0;
     }
   }
@@ -295,7 +303,7 @@ export const SectionList = (props: SectionListProps) => {
         </Container>
       </Section>
       <Seperator {...theme} />
-      <Section>
+      {/* <Section>
         <Container>
           <ImageWrapper
             src={`${PATH.images}/backstage/undraw_connected_world_wuay.svg`}
@@ -352,7 +360,7 @@ export const SectionList = (props: SectionListProps) => {
             shows.
           </p>
         </Container>
-      </Section>
+      </Section> */}
       <Seperator {...theme} />
       <Section>
         <Container>

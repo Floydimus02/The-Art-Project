@@ -20,6 +20,7 @@ interface IEventResultsProps {
 
 const StyledCardHeader = styled.h3`
   margin: 0.5rem 0;
+
   @media screen and (max-width: 480px) {
     font-size: 110%;
   }
