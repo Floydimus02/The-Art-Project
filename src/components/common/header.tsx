@@ -54,7 +54,7 @@ export const Header = (props: headerProps) => {
       <div>
         <StyledLogo to="/" {...theme} replace={location.pathname === "/"}>
           <img
-            src={`${PATH.images}/icons/logo.png`}
+            src={`${PATH.images}/icons/logo.svg`}
             width="36"
             height="36"
             alt="TAP logo"
