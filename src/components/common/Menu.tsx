@@ -120,7 +120,7 @@ export const Menu = (props: MenuProps) => {
             </StyledListItem>
 
             <StyledListItem>
-              <StyledExternalLink href="https://www.instagram.com/tap_theartproject/">
+              <StyledExternalLink href="https://www.instagram.com/tap.prismo/">
                 Instagram
               </StyledExternalLink>
             </StyledListItem>

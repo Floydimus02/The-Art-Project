@@ -48,8 +48,8 @@ export const BMCButton = () => {
   return (
     <StyledBMC
       target="_blank"
-      href="https://www.buymeacoffee.com/theartproject"
-      title="opens www.buymeacoffee.com/theartproject"
+      href="https://www.buymeacoffee.com/tapprismo"
+      title="opens www.buymeacoffee.com/tapprismo"
     >
       <img
         src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg"
