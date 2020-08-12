@@ -20,10 +20,10 @@
       "density": "4.0"
     },
     {
-      "src": "icons/android-chrome-256x256.png",
-      "sizes": "256x256",
+      "src": "icons/android-chrome-512x512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "density": "4.5"
+      "density": "7.5"
     }
   ],
   "start_url": ".",

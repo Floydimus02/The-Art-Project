@@ -47,11 +47,13 @@ export const globalStyles = css`
     color: #808080;
     font-family: "Quicksand", sans-serif;
     height: 100vh;
+
     input {
       font-size: 1em;
       color: #808080;
     }
   }
+
   #root {
     height: 100vh;
     position: relative;

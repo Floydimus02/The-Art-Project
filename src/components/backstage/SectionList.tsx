@@ -4,6 +4,7 @@ import { PATH } from "../../constants/constants";
 import { Link } from "../elements/text/Link";
 import { ThemeContext, Theme } from "../../theme/provider/theme-provider";
 import Loader from "react-loader-spinner";
+import { BMCButton } from "./BMCButton";
 
 const SectioList = styled.div``;
 
@@ -221,6 +222,9 @@ export const SectionList = (props: SectionListProps) => {
             And lastly, just like you, we don't like ads either. So, here's our
             team saying Hi!
           </p>
+          <p>
+            <BMCButton />
+          </p>
         </Container>
       </Section>
       <Seperator {...theme} />
@@ -300,107 +304,6 @@ export const SectionList = (props: SectionListProps) => {
               </span>
             </li>
           </ul>
-        </Container>
-      </Section>
-      <Seperator {...theme} />
-      {/* <Section>
-        <Container>
-          <ImageWrapper
-            src={`${PATH.images}/backstage/undraw_connected_world_wuay.svg`}
-            alt="World map"
-          />
-        </Container>
-        <Container>
-          <StyledSectionHeader>Our Presence</StyledSectionHeader>
-          <ul>
-            <li>Amsterdam, Athens, Auckland</li>
-
-            <li>
-              Barcelona, Bengaluru, Berlin, Bogota, Brussels, Buenos Aires
-            </li>
-
-            <li>Chennai, Chicago, Christchurch</li>
-
-            <li>Delhi, Dubai, Dublin</li>
-
-            <li>Edinburgh</li>
-
-            <li>Frankfurt</li>
-
-            <li>Goa</li>
-
-            <li>Houston, Hyderabad</li>
-
-            <li>Istanbul</li>
-
-            <li>Kolkata, Kuala Lumpur</li>
-
-            <li>Las Vegas, London, Los Angeles</li>
-
-            <li>Madrid, Mexico City, Milan, Moscow, Mumbai</li>
-
-            <li>New York City</li>
-
-            <li>Paris</li>
-
-            <li>Rio De Janeiro, Rome</li>
-
-            <li>Seoul, Seville, Singapore, Sydney</li>
-
-            <li>Tokyo, Toronto</li>
-
-            <li>Venice, Vienna</li>
-          </ul>
-          <p>
-            Events for some cities might not be available for now, due COVID-19
-            Pandemic situation, as many states are still under lockdown.
-          </p>
-          <p>
-            Until life is back to normal, stay indoors and checkout some online
-            shows.
-          </p>
-        </Container>
-      </Section> */}
-
-      <Section>
-        <Container>
-          <ImageWrapper
-            src={`${PATH.images}/backstage/undraw_experience_design_eq3j.svg`}
-            alt="Designing minions"
-          />
-        </Container>
-        <Container>
-          <StyledSectionHeader>Join the Backstage crew</StyledSectionHeader>
-          <p>Do you find TAP interesting? Volunteer with us.</p>
-          <p>
-            We are a high performing team and our office is based out of an IM
-            Chat group. Here's how you can join us to build a kickass product.
-          </p>
-          <ul>
-            <li>Become our local partner</li>
-
-            <li>You can be our regional representative</li>
-
-            <li>Build and lead the local TAP community</li>
-
-            <li>Curate events for your city</li>
-
-            <li>Help us find new sources</li>
-
-            <li>Onboard Artists</li>
-
-            <li>List cool venues and hidden gems</li>
-
-            <li>Participate in overall Product development</li>
-          </ul>
-          <p>
-            So, if you believe in being part of something bigger than yourself,
-            TAP us{" "}
-            <Link href="https://docs.google.com/forms/d/e/1FAIpQLSf3SDeymLFxr8Zzfhlgcus2s-DDSHru6FdEPUpG5CDdBWimwQ/viewform">
-              here
-            </Link>
-            .
-          </p>
           <StyledLink href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
             Psst! a free ticket...
           </StyledLink>
