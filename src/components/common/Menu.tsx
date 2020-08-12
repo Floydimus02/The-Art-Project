@@ -5,6 +5,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { AnimatePresence, motion } from "framer-motion";
 import styled from "@emotion/styled";
 import { ThemeContext } from "../../theme/provider/theme-provider";
+import { URLS } from "../../constants/constants";
 
 const StyledList = styled(motion.ul)`
   position: absolute;
@@ -114,13 +115,13 @@ export const Menu = (props: MenuProps) => {
               </StyledRouterLink>
             </StyledListItem>
             <StyledListItem>
-              <StyledExternalLink href="https://docs.google.com/forms/d/e/1FAIpQLSf3SDeymLFxr8Zzfhlgcus2s-DDSHru6FdEPUpG5CDdBWimwQ/viewform">
+              <StyledExternalLink href={URLS.feedback}>
                 Feedback
               </StyledExternalLink>
             </StyledListItem>
 
             <StyledListItem>
-              <StyledExternalLink href="https://www.instagram.com/tap.prismo/">
+              <StyledExternalLink href={URLS.insta}>
                 Instagram
               </StyledExternalLink>
             </StyledListItem>

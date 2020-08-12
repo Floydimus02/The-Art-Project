@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "@emotion/styled";
 import { Link } from "../elements/text/Link";
+import { URLS } from "../../constants/constants";
 
 const StyledBMC = styled(Link)`
   padding: 7px 15px 7px 0;
@@ -48,8 +49,8 @@ export const BMCButton = () => {
   return (
     <StyledBMC
       target="_blank"
-      href="https://www.buymeacoffee.com/tapprismo"
-      title="opens www.buymeacoffee.com/tapprismo"
+      href={URLS.bmc}
+      title="opens buy me a coffee link of TAP"
     >
       <img
         src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg"
