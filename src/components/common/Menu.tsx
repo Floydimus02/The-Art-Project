@@ -125,6 +125,11 @@ export const Menu = (props: MenuProps) => {
                 Instagram
               </StyledExternalLink>
             </StyledListItem>
+            <StyledListItem>
+              <StyledExternalLink href={URLS.bmc}>
+                Buy us a coffee
+              </StyledExternalLink>
+            </StyledListItem>
           </StyledList>
         )}
       </AnimatePresence>

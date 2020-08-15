@@ -5,6 +5,7 @@ import { Link } from "../elements/text/Link";
 import { ThemeContext, Theme } from "../../theme/provider/theme-provider";
 import Loader from "react-loader-spinner";
 import { BMCButton } from "./BMCButton";
+import { InstaButton } from "./InstaButton";
 
 const SectioList = styled.div``;
 
@@ -156,8 +157,8 @@ export const SectionList = (props: SectionListProps) => {
           </p>
           <p>
             At TAP, we believe that being happy is one of the most important
-            things in life and that happiness can be achieved through great
-            experiences.
+            things in life and that happiness can be achieved throuimport{" "}
+            {InstaButton} from './InstaButton'; gh great experiences.
           </p>
           <p>
             Art provides that great experience by enhancing expression and
@@ -224,6 +225,7 @@ export const SectionList = (props: SectionListProps) => {
           </p>
           <p>
             <BMCButton />
+            <InstaButton />
           </p>
         </Container>
       </Section>
