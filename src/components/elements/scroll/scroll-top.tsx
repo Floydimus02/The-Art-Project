@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2020 to 2026 iamsuneeth, Suvam Singh and Floydimus. Credit term: see NOTICE.md
+
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React, { useEffect, useState, useCallback, useContext } from "react";
 import { DownArrow } from "../icons/down-arrow";

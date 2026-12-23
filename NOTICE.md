@@ -40,6 +40,8 @@ Everything in this repository made by the people in section 1: the web app and i
 |---|---|---|
 | [Quicksand](https://github.com/andrew-paglinawan/QuicksandFamily) | The Quicksand Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | [Illustrations](https://undraw.co) | unDraw | [unDraw licence](https://undraw.co/license) |
+| [Bootstrap Icons](https://github.com/twbs/icons), icon shapes | The Bootstrap Authors | [MIT](https://opensource.org/license/mit) |
+| [React Select](https://github.com/JedWatson/react-select), two icon shapes and the library | Jed Watson | [MIT](https://opensource.org/license/mit) |
 | [React](https://github.com/facebook/react), [Create React App](https://github.com/facebook/create-react-app) | Meta and contributors | [MIT](https://opensource.org/license/mit) |
 | [TypeScript](https://github.com/microsoft/TypeScript) | Microsoft | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [Emotion](https://github.com/emotion-js/emotion) | Emotion contributors | [MIT](https://opensource.org/license/mit) |
@@ -48,9 +50,9 @@ Everything in this repository made by the people in section 1: the web app and i
 | [Axios](https://github.com/axios/axios) | Matt Zabriskie and contributors | [MIT](https://opensource.org/license/mit) |
 | [date-fns](https://github.com/date-fns/date-fns) | date-fns contributors | [MIT](https://opensource.org/license/mit) |
 
-Full licence texts: [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt).
+Full licence texts: [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt), [LICENSES/MIT.txt](LICENSES/MIT.txt).
 
-The libraries are installed separately and are not stored in this repository. `package.json` has the full list.
+Most libraries are installed separately and are not stored in this repository. `package.json` has the full list. The starter files from Create React App are stored here and are marked MIT at the top.
 
 **References**
 

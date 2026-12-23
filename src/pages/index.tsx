@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2020 to 2026 iamsuneeth, Suvam Singh and Floydimus. Credit term: see NOTICE.md
+
 import React, { Suspense } from "react";
 import { Switch, Route, BrowserRouter, Redirect } from "react-router-dom";
 import { Header } from "../components/common/header";

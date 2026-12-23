@@ -39,6 +39,8 @@ You need [Node.js](https://nodejs.org) and [Yarn](https://yarnpkg.com).
 |---|---|---|
 | [Quicksand](https://github.com/andrew-paglinawan/QuicksandFamily) | The Quicksand Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | [Illustrations](https://undraw.co) | unDraw | [unDraw licence](https://undraw.co/license) |
+| [Bootstrap Icons](https://github.com/twbs/icons), icon shapes | The Bootstrap Authors | [MIT](https://opensource.org/license/mit) |
+| [React Select](https://github.com/JedWatson/react-select), two icon shapes and the library | Jed Watson | [MIT](https://opensource.org/license/mit) |
 | [React](https://github.com/facebook/react), [Create React App](https://github.com/facebook/create-react-app) | Meta and contributors | [MIT](https://opensource.org/license/mit) |
 | [TypeScript](https://github.com/microsoft/TypeScript) | Microsoft | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [Emotion](https://github.com/emotion-js/emotion) | Emotion contributors | [MIT](https://opensource.org/license/mit) |

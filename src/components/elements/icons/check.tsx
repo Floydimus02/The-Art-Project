@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2020 to 2026 iamsuneeth, Suvam Singh and Floydimus. Credit term: see NOTICE.md
+// Icon shape from Bootstrap Icons. Copyright (c) 2019 The Bootstrap Authors. MIT, see LICENSES/MIT.txt
+
 import React from "react";
 import { Svg, SvgProps } from "../svg/svg";
 import { Icon } from "./icon";

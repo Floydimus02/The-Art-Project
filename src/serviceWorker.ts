@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// From Create React App. Copyright (c) 2013 to present, Facebook, Inc. Licence: see LICENSES/MIT.txt
+
 // This optional code is used to register a service worker.
 // register() is not called by default.
 

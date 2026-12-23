@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// From Create React App. Copyright (c) 2013 to present, Facebook, Inc. Licence: see LICENSES/MIT.txt
+
 // jest-dom adds custom jest matchers for asserting on DOM nodes.
 // allows you to do things like:
 // expect(element).toHaveTextContent(/react/i)
