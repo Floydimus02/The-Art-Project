@@ -7,10 +7,8 @@ import React, { useReducer, memo } from "react";
 import {
   isDateBetween,
   isDateEqual,
-  formatDate,
-  getStartOfDay,
+  getFormattedMonth,
 } from "../../utils/date-functions";
-import { isBefore } from "date-fns";
 import useSWR from "swr";
 import { SelectOption } from "../elements/inputs/select";
 
@@ -23,23 +21,6 @@ export interface IFilterState {
 export interface IEventProps {
   cities: any;
 }
-
-const getFormattedMonth = (event: any) => {
-  if (event.startDate && event.endDate) {
-    const today = getStartOfDay();
-    const startDate = getStartOfDay(event.startDate);
-    const endDate = getStartOfDay(event.endDate);
-    const isBeforeToday = isBefore(startDate, today);
-    if (isBeforeToday && isDateBetween(today, startDate, endDate, true)) {
-      return formatDate(today, "MMMM yyyy");
-    } else if (!isBeforeToday) {
-      return formatDate(startDate, "MMMM yyyy");
-    }
-    return "Ended";
-  } else if (event.startDate) {
-    return formatDate(event.startDate, "MMMM yyyy");
-  }
-};
 
 export const Events = memo(({ cities }: IEventProps) => {
   const [state, setState] = useReducer(

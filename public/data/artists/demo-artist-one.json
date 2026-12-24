@@ -1,0 +1,83 @@
+{
+  "userName": "demo-artist-one",
+  "name": "Demo Artist One",
+  "location": "Mumbai",
+  "about": "Singer and guitarist. (Demo profile. This person is made up.)",
+  "verified": true,
+  "website": "https://example.com/",
+  "events": [
+    {
+      "title": "Bedroom Sessions",
+      "description": "Two short sets streamed from a home studio, one each night. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "online",
+        "value": "Online"
+      },
+      "eventType": {
+        "id": "music",
+        "value": "Music"
+      },
+      "artists": [
+        "Demo Artist One"
+      ],
+      "startsInDays": -7,
+      "endsInDays": -6,
+      "starttime": "9:00 PM",
+      "endtime": "10:00 PM",
+      "entryfee": "Free",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Online"
+    },
+    {
+      "title": "Slow Strings",
+      "description": "Solo acoustic guitar in a small room. Seating is on the floor. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "bengaluru",
+        "value": "Bengaluru"
+      },
+      "eventType": {
+        "id": "music",
+        "value": "Music"
+      },
+      "artists": [
+        "Demo Artist One"
+      ],
+      "startsInDays": 0,
+      "starttime": "7:00 PM",
+      "endtime": "8:30 PM",
+      "entryfee": "Paid",
+      "ticketprice": [
+        600
+      ],
+      "currency": "INR",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Sample Studio, Bengaluru"
+    },
+    {
+      "title": "Monsoon Letters: Live",
+      "description": "An evening of original songs with a four-piece band, played end to end without an interval. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "mumbai",
+        "value": "Mumbai"
+      },
+      "eventType": {
+        "id": "music",
+        "value": "Music"
+      },
+      "artists": [
+        "Demo Artist One"
+      ],
+      "startsInDays": 21,
+      "starttime": "7:30 PM",
+      "endtime": "9:30 PM",
+      "entryfee": "Paid",
+      "ticketprice": [
+        799,
+        1499
+      ],
+      "currency": "INR",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Sample Hall, Mumbai"
+    }
+  ]
+}

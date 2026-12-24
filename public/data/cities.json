@@ -1,0 +1,58 @@
+{
+  "cities": [
+    {
+      "id": "mumbai",
+      "value": "Mumbai",
+      "eventTypes": [
+        {
+          "id": "music",
+          "value": "Music"
+        },
+        {
+          "id": "comedy",
+          "value": "Comedy"
+        },
+        {
+          "id": "theatre",
+          "value": "Theatre"
+        }
+      ]
+    },
+    {
+      "id": "bengaluru",
+      "value": "Bengaluru",
+      "eventTypes": [
+        {
+          "id": "music",
+          "value": "Music"
+        },
+        {
+          "id": "comedy",
+          "value": "Comedy"
+        },
+        {
+          "id": "workshop",
+          "value": "Workshop"
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "value": "Online",
+      "eventTypes": [
+        {
+          "id": "music",
+          "value": "Music"
+        },
+        {
+          "id": "theatre",
+          "value": "Theatre"
+        },
+        {
+          "id": "workshop",
+          "value": "Workshop"
+        }
+      ]
+    }
+  ]
+}

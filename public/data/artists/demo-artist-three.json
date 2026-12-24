@@ -1,0 +1,83 @@
+{
+  "userName": "demo-artist-three",
+  "name": "Demo Artist Three",
+  "location": "Mumbai",
+  "about": "Theatre maker and printmaker. (Demo profile. This person is made up.)",
+  "verified": true,
+  "website": "https://example.com/",
+  "events": [
+    {
+      "title": "Linocut for Beginners",
+      "description": "Carve and print your own block. Tools, ink and paper are included. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "bengaluru",
+        "value": "Bengaluru"
+      },
+      "eventType": {
+        "id": "workshop",
+        "value": "Workshop"
+      },
+      "artists": [
+        "Demo Artist Three"
+      ],
+      "startsInDays": -21,
+      "endsInDays": -20,
+      "starttime": "11:00 AM",
+      "endtime": "2:00 PM",
+      "entryfee": "Paid",
+      "ticketprice": [
+        1200
+      ],
+      "currency": "INR",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Example Workshop, Bengaluru"
+    },
+    {
+      "title": "The Paper Boat",
+      "description": "A one-act play about two brothers clearing out their old house. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "mumbai",
+        "value": "Mumbai"
+      },
+      "eventType": {
+        "id": "theatre",
+        "value": "Theatre"
+      },
+      "artists": [
+        "Demo Artist Three"
+      ],
+      "startsInDays": -14,
+      "endsInDays": -13,
+      "starttime": "6:00 PM",
+      "endtime": "7:30 PM",
+      "entryfee": "Paid",
+      "ticketprice": [
+        500
+      ],
+      "currency": "INR",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Placeholder Theatre, Mumbai"
+    },
+    {
+      "title": "Read-Through Night",
+      "description": "A cast reads a new script aloud, then takes questions. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "online",
+        "value": "Online"
+      },
+      "eventType": {
+        "id": "theatre",
+        "value": "Theatre"
+      },
+      "artists": [
+        "Demo Artist Three"
+      ],
+      "startsInDays": 42,
+      "starttime": "7:00 PM",
+      "endtime": "9:00 PM",
+      "entryfee": "Free",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Online"
+    }
+  ]
+}

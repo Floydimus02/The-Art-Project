@@ -70,7 +70,10 @@ export const ArtistPicture = ({
   noDetails = false,
 }: ArtistPictureProps) => {
   const { data } = useSWR(
-    artist.userName || artist.username,
+    // Without an Instagram source, skip the request and show the person icon
+    process.env.REACT_APP_INSTA_URL
+      ? artist.userName || artist.username
+      : null,
     InstaImageFetcher,
     {
       dedupingInterval: deDupeInterval,

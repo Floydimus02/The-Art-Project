@@ -9,6 +9,7 @@ import { globalStyles } from "./theme/global";
 import { SWRConfig } from "swr";
 import { Global } from "@emotion/core";
 import { Request } from "./api/axios";
+import { withDemoDates } from "./api/demo-dates";
 import { TapErrorboundary } from "./components/error/error-boundary";
 import { ThemeProvider } from "./theme/provider/theme-provider";
 import { Root } from "./pages";
@@ -18,7 +19,7 @@ export const App = () => {
     <ThemeProvider>
       <SWRConfig
         value={{
-          fetcher: (url: string) => Request.get(url).then((r) => r.data),
+          fetcher: (url: string) => Request.get(url).then((r) => withDemoDates(r.data)),
         }}
       >
         <Global styles={globalStyles} />

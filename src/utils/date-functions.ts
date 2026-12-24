@@ -44,3 +44,20 @@ export const getStartOfDay = (date: Date | string = new Date()) => {
   newDate.setHours(0, 0, 0, 0);
   return newDate;
 };
+
+export const getFormattedMonth = (event: any) => {
+  if (event.startDate && event.endDate) {
+    const today = getStartOfDay();
+    const startDate = getStartOfDay(event.startDate);
+    const endDate = getStartOfDay(event.endDate);
+    const isBeforeToday = isBefore(startDate, today);
+    if (isBeforeToday && isDateBetween(today, startDate, endDate, true)) {
+      return formatDate(today, "MMMM yyyy");
+    } else if (!isBeforeToday) {
+      return formatDate(startDate, "MMMM yyyy");
+    }
+    return "Ended";
+  } else if (event.startDate) {
+    return formatDate(event.startDate, "MMMM yyyy");
+  }
+};

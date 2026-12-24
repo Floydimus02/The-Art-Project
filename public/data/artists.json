@@ -1,0 +1,19 @@
+{
+  "artists": [
+    {
+      "userName": "demo-artist-one",
+      "name": "Demo Artist One",
+      "verified": true
+    },
+    {
+      "userName": "demo-artist-two",
+      "name": "Demo Artist Two",
+      "verified": false
+    },
+    {
+      "userName": "demo-artist-three",
+      "name": "Demo Artist Three",
+      "verified": true
+    }
+  ]
+}

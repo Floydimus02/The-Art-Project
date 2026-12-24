@@ -4,7 +4,8 @@
 import Axios from "axios";
 
 export const Request = Axios.create({
-  baseURL: process.env.REACT_APP_API_BASE_URL,
+  // Falls back to the static demo data in public/data
+  baseURL: process.env.REACT_APP_API_BASE_URL || "/data/",
 });
 
 export const InstaRequest = Axios.create({

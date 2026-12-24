@@ -1,0 +1,80 @@
+{
+  "events": [
+    {
+      "title": "Linocut for Beginners",
+      "description": "Carve and print your own block. Tools, ink and paper are included. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "bengaluru",
+        "value": "Bengaluru"
+      },
+      "eventType": {
+        "id": "workshop",
+        "value": "Workshop"
+      },
+      "artists": [
+        "Demo Artist Three"
+      ],
+      "startsInDays": -21,
+      "endsInDays": -20,
+      "starttime": "11:00 AM",
+      "endtime": "2:00 PM",
+      "entryfee": "Paid",
+      "ticketprice": [
+        1200
+      ],
+      "currency": "INR",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Example Workshop, Bengaluru"
+    },
+    {
+      "title": "Slow Strings",
+      "description": "Solo acoustic guitar in a small room. Seating is on the floor. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "bengaluru",
+        "value": "Bengaluru"
+      },
+      "eventType": {
+        "id": "music",
+        "value": "Music"
+      },
+      "artists": [
+        "Demo Artist One"
+      ],
+      "startsInDays": 0,
+      "starttime": "7:00 PM",
+      "endtime": "8:30 PM",
+      "entryfee": "Paid",
+      "ticketprice": [
+        600
+      ],
+      "currency": "INR",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Sample Studio, Bengaluru"
+    },
+    {
+      "title": "Half-Baked Jokes",
+      "description": "Three comics try out new material, and the crowd votes on what stays. (This is a demo listing. The show, artist and venue are made up.)",
+      "city": {
+        "id": "bengaluru",
+        "value": "Bengaluru"
+      },
+      "eventType": {
+        "id": "comedy",
+        "value": "Comedy"
+      },
+      "artists": [
+        "Demo Artist Two"
+      ],
+      "startsInDays": 28,
+      "starttime": "8:00 PM",
+      "endtime": "9:30 PM",
+      "entryfee": "Paid",
+      "ticketprice": [
+        350
+      ],
+      "currency": "INR",
+      "ticketingregistrationlink": "https://example.com/",
+      "venue": "Placeholder Cafe, Bengaluru"
+    }
+  ]
+}
