@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2020 to 2026 iamsuneeth, Suvam Singh and Floydimus. Credit term: see NOTICE.md
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      # react-scripts 3.4.1 needs an old Node version
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 14
+          package-manager-cache: false
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+      # Pages has no server-side routing, so each route needs a copy of the app
+      - run: |
+          cp build/index.html build/404.html
+          cp build/index.html build/backstage.html
+          cp build/index.html build/artists.html
+      - run: yarn build:sw
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build
+      - id: deployment
+        uses: actions/deploy-pages@v4
