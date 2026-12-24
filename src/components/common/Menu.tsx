@@ -122,17 +122,6 @@ export const Menu = (props: MenuProps) => {
                 Feedback
               </StyledExternalLink>
             </StyledListItem>
-
-            <StyledListItem>
-              <StyledExternalLink href={URLS.insta}>
-                Instagram
-              </StyledExternalLink>
-            </StyledListItem>
-            <StyledListItem>
-              <StyledExternalLink href={URLS.bmc}>
-                Buy us a coffee
-              </StyledExternalLink>
-            </StyledListItem>
           </StyledList>
         )}
       </AnimatePresence>

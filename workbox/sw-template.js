@@ -51,7 +51,7 @@ if (typeof importScripts === "function") {
 
     // Adding networkFirst for all json data. In offline mode will be fetched from cache
     workbox.routing.registerRoute(
-      new RegExp("https://api\\.prismo\\.net/.*\\.json"),
+      new RegExp("https://api\\.butwhy\\.wtf/.*\\.json"),
       new workbox.strategies.NetworkFirst(),
       "GET"
     );

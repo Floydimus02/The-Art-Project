@@ -7,16 +7,14 @@ export const PATH = {
 };
 
 export const URLS = {
-  insta: "https://www.instagram.com/tap.prismo/",
   feedback:
     "https://docs.google.com/forms/d/e/1FAIpQLSf3SDeymLFxr8Zzfhlgcus2s-DDSHru6FdEPUpG5CDdBWimwQ/viewform",
-  bmc: "https://www.buymeacoffee.com/tapprismo",
 };
 
 export const CREDITS = {
   iamsuneeth: "https://github.com/iamsuneeth",
   suvam: "https://github.com/suvsingh",
-  floydimus: "https://www.prismo.net/",
+  floydimus: "https://butwhy.wtf/",
   source: "https://github.com/Floydimus02/The-Art-Project",
   licence: "https://www.gnu.org/licenses/agpl-3.0.html",
 };

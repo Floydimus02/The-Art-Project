@@ -4,13 +4,13 @@ The full licence is in [LICENSE](LICENSE). This file says who made TAP, how to c
 
 ## 1. Owners
 
-Copyright (C) 2020 to 2026 [iamsuneeth](https://github.com/iamsuneeth), [Suvam Singh](https://github.com/suvsingh) and [Floydimus](https://www.prismo.net/)
+Copyright (C) 2020 to 2026 [iamsuneeth](https://github.com/iamsuneeth), [Suvam Singh](https://github.com/suvsingh) and [Floydimus](https://butwhy.wtf/)
 
 | Who | What they did | Licence of their work |
 |---|---|---|
 | [iamsuneeth](https://github.com/iamsuneeth) | Programming | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) |
 | [Suvam Singh](https://github.com/suvsingh) | Programming | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) |
-| [Floydimus](https://www.prismo.net/) | Founder, core idea and product management | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) |
+| [Floydimus](https://butwhy.wtf/) | Founder, core idea and product management | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) |
 
 ## 2. Credit
 
@@ -18,9 +18,9 @@ This is an additional term under section 7(b) of the GNU Affero General Public L
 
 If you share TAP, or a version based on it, you must keep this credit in the source code and in the legal notices the app shows its users:
 
-> Based on TAP by iamsuneeth, Suvam Singh and Floydimus
+> Based on TAP by iamsuneeth, Suvam Singh and [Floydimus](https://butwhy.wtf/)
 > https://github.com/Floydimus02/The-Art-Project
-> https://www.prismo.net/
+> https://butwhy.wtf/
 
 An unmodified copy may keep the credit it came with instead.
 

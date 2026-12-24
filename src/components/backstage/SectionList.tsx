@@ -7,8 +7,6 @@ import { PATH } from "../../constants/constants";
 import { Link } from "../elements/text/Link";
 import { ThemeContext, Theme } from "../../theme/provider/theme-provider";
 import Loader from "react-loader-spinner";
-import { BMCButton } from "./BMCButton";
-import { InstaButton } from "./InstaButton";
 
 const SectioList = styled.div``;
 
@@ -225,10 +223,6 @@ export const SectionList = (props: SectionListProps) => {
           <p>
             And lastly, just like you, we don't like ads either. So, here's our
             team saying Hi!
-          </p>
-          <p>
-            <BMCButton />
-            <InstaButton />
           </p>
         </Container>
       </Section>

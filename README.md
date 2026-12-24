@@ -31,7 +31,7 @@ You need [Node.js](https://nodejs.org) and [Yarn](https://yarnpkg.com).
 |---|---|---|
 | [iamsuneeth](https://github.com/iamsuneeth) | Programming | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) |
 | [Suvam Singh](https://github.com/suvsingh) | Programming | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) |
-| [Floydimus](https://www.prismo.net/) | Founder, core idea and product management | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) |
+| [Floydimus](https://butwhy.wtf/) | Founder, core idea and product management | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) |
 
 ### Built with
 
@@ -60,14 +60,14 @@ You need [Node.js](https://nodejs.org) and [Yarn](https://yarnpkg.com).
 
 [![Licence: AGPL-3.0](https://img.shields.io/badge/Licence-AGPL--3.0-9BF6FF)](https://www.gnu.org/licenses/agpl-3.0.html)
 
-Copyright (C) 2020 to 2026 [iamsuneeth](https://github.com/iamsuneeth), [Suvam Singh](https://github.com/suvsingh) and [Floydimus](https://www.prismo.net/).
+Copyright (C) 2020 to 2026 [iamsuneeth](https://github.com/iamsuneeth), [Suvam Singh](https://github.com/suvsingh) and [Floydimus](https://butwhy.wtf/).
 
 **You can** use, study, change, share and sell TAP.
 
 **You must**, if you share it or host a modified version for others:
 
 - offer the full source under the same licence
-- keep the credit to iamsuneeth, Suvam Singh and Floydimus in the code and the app
+- keep the credit to iamsuneeth, Suvam Singh and [Floydimus](https://butwhy.wtf/) in the code and the app
 - say what you changed
 
 **Third-party parts** keep their own licences, listed under [Credits](#credits).
